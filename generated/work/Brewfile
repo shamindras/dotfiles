@@ -53,7 +53,6 @@ brew "felixkratz/formulae/sketchybar"
 cask "espanso"
 cask "hammerspoon"
 cask "nikitabobko/tap/aerospace"
-cask "raycast"
 cask "scroll-reverser"
 
 # module: docs
@@ -93,11 +92,9 @@ brew "zk"
 brew "djvulibre"
 brew "ffmpeg"
 brew "newsboat"
-cask "spotify"
 
 # module: terminal
 cask "font-jetbrains-mono-nerd-font"
-cask "font-sf-pro"
 cask "font-symbols-only-nerd-font"
 cask "ghostty"
 cask "wezterm"

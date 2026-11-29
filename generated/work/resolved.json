@@ -52,7 +52,6 @@
     "ffmpeg",
     "finder",
     "font-commit-mono-nerd-font",
-    "font-sf-pro",
     "font-symbols-only-nerd-font",
     "fzf",
     "gh",
@@ -94,7 +93,6 @@
     "preview",
     "python",
     "quicktime",
-    "raycast",
     "ripgrep-all",
     "rsync",
     "rust",
@@ -105,7 +103,6 @@
     "sevenzip",
     "shellcheck",
     "skim",
-    "spotify",
     "starship",
     "stylua",
     "system-settings",
@@ -131,7 +128,6 @@
     "d": "preview",
     "e": "finder",
     "i": "books",
-    "m": "spotify",
     "p": "skim",
     "q": "textedit",
     "s": "vscode",
@@ -163,7 +159,6 @@
     "fd": "fd",
     "ffmpeg": "ffmpeg",
     "font-commit-mono-nerd-font": "font-commit-mono-nerd-font",
-    "font-sf-pro": "font-sf-pro",
     "font-symbols-only-nerd-font": "font-symbols-only-nerd-font",
     "fzf": "fzf",
     "gh": "gh",
@@ -191,7 +186,6 @@
     "poppler": "poppler",
     "prek": "prek",
     "prettier": "prettier",
-    "raycast": "raycast",
     "ripgrep-all": "ripgrep-all",
     "rsync": "rsync",
     "rustup": "rust",
@@ -202,7 +196,6 @@
     "sevenzip": "sevenzip",
     "shellcheck": "shellcheck",
     "skim": "skim",
-    "spotify": "spotify",
     "starship": "starship",
     "stylua": "stylua",
     "tealdeer": "tealdeer",
@@ -419,11 +412,6 @@
       "reason": "set in profile work"
     },
     "font-jetbrains-mono-nerd-font": {
-      "state": "managed",
-      "module": "terminal",
-      "reason": "module terminal is on"
-    },
-    "font-sf-pro": {
       "state": "managed",
       "module": "terminal",
       "reason": "module terminal is on"
@@ -687,11 +675,6 @@
         "floating": true
       }
     },
-    "raycast": {
-      "state": "managed",
-      "module": "desktop",
-      "reason": "module desktop is on"
-    },
     "ripgrep": {
       "state": "managed",
       "module": "core",
@@ -750,21 +733,6 @@
         "process": "Skim",
         "workspace": "P",
         "quit_workspace": "W"
-      }
-    },
-    "spotify": {
-      "state": "managed",
-      "module": "personal",
-      "reason": "set in profile work",
-      "app": {
-        "path": "/Applications/Spotify.app",
-        "bundle_id": "com.spotify.client",
-        "leader": "m",
-        "label": "spotify",
-        "icon": "\udb81\udcc7",
-        "process": "Spotify",
-        "workspace": "M",
-        "quit_workspace": "B"
       }
     },
     "ssh": {

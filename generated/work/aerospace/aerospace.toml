@@ -322,11 +322,6 @@ run = ['layout floating', 'move-node-to-workspace 9']
 if.app-id = "net.sourceforge.skim-app.skim"
 run = "move-node-to-workspace P"
 
-# spotify
-[[on-window-detected]]
-if.app-id = "com.spotify.client"
-run = "move-node-to-workspace M"
-
 # system-settings
 [[on-window-detected]]
 if.app-id = "com.apple.systempreferences"
