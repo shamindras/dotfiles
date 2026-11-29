@@ -13,3 +13,6 @@ use, a security sense-check (reputable, maintained, telemetry noted), and no int
 2026-11-18 review kept WezTerm and ripgrep-all, and turned off Raycast (closed source, AI and cloud sync), Spotify
 (closed source) and the SF Pro font (Apple's licence) for work. p7zip became `sevenzip`, the official 7-Zip, in both
 profiles. A new work package gets the same three checks before it is turned on.
+
+Without Raycast, the Hammerspoon leader's search keys use Spotlight (`s f` files, `s c` clipboard) and the Raycast-only
+keys are unbound.

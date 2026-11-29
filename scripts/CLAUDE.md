@@ -126,7 +126,7 @@ alarm` since macOS has no `timeout`): a hung step exits 142, prints
 | `check-invariants`  | `test_static`  | Runs each `docs/decisions/inv-*.md` `verify` command                                      |
 | `check-paths`       | `test_static`  | Grep gates: repo and notes paths via `REPOS_DIR`/`NOTES_DIR`, no `/Users/<name>`          |
 | `check-doctor`      | `test_sandbox` | doctor with `PATH=/usr/bin:/bin` changes nothing; paste block parses                      |
-| `check-hammerspoon` | `test_static`  | `apps.lua` builder headless with lua: both profiles, off units, baseline tables           |
+| `check-hammerspoon` | `test_static`  | `apps.lua` and `actions.lua` headless with lua: profiles, off units, Raycast/Spotlight    |
 | `check-dropbox`     | `test_sandbox` | `just dropbox_finish` vs a fake Dropbox: link created/repointed, collision refused, notes |
 | `check-layout`      | `test_static`  | Allow-list; no token in `hosts.yml`; nothing tracked is ignored; Claude state ignored    |
 | `check-workflows`   | `test_static`  | zizmor (auditor persona) over `.github`; SKIP without uvx or pipx                        |

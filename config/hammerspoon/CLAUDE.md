@@ -104,7 +104,7 @@ to surface).
 | quit   | q   | 19    | Quit apps via `config/bin/quit-app` (registry)   |
 | claude | c   | 7     | Claude Desktop deep links + instances (o/q)      |
 | run    | r   | 10    | Run utilities (brew, trash, mute, VPN pause, …)  |
-| search | s   | 3     | Raycast extensions                               |
+| search | s   | 3     | Raycast extensions (Spotlight without Raycast)   |
 | github | g   | 5     | GitHub URLs                                      |
 | urls   | u   | 8     | Personal URLs                                    |
 
@@ -121,6 +121,28 @@ State transitions:
 - Any unbound letter in any modal → exit + HUD hides (fail-safe).
 - 2 s idle at any level → exit + HUD hides.
 
+### Raycast or Spotlight (`s`, `r e/i`)
+
+`actions.lua` asks the registry whether the `raycast` unit is managed
+(`apps.managed(registry, 'raycast')`), never which profile it is on. Home
+installs Raycast; work turns it off for Xero's open source review
+(`docs/decisions/adr-20-work-open-source-review.md`).
+
+| Keys      | With Raycast (home)              | Without Raycast (work)             |
+| --------- | -------------------------------- | ---------------------------------- |
+| `s → f`   | Raycast file search              | Spotlight, Files mode (`⌘2`)       |
+| `s → c`   | Raycast clipboard history        | Spotlight, Clipboard mode (`⌘4`)   |
+| `s → b`   | Raycast browser bookmarks        | unbound                            |
+| `r → e/i` | Raycast settings export / import | unbound                            |
+
+Spotlight has no URL scheme, so its leaves type `⌘Space`, wait 0.3 s for
+the panel, then the mode key (macOS 26 browse modes: `⌘1` apps, `⌘2`
+files, `⌘3` actions, `⌘4` clipboard). Clipboard history is off by default
+in System Settings → Spotlight. The `run` and `search` HUD labels are
+built from the bindings' `icon` fields (`apps.hud`), so unbound keys drop
+out; at home they equal the static labels in `config/bin/leader-hud`, which
+`check-hammerspoon` asserts.
+
 ### Focus restore for Raycast deeplinks (`restore_focus`)
 
 Raycast restores focus to the previous app only when summoned via its
@@ -130,8 +152,8 @@ Raycast actions use) strand focus on dismiss — the app either stays
 focus one app too far back in the activation stack.
 
 Actions flagged `restore_focus = '<AppName>'` in `actions.lua` (all 5
-Raycast leaves: `search b/c/f`, `run e/i`) arm a restore in
-`leader.lua` at fire time:
+Raycast leaves, when Raycast is installed: `search b/c/f`, `run e/i`) arm a
+restore in `leader.lua` at fire time:
 
 - The frontmost window is captured before the command runs.
 - A passive eventtap records Escape presses made while the panel app
