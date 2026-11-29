@@ -33,7 +33,6 @@
         "fd",
         "fzf",
         "gum",
-        "httpie",
         "hyperfine",
         "jq",
         "just",
@@ -482,6 +481,13 @@
         }
       ],
       "requires": ["aerospace", "sketchybar"]
+    },
+    "httpie": {
+      "module": "core",
+      "brew": ["httpie"],
+      "links": {
+        "${XDG_CONFIG_HOME}/httpie/config.json": "config/httpie/config.json"
+      }
     },
     "jdownloader": {
       "module": "personal",
