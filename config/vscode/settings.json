@@ -252,6 +252,7 @@
         "editor.defaultFormatter": "redhat.vscode-yaml"
     },
     "redhat.telemetry.enabled": false,
+    "telemetry.telemetryLevel": "off",
     "editor.rulers": [
         80
     ],

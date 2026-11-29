@@ -19,3 +19,7 @@ keys are unbound.
 
 `setup-macos` leaves three things alone at work, each a profile setting: disk image verification stays on, the login
 window (host info and lock screen message) is the employer's to set, and AirDrop is not widened to every interface.
+
+Telemetry the review noted is off in both profiles: Homebrew analytics from the first `brew` call (`bootstrap`,
+`install`), gh usage telemetry (`config/gh/config.yml`), Hammerspoon crash upload (`init.lua`) and VS Code telemetry
+(`settings.json`).
