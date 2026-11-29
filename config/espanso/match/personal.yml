@@ -14,17 +14,13 @@ matches:
   - trigger: ";nma"
     replace: "{{MyName}}"
 
-  # [j]ob [t]itle [c]urrent
-  - trigger: ";jtc"
-    replace: "Principal AI Solution Architect"
-
-  # [j]ob [t]itle [d]ata science
-  - trigger: ";jtd"
+  # [j]ob [t]itle
+  - trigger: ";jt"
     replace: "Principal Data Scientist"
 
   # [j]ob [c]ompany
   - trigger: ";jc"
-    replace: "Walmart"
+    replace: "Xero"
 
   # [j]ob [p]urpose
   - trigger: ";jp"

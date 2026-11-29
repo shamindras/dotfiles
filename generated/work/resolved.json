@@ -9,9 +9,12 @@
     "notes_dir": "$HOME/notes",
     "remote_login": false,
     "quarantine_warning": true,
+    "disk_image_skip_verify": false,
+    "login_window_info": false,
+    "airdrop_all_interfaces": false,
+    "system_wide_tweaks": false,
     "sesh_sessions": [
       "dots",
-      "feed",
       "notes",
       "scratch"
     ],
@@ -52,13 +55,10 @@
     "ffmpeg",
     "finder",
     "font-commit-mono-nerd-font",
-    "font-sf-pro",
     "font-symbols-only-nerd-font",
     "fzf",
     "gh",
-    "gh-dash",
     "ghostty",
-    "ssh",
     "git",
     "glow",
     "gnupg",
@@ -77,14 +77,12 @@
     "marimo",
     "messages",
     "microsoft-teams",
-    "newsboat",
     "node",
     "ripgrep",
     "tree-sitter-cli",
     "nvim",
     "ouch",
     "outlook",
-    "p7zip",
     "pandoc",
     "parallel",
     "photo-booth",
@@ -95,17 +93,15 @@
     "preview",
     "python",
     "quicktime",
-    "raycast",
     "ripgrep-all",
     "rsync",
-    "rust",
     "scroll-reverser",
     "zoxide",
     "sesh",
     "tmux",
+    "sevenzip",
     "shellcheck",
     "skim",
-    "spotify",
     "starship",
     "stylua",
     "system-settings",
@@ -114,7 +110,6 @@
     "textedit",
     "unar",
     "uv",
-    "vscode",
     "wezterm",
     "wget",
     "word",
@@ -131,10 +126,8 @@
     "d": "preview",
     "e": "finder",
     "i": "books",
-    "m": "spotify",
     "p": "skim",
     "q": "textedit",
-    "s": "vscode",
     "t": "ghostty",
     "w": "wezterm"
   },
@@ -163,12 +156,10 @@
     "fd": "fd",
     "ffmpeg": "ffmpeg",
     "font-commit-mono-nerd-font": "font-commit-mono-nerd-font",
-    "font-sf-pro": "font-sf-pro",
     "font-symbols-only-nerd-font": "font-symbols-only-nerd-font",
     "fzf": "fzf",
     "gh": "gh",
     "ghostty": "ghostty",
-    "openssh": "ssh",
     "git": "git",
     "gnupg": "gnupg",
     "gum": "gum",
@@ -180,29 +171,25 @@
     "just": "just",
     "lazygit": "lazygit",
     "lua": "lua",
-    "newsboat": "newsboat",
     "node": "node",
     "ripgrep": "ripgrep",
     "tree-sitter-cli": "tree-sitter-cli",
     "neovim": "nvim",
     "ouch": "ouch",
-    "p7zip": "p7zip",
     "pandoc": "pandoc",
     "parallel": "parallel",
     "poppler": "poppler",
     "prek": "prek",
     "prettier": "prettier",
-    "raycast": "raycast",
     "ripgrep-all": "ripgrep-all",
     "rsync": "rsync",
-    "rustup": "rust",
     "scroll-reverser": "scroll-reverser",
     "zoxide": "zoxide",
     "sesh": "sesh",
     "tmux": "tmux",
+    "sevenzip": "sevenzip",
     "shellcheck": "shellcheck",
     "skim": "skim",
-    "spotify": "spotify",
     "starship": "starship",
     "stylua": "stylua",
     "tealdeer": "tealdeer",
@@ -423,11 +410,6 @@
       "module": "terminal",
       "reason": "module terminal is on"
     },
-    "font-sf-pro": {
-      "state": "managed",
-      "module": "terminal",
-      "reason": "module terminal is on"
-    },
     "font-symbols-only-nerd-font": {
       "state": "managed",
       "module": "terminal",
@@ -439,11 +421,6 @@
       "reason": "module core is on"
     },
     "gh": {
-      "state": "managed",
-      "module": "git",
-      "reason": "module git is on"
-    },
-    "gh-dash": {
       "state": "managed",
       "module": "git",
       "reason": "module git is on"
@@ -581,11 +558,6 @@
         "workspace": "2"
       }
     },
-    "newsboat": {
-      "state": "managed",
-      "module": "personal",
-      "reason": "set in profile work"
-    },
     "node": {
       "state": "managed",
       "module": "editor",
@@ -610,11 +582,6 @@
         "bundle_id": "com.microsoft.Outlook",
         "workspace": "1"
       }
-    },
-    "p7zip": {
-      "state": "managed",
-      "module": "core",
-      "reason": "module core is on"
     },
     "pandoc": {
       "state": "managed",
@@ -692,11 +659,6 @@
         "floating": true
       }
     },
-    "raycast": {
-      "state": "managed",
-      "module": "desktop",
-      "reason": "module desktop is on"
-    },
     "ripgrep": {
       "state": "managed",
       "module": "core",
@@ -712,17 +674,17 @@
       "module": "core",
       "reason": "module core is on"
     },
-    "rust": {
-      "state": "managed",
-      "module": "core",
-      "reason": "module core is on"
-    },
     "scroll-reverser": {
       "state": "managed",
       "module": "desktop",
       "reason": "module desktop is on"
     },
     "sesh": {
+      "state": "managed",
+      "module": "core",
+      "reason": "module core is on"
+    },
+    "sevenzip": {
       "state": "managed",
       "module": "core",
       "reason": "module core is on"
@@ -751,26 +713,6 @@
         "workspace": "P",
         "quit_workspace": "W"
       }
-    },
-    "spotify": {
-      "state": "managed",
-      "module": "personal",
-      "reason": "set in profile work",
-      "app": {
-        "path": "/Applications/Spotify.app",
-        "bundle_id": "com.spotify.client",
-        "leader": "m",
-        "label": "spotify",
-        "icon": "\udb81\udcc7",
-        "process": "Spotify",
-        "workspace": "M",
-        "quit_workspace": "B"
-      }
-    },
-    "ssh": {
-      "state": "managed",
-      "module": "git",
-      "reason": "module git is on"
     },
     "starship": {
       "state": "managed",
@@ -837,22 +779,6 @@
       "state": "managed",
       "module": "data-science",
       "reason": "module data-science is on"
-    },
-    "vscode": {
-      "state": "managed",
-      "module": "editor",
-      "reason": "module editor is on",
-      "app": {
-        "path": "/Applications/Visual Studio Code.app",
-        "bundle_id": "com.microsoft.VSCode",
-        "leader": "s",
-        "label": "vscode",
-        "icon": "\udb82\ude1e",
-        "process": "Code",
-        "quit_label": "VSCode",
-        "workspace": "S",
-        "quit_workspace": "W"
-      }
     },
     "wezterm": {
       "state": "managed",

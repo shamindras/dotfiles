@@ -33,14 +33,13 @@
         "fd",
         "fzf",
         "gum",
-        "httpie",
         "hyperfine",
         "jq",
         "just",
         "ouch",
-        "p7zip",
         "ripgrep-all",
         "rsync",
+        "sevenzip",
         "unar",
         "xdg-ninja",
         "yq",
@@ -445,7 +444,7 @@
         "${XDG_CONFIG_HOME}/git": "config/git",
         "${XDG_CONFIG_HOME}/dotfiles/gitconfig": "generated/{profile}/gitconfig"
       },
-      "requires": ["delta", "gh", "ssh"]
+      "requires": ["delta", "gh"]
     },
     "glow": {
       "module": "core",
@@ -482,6 +481,13 @@
         }
       ],
       "requires": ["aerospace", "sketchybar"]
+    },
+    "httpie": {
+      "module": "core",
+      "brew": ["httpie"],
+      "links": {
+        "${XDG_CONFIG_HOME}/httpie/config.json": "config/httpie/config.json"
+      }
     },
     "jdownloader": {
       "module": "personal",
@@ -1011,7 +1017,7 @@
           "needs": ["ya"]
         }
       ],
-      "requires": ["djvulibre", "ffmpeg", "imagemagick", "ouch", "p7zip", "poppler", "unar"]
+      "requires": ["djvulibre", "ffmpeg", "imagemagick", "ouch", "poppler", "sevenzip", "unar"]
     },
     "zen": {
       "module": "personal",
@@ -1080,6 +1086,10 @@
         "notes_dir": "$HOME/Dropbox/notes",
         "remote_login": true,
         "quarantine_warning": false,
+        "disk_image_skip_verify": true,
+        "login_window_info": true,
+        "airdrop_all_interfaces": true,
+        "system_wide_tweaks": true,
         "sesh_sessions": ["blog", "career", "dots", "feed", "notes", "play", "scratch"],
         "git_name": "Shamindra Shrotriya",
         "git_email": "shamindra.shrotriya@gmail.com",
@@ -1101,13 +1111,15 @@
         "ffmpeg": "managed",
         "finder": "managed",
         "font-commit-mono-nerd-font": "managed",
+        "font-sf-pro": "off",
         "gdal": "off",
+        "gh-dash": "off",
         "google-chrome": "external",
         "imagemagick": "managed",
         "keychain-access": "managed",
         "messages": "managed",
         "microsoft-teams": "external",
-        "newsboat": "managed",
+        "newsboat": "off",
         "outlook": "external",
         "pandoc": "managed",
         "photo-booth": "managed",
@@ -1116,12 +1128,16 @@
         "quarto": "off",
         "quicktime": "managed",
         "r": "off",
+        "raycast": "off",
         "rstudio": "off",
+        "rust": "off",
         "shottr": "off",
         "skim": "managed",
-        "spotify": "managed",
+        "spotify": "off",
+        "ssh": "off",
         "system-settings": "managed",
         "textedit": "managed",
+        "vscode": "off",
         "word": "external",
         "xquartz": "off",
         "zoom": "external"
@@ -1134,7 +1150,11 @@
         "notes_dir": "$HOME/notes",
         "remote_login": false,
         "quarantine_warning": true,
-        "sesh_sessions": ["dots", "feed", "notes", "scratch"],
+        "disk_image_skip_verify": false,
+        "login_window_info": false,
+        "airdrop_all_interfaces": false,
+        "system_wide_tweaks": false,
+        "sesh_sessions": ["dots", "notes", "scratch"],
         "git_name": "Shamindra Shrotriya",
         "git_signing": false,
         "git_gh_credential_helper": false

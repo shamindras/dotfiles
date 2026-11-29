@@ -47,7 +47,7 @@ elif [[ $dry -eq 1 ]]; then
     step_outer 1 2 🍺 "Homebrew missing; a real run would install it"
 else
     step_outer 1 2 🍺 "Installing Homebrew"
-    NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+    HOMEBREW_NO_ANALYTICS=1 NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
     load_brew || {
         echo "❌ Homebrew installed but brew was not found in /opt/homebrew or /usr/local" >&2
         exit 1

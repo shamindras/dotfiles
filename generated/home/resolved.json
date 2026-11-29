@@ -9,6 +9,10 @@
     "notes_dir": "$HOME/Dropbox/notes",
     "remote_login": true,
     "quarantine_warning": false,
+    "disk_image_skip_verify": true,
+    "login_window_info": true,
+    "airdrop_all_interfaces": true,
+    "system_wide_tweaks": true,
     "sesh_sessions": [
       "blog",
       "career",
@@ -92,7 +96,6 @@
     "gh-dash",
     "ghostscript",
     "ghostty",
-    "ssh",
     "git",
     "glow",
     "gnupg",
@@ -133,7 +136,6 @@
     "ouch",
     "outlook",
     "oxipng",
-    "p7zip",
     "pandoc",
     "pandoc-crossref",
     "parallel",
@@ -159,6 +161,7 @@
     "zoxide",
     "sesh",
     "tmux",
+    "sevenzip",
     "shared-mime-info",
     "shellcheck",
     "shottr",
@@ -167,6 +170,7 @@
     "speedtest-cli",
     "spotify",
     "srt",
+    "ssh",
     "starship",
     "stylua",
     "subversion",
@@ -281,7 +285,6 @@
     "gh": "gh",
     "ghostscript": "ghostscript",
     "ghostty": "ghostty",
-    "openssh": "ssh",
     "git": "git",
     "gnupg": "gnupg",
     "gobject-introspection": "gobject-introspection",
@@ -315,7 +318,6 @@
     "oracle-jdk": "oracle-jdk",
     "ouch": "ouch",
     "oxipng": "oxipng",
-    "p7zip": "p7zip",
     "pandoc": "pandoc",
     "pandoc-crossref": "pandoc-crossref",
     "parallel": "parallel",
@@ -336,6 +338,7 @@
     "zoxide": "zoxide",
     "sesh": "sesh",
     "tmux": "tmux",
+    "sevenzip": "sevenzip",
     "shared-mime-info": "shared-mime-info",
     "shellcheck": "shellcheck",
     "shottr": "shottr",
@@ -344,6 +347,7 @@
     "speedtest-cli": "speedtest-cli",
     "spotify": "spotify",
     "srt": "srt",
+    "openssh": "ssh",
     "starship": "starship",
     "stylua": "stylua",
     "subversion": "subversion",
@@ -1043,11 +1047,6 @@
       "module": "personal",
       "reason": "module personal is on"
     },
-    "p7zip": {
-      "state": "managed",
-      "module": "core",
-      "reason": "module core is on"
-    },
     "pandoc": {
       "state": "managed",
       "module": "docs",
@@ -1200,6 +1199,11 @@
       "reason": "module desktop is on"
     },
     "sesh": {
+      "state": "managed",
+      "module": "core",
+      "reason": "module core is on"
+    },
+    "sevenzip": {
       "state": "managed",
       "module": "core",
       "reason": "module core is on"

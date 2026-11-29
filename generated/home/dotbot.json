@@ -61,6 +61,7 @@
       "${XDG_CONFIG_HOME}/git": "config/git",
       "${XDG_CONFIG_HOME}/glow": "config/glow",
       "${XDG_CONFIG_HOME}/hammerspoon": "config/hammerspoon",
+      "${XDG_CONFIG_HOME}/httpie/config.json": "config/httpie/config.json",
       "${XDG_CONFIG_HOME}/lazygit": "config/lazygit",
       "${XDG_CONFIG_HOME}/marimo": "config/marimo",
       "${XDG_CONFIG_HOME}/newsboat": "config/newsboat",

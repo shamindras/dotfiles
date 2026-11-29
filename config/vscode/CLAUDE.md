@@ -18,6 +18,7 @@
 - **Font size**: 14, ligatures enabled
 - **Vim plugin**: heavily customized keybindings (g+p for peek definition)
 - **File exclusions**: .git, .svn, .DS_Store
+- **Telemetry**: `telemetry.telemetryLevel` is `off`, and `redhat.telemetry.enabled` is false
 
 ## Development Notes
 

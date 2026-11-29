@@ -7,7 +7,10 @@ For each profile, feeds generated/<profile>/resolved.json to M.build and checks:
   - open commands carry the app path, quit commands the process name;
   - home matches the hand-written open/quit tables at the baseline commit
     (same keys, labels and quit arguments);
-  - a missing registry (nil) still binds the extras and nothing else.
+  - a missing registry (nil) still binds the extras and nothing else;
+  - actions.lua (with hs.* stubbed): the search and run groups use Raycast
+    only where raycast is managed, Spotlight otherwise, and their HUD lists
+    exactly the bound keys (at home, the same label as config/bin/leader-hud).
 Needs `lua` (5.x) on PATH; SKIPs with a reason when it is missing.
 """
 
@@ -76,6 +79,51 @@ def run_build(resolved):
     return open_, quit_, hud
 
 
+ACTIONS_DRIVER = r"""
+package.path = %(dir)s .. '/?.lua;' .. package.path
+local registry = %(resolved)s
+hs = {
+  fs = { attributes = function() return true end, pathToAbsolute = function(p) return p end },
+  json = { read = function() return registry end },
+  alert = { show = function() end },
+  settings = { get = function() return 'x' end },
+  http = { encodeForQuery = function(s) return s end },
+  configdir = '.', eventtap = {}, timer = {},
+}
+local actions = require('actions')
+for _, g in ipairs(actions.leader_groups) do
+  if g.name == 'run' or g.name == 'search' or g.name == 'urls' then
+    for _, b in ipairs(g.target.bindings) do
+      io.write(g.name, '\t', b.key, '\t', b.label, '\t', b.cmd or 'fn', '\n')
+    end
+    io.write('HUD\t', g.name, '\t', g.hud or '', '\n')
+  end
+end
+"""
+
+
+def run_actions(resolved):
+    """Bindings and HUD labels of the run, search and urls groups for one registry."""
+    code = ACTIONS_DRIVER % {
+        "dir": lua_literal(os.path.join(REPO, "config", "hammerspoon")),
+        "resolved": lua_literal(resolved),
+    }
+    out = subprocess.run(["lua", "-"], input=code, capture_output=True, text=True, check=True).stdout
+    binds, huds = {"run": [], "search": [], "urls": []}, {}
+    for line in out.splitlines():
+        f = line.split("\t")
+        if f[0] == "HUD":
+            huds[f[1]] = f[2]
+        else:
+            binds[f[0]].append(f[1:])
+    return binds, huds
+
+
+def static_hud(group):
+    text = open(os.path.join(REPO, "config", "bin", "leader-hud")).read()
+    return re.search(r"\n\s*%s\)\n\s*LABEL=\"([^\"]+)\"" % group, text).group(1)
+
+
 def baseline_tables():
     """Keys, labels and quit commands from the hand-written actions.lua at the baseline."""
     text = subprocess.run(
@@ -138,6 +186,27 @@ def main():
         want_quit = {k: (v[0], norm(v[1])) for k, v in old_quit.items()}
         report(new_quit == want_quit, "home quit labels and arguments match %s" % BASELINE,
                str({k: (new_quit.get(k), want_quit.get(k)) for k in set(new_quit) | set(want_quit) if new_quit.get(k) != want_quit.get(k)}))
+
+    for p in profiles:
+        binds, huds = run_actions(resolved[p])
+        raycast = resolved[p]["units"].get("raycast", {}).get("state") == "managed"
+        uses = [b for g in binds.values() for b in g if "raycast://" in b[2]]
+        search_keys = sorted(b[0] for b in binds["search"])
+        if raycast:
+            report(search_keys == ["b", "c", "f"] and len(uses) == 5, "%s: raycast managed, its 5 leaves bound" % p,
+                   "search %s, raycast leaves %d" % (search_keys, len(uses)))
+        else:
+            report(not uses and search_keys == ["c", "f"], "%s: no raycast, search c/f go to Spotlight" % p,
+                   "search %s, raycast leaves %s" % (search_keys, [b[1] for b in uses]))
+        for unit, group, key in (("nordvpn", "run", "n"), ("firefox", "urls", "i")):
+            on = resolved[p]["units"].get(unit, {}).get("state") == "managed"
+            report((key in [b[0] for b in binds[group]]) == on, "%s: %s %s is bound only with %s" % (p, group, key, unit))
+        for g in ("run", "search", "urls"):
+            hud_keys = re.findall(r" (\w):", huds.get(g, ""))
+            report(hud_keys == [b[0] for b in binds[g]], "%s: %s HUD lists exactly the bound keys" % (p, g), huds.get(g, ""))
+            if raycast or g == "urls" and "i" in hud_keys:
+                report(huds.get(g) == static_hud(g), "%s: %s HUD matches config/bin/leader-hud" % (p, g),
+                       "%s vs %s" % (huds.get(g), static_hud(g)))
 
     open_, quit_, hud = run_build(None)
     report([b[0] for b in open_] == ["9"] and [b[0] for b in quit_] == ["9"], "no registry: only the extras are bound")

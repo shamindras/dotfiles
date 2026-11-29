@@ -207,8 +207,10 @@ else
 fi
 if [[ -f "$HOME/.ssh/id_ed25519_github" ]]; then
     ok "GitHub key ~/.ssh/id_ed25519_github present"
-else
+elif [[ -n "$helper" ]]; then
     info "no GitHub key yet: run scripts/setup/setup-github-auth after gh auth login --web"
+else
+    info "no GitHub key from this repo: this profile leaves login, SSH keys and SSH config to you"
 fi
 if command -v gh >/dev/null 2>&1 || [[ -x /opt/homebrew/bin/gh ]]; then
     if "$(command -v gh || echo /opt/homebrew/bin/gh)" auth status >/dev/null 2>&1; then ok "gh is logged in"; else info "gh is not logged in (gh auth login --web)"; fi

@@ -96,6 +96,8 @@ one or more `z1_*` functions called by `.zshrc`.
 
 - **Direct assignment** for tool-specific paths: `export VAR="value"`
 - **Conditional** for EDITOR/VISUAL/PAGER/BROWSER: `export VAR="${VAR:-value}"`
+  (BROWSER defaults to `firefox` only where Firefox is installed; otherwise it stays unset and tools open the macOS
+  default browser)
   (preserves IDE terminal overrides like VS Code)
 - HISTFILE set at **top level** of `06-z1-history.zsh` (outside function body)
   so it's active before any function runs

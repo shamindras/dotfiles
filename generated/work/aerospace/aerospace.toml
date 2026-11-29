@@ -322,11 +322,6 @@ run = ['layout floating', 'move-node-to-workspace 9']
 if.app-id = "net.sourceforge.skim-app.skim"
 run = "move-node-to-workspace P"
 
-# spotify
-[[on-window-detected]]
-if.app-id = "com.spotify.client"
-run = "move-node-to-workspace M"
-
 # system-settings
 [[on-window-detected]]
 if.app-id = "com.apple.systempreferences"
@@ -336,11 +331,6 @@ run = "layout floating"
 [[on-window-detected]]
 if.app-id = "com.apple.TextEdit"
 run = "move-node-to-workspace Q"
-
-# vscode
-[[on-window-detected]]
-if.app-id = "com.microsoft.VSCode"
-run = "move-node-to-workspace S"
 
 # wezterm
 [[on-window-detected]]

@@ -28,6 +28,10 @@ SETTINGS = {
     "notes_dir": "$HOME/notes",
     "remote_login": False,
     "quarantine_warning": True,
+    "disk_image_skip_verify": False,
+    "login_window_info": False,
+    "airdrop_all_interfaces": False,
+    "system_wide_tweaks": False,
     "git_signing": False,
     "git_gh_credential_helper": False,
 }

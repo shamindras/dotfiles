@@ -51,8 +51,10 @@ cd ~/repos/dotfiles
 ./bootstrap --profile work
 ```
 
-Optionally, to push from this Mac, open a new terminal in `~/repos/dotfiles` and run `gh auth login --web`, then
-`scripts/setup/setup-github-auth --email <work email>`.
+The work profile sets up no GitHub login, SSH key, SSH config or credential helper, and installs neither Homebrew
+OpenSSH nor gh-dash: follow the employer's GitHub instructions by hand. Only the commit email is left to set, as
+`user.email` in `~/.config/dotfiles/gitconfig.local` (the post-install hints print the command). Do not run
+`setup-github-auth` there.
 
 ## Day to day
 

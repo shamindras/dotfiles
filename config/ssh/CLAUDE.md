@@ -17,8 +17,10 @@
   `setup-github-auth`), then the pre-overhaul `~/.ssh/id_ed25519` as a marked
   transitional fallback until the auth step has run (N16)
 - **IdentitiesOnly**: yes (only these keys are offered to github.com)
-- **Work Mac**: an existing `~/.ssh/config` is never replaced; install's link
-  fails safely and this file can be added there with `Include`
+- **Work Mac**: the `ssh` unit is off in the work profile, so nothing is
+  linked into `~/.ssh` and Homebrew OpenSSH is not installed (Apple's `ssh`
+  stays, with its `UseKeychain` support). SSH for the employer's GitHub is set
+  up by hand
 
 ## Development Notes
 

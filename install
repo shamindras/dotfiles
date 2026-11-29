@@ -181,6 +181,9 @@ fi
 if ! command -v brew >/dev/null 2>&1; then
     fail "Homebrew is not installed (run ./bootstrap)"
 else
+    # Analytics off before the first brew call: zsh sets this too, but a fresh
+    # Mac has not loaded that config yet.
+    export HOMEBREW_NO_ANALYTICS=1
     export HOMEBREW_NO_ENV_HINTS=1
     step_outer 2 "$TOTAL" 🍺 "Installing packages by module"
     taps="$(grep -E '^tap ' "$GEN/Brewfile" || true)"

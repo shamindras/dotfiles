@@ -49,13 +49,6 @@ icon = "🔧"
 
 
 
-[[session]]
-name = "feed"
-path = "~/Downloads"
-startup_command = "~/.config/sesh/scripts/feed.sh"
-alias = "ff"
-alias_auto_connect = true
-icon = "📰"
 
 [[session]]
 name = "scratch"

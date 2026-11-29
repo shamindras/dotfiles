@@ -66,7 +66,7 @@ end
 -- leader key. Only the two non-app leaves on key 9 stay hand-written here.
 local QUIT_IDLE = 10000
 
-local open_bindings, quit_bindings, open_hud, quit_hud = require('apps').load({
+local open_bindings, quit_bindings, open_hud, quit_hud, registry = require('apps').load({
   bin = bin,
   as_user = as_user,
   extras = {
@@ -129,21 +129,57 @@ M.claude = {
 
 -- }}}
 
+-- {{{ Raycast or Spotlight
+
+-- Raycast where this Mac's profile installs it (home), Spotlight where it
+-- doesn't (work). The registry says which; the code never asks the profile.
+-- Raycast-only leaves (bookmarks, settings export/import) are left unbound
+-- without Raycast: `false` entries are dropped by only().
+local raycast = require('apps').managed(registry, 'raycast')
+local nordvpn = require('apps').managed(registry, 'nordvpn')
+local firefox = require('apps').managed(registry, 'firefox')
+
+local function only(list)
+  local out = {}
+  for i = 1, #list do
+    if list[i] then
+      table.insert(out, list[i])
+    end
+  end
+  return out
+end
+
+-- Open Spotlight, then switch it to one of its browse modes (macOS 26):
+-- ⌘1 apps, ⌘2 files, ⌘3 actions, ⌘4 clipboard. Spotlight has no URL
+-- scheme, so this types its own shortcuts; the delay lets the panel open.
+local function spotlight(mode_key)
+  return function()
+    hs.eventtap.keyStroke({ 'cmd' }, 'space', 0)
+    hs.timer.doAfter(0.3, function()
+      hs.eventtap.keyStroke({ 'cmd' }, mode_key, 0)
+    end)
+  end
+end
+
+-- }}}
+
 -- {{{ Group: r — run utilities
 
 M.run = {
   group_name = 'run',
-  bindings = {
-    { key = 'b', label = 'brew-update', cmd = bin('brew-update') },
-    { key = 'c', label = 'close-notifications', cmd = as_user('$HOME/.config/bin/close-notifications') },
-    {
+  bindings = only({
+    { key = 'b', icon = '󰏗', label = 'brew-update', cmd = bin('brew-update') },
+    { key = 'c', icon = '󰂜', label = 'close-notifications', cmd = as_user('$HOME/.config/bin/close-notifications') },
+    raycast and {
       key = 'e',
+      icon = '󰈻',
       label = 'raycast-export',
       cmd = url('raycast://extensions/raycast/raycast/export-settings-data'),
       restore_focus = 'Raycast',
     },
-    {
+    raycast and {
       key = 'i',
+      icon = '󰈔',
       label = 'raycast-import',
       cmd = url('raycast://extensions/raycast/raycast/import-settings-data'),
       restore_focus = 'Raycast',
@@ -151,15 +187,17 @@ M.run = {
     -- Wipe .DS_Store (same as r → w), normalize epub filenames, then sweep
     -- Downloads into the books library
     -- (config/bin/{move-books,wipe-ds-store,rename-ebooks}).
-    { key = 'm', label = 'move-books', cmd = as_user(bin('move-books')) },
+    { key = 'm', icon = '󰉏', label = 'move-books', cmd = as_user(bin('move-books')) },
     -- Pause (15 min) ⇄ resume NordVPN without touching its window. `n` is
     -- NordVPN in every group: o→n opens, q→n quits, r→n pauses/resumes.
     -- Same idle override as quit: the sketchybar ⏸/▶ notice needs room.
-    { key = 'n', label = 'nordvpn-pause', cmd = bin('nordvpn-pause toggle'), idle = QUIT_IDLE },
-    { key = 'r', label = 'reload-hs', cmd = '/opt/homebrew/bin/hs -c "hs.reload()"' },
-    { key = 't', label = 'empty-trash', cmd = bin('empty-trash') },
+    nordvpn
+      and { key = 'n', icon = '󰤨', label = 'nordvpn-pause', cmd = bin('nordvpn-pause toggle'), idle = QUIT_IDLE },
+    { key = 'r', icon = '󰑓', label = 'reload-hs', cmd = '/opt/homebrew/bin/hs -c "hs.reload()"' },
+    { key = 't', icon = '󰩹', label = 'empty-trash', cmd = bin('empty-trash') },
     {
       key = 'u',
+      icon = '󰖁',
       label = 'toggle-mute',
       cmd = as_user(
         "osascript -e 'set curVolume to get volume settings' "
@@ -170,35 +208,41 @@ M.run = {
           .. "-e 'end if'"
       ),
     },
-    { key = 'w', label = 'wipe-ds-store', cmd = as_user(bin('wipe-ds-store')) },
-  },
+    { key = 'w', icon = '󰛌', label = 'wipe-ds-store', cmd = as_user(bin('wipe-ds-store')) },
+  }),
 }
 
 -- }}}
 
--- {{{ Group: s — search Raycast extensions
+-- {{{ Group: s — search (Raycast, or Spotlight without it)
 
 M.search = {
   group_name = 'search',
-  bindings = {
+  bindings = raycast and {
     {
       key = 'b',
+      icon = '󰃀',
       label = 'bookmarks',
       cmd = url('raycast://extensions/raycast/browser-bookmarks/index'),
       restore_focus = 'Raycast',
     },
     {
       key = 'c',
+      icon = '󰅇',
       label = 'clipboard',
       cmd = url('raycast://extensions/raycast/clipboard-history/clipboard-history'),
       restore_focus = 'Raycast',
     },
     {
       key = 'f',
+      icon = '󰈞',
       label = 'files',
       cmd = url('raycast://extensions/raycast/file-search/search-files'),
       restore_focus = 'Raycast',
     },
+  } or {
+    { key = 'c', icon = '󰅇', label = 'spotlight-clipboard', fn = spotlight('4') },
+    { key = 'f', icon = '󰈞', label = 'spotlight-files', fn = spotlight('2') },
   },
 }
 
@@ -223,22 +267,28 @@ M.github = {
 
 M.urls = {
   group_name = 'urls',
-  bindings = {
-    { key = 'a', label = 'amazon-orders', cmd = url('https://www.amazon.com.au/gp/css/order-history') },
-    { key = 'b', label = 'writing', cmd = url('https://www.shamindras.com/writing/') },
-    { key = 'h', label = 'homepage', cmd = url('https://www.shamindras.com/') },
+  bindings = only({
+    { key = 'a', icon = '', label = 'amazon-orders', cmd = url('https://www.amazon.com.au/gp/css/order-history') },
+    { key = 'b', icon = '󰖟', label = 'writing', cmd = url('https://www.shamindras.com/writing/') },
+    { key = 'h', icon = '󰋜', label = 'homepage', cmd = url('https://www.shamindras.com/') },
     -- Private-window Firefox (no run-as-user wrapper around -na args; let
     -- /usr/bin/open invoke it directly via the user context wrapper).
-    {
+    firefox and {
       key = 'i',
+      icon = '󰗃',
       label = 'youtube',
       cmd = as_user("/usr/bin/open -na Firefox --args -private-window 'https://youtube.com'"),
     },
-    { key = 'k', label = 'google-keep', cmd = url('https://keep.google.com/u/0/') },
-    { key = 'l', label = 'linkedin', cmd = url('https://www.linkedin.com/in/shamindras') },
-    { key = 'm', label = 'maps-from-home', cmd = maps_from_home() },
-    { key = 'w', label = 'hawthorn-weather', cmd = url('https://www.google.com/search?q=hawthorn+vic+weather') },
-  },
+    { key = 'k', icon = '󰷐', label = 'google-keep', cmd = url('https://keep.google.com/u/0/') },
+    { key = 'l', icon = '󰌻', label = 'linkedin', cmd = url('https://www.linkedin.com/in/shamindras') },
+    { key = 'm', icon = '󰍎', label = 'maps-from-home', cmd = maps_from_home() },
+    {
+      key = 'w',
+      icon = '󰖙',
+      label = 'hawthorn-weather',
+      cmd = url('https://www.google.com/search?q=hawthorn+vic+weather'),
+    },
+  }),
 }
 
 -- }}}
@@ -252,10 +302,10 @@ M.leader_groups = {
   { key = 'o', name = 'open', target = M.open, hud = open_hud },
   { key = 'q', name = 'quit', target = M.quit, hud = quit_hud },
   { key = 'c', name = 'claude', target = M.claude },
-  { key = 'r', name = 'run', target = M.run },
-  { key = 's', name = 'search', target = M.search },
+  { key = 'r', name = 'run', target = M.run, hud = require('apps').hud('(r)▸', M.run.bindings) },
+  { key = 's', name = 'search', target = M.search, hud = require('apps').hud('(s)▸', M.search.bindings) },
   { key = 'g', name = 'github', target = M.github },
-  { key = 'u', name = 'urls', target = M.urls },
+  { key = 'u', name = 'urls', target = M.urls, hud = require('apps').hud('(u)▸', M.urls.bindings) },
 }
 
 -- }}}

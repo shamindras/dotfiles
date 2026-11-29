@@ -37,8 +37,6 @@
   {
     "link": {
       "${HOME}/.zshenv": "config/zsh/.zshenv",
-      "${HOME}/Library/Application Support/Code/User/keybindings.json": "config/vscode/keybindings.json",
-      "${HOME}/Library/Application Support/Code/User/settings.json": "config/vscode/settings.json",
       "${HOME}/Library/Application Support/espanso": "config/espanso",
       "${XDG_CONFIG_HOME}/aerospace": "generated/work/aerospace",
       "${XDG_CONFIG_HOME}/atuin": "config/atuin",
@@ -54,15 +52,14 @@
       "${XDG_CONFIG_HOME}/dotfiles/gitconfig": "generated/work/gitconfig",
       "${XDG_CONFIG_HOME}/dotfiles/resolved.json": "generated/work/resolved.json",
       "${XDG_CONFIG_HOME}/fastfetch": "config/fastfetch",
-      "${XDG_CONFIG_HOME}/gh-dash": "config/gh-dash",
       "${XDG_CONFIG_HOME}/gh/config.yml": "config/gh/config.yml",
       "${XDG_CONFIG_HOME}/ghostty": "config/ghostty",
       "${XDG_CONFIG_HOME}/git": "config/git",
       "${XDG_CONFIG_HOME}/glow": "config/glow",
       "${XDG_CONFIG_HOME}/hammerspoon": "config/hammerspoon",
+      "${XDG_CONFIG_HOME}/httpie/config.json": "config/httpie/config.json",
       "${XDG_CONFIG_HOME}/lazygit": "config/lazygit",
       "${XDG_CONFIG_HOME}/marimo": "config/marimo",
-      "${XDG_CONFIG_HOME}/newsboat": "config/newsboat",
       "${XDG_CONFIG_HOME}/npm": "config/npm",
       "${XDG_CONFIG_HOME}/nvim": "config/nvim",
       "${XDG_CONFIG_HOME}/parallel": "config/parallel",
@@ -72,7 +69,6 @@
       "${XDG_CONFIG_HOME}/sesh/scripts": "config/sesh/scripts",
       "${XDG_CONFIG_HOME}/sesh/sesh.toml": "generated/work/sesh.toml",
       "${XDG_CONFIG_HOME}/sketchybar": "config/sketchybar",
-      "${XDG_CONFIG_HOME}/ssh": "config/ssh",
       "${XDG_CONFIG_HOME}/starship": "config/starship",
       "${XDG_CONFIG_HOME}/stylua": "config/stylua",
       "${XDG_CONFIG_HOME}/tealdeer": "config/tealdeer",
@@ -83,8 +79,7 @@
       "${XDG_CONFIG_HOME}/wget": "config/wget",
       "${XDG_CONFIG_HOME}/yazi": "config/yazi",
       "${XDG_CONFIG_HOME}/zk": "config/zk",
-      "${XDG_CONFIG_HOME}/zsh": "config/zsh",
-      "${HOME}/.ssh/config": "${XDG_CONFIG_HOME}/ssh/config"
+      "${XDG_CONFIG_HOME}/zsh": "config/zsh"
     }
   },
   {
@@ -110,14 +105,6 @@
         "description": "espanso: register the espanso service"
       },
       {
-        "command": "perl -e 'alarm shift @ARGV; exec @ARGV' 1200 /bin/sh -c 'if command -v gh >/dev/null 2>&1; then if gh auth status >/dev/null 2>&1; then gh extension install dlvhdr/gh-dash; else echo \"skip gh-dash: gh is not logged in (gh auth login --web)\"; fi; else echo \"skip gh-dash: needs gh\"; fi' || { rc=$?; [ $rc -eq 142 ] && echo \"timed out after 1200s: gh-dash: install the gh-dash extension\"; exit $rc; }",
-        "description": "gh-dash: install the gh-dash extension"
-      },
-      {
-        "command": "perl -e 'alarm shift @ARGV; exec @ARGV' 1200 /bin/sh -c 'if command -v gh >/dev/null 2>&1; then if gh auth status >/dev/null 2>&1; then gh extension upgrade --all; else echo \"skip gh extensions: gh is not logged in\"; fi; else echo \"skip gh-dash: needs gh\"; fi' || { rc=$?; [ $rc -eq 142 ] && echo \"timed out after 1200s: gh-dash: upgrade gh extensions\"; exit $rc; }",
-        "description": "gh-dash: upgrade gh extensions"
-      },
-      {
         "command": "perl -e 'alarm shift @ARGV; exec @ARGV' 1200 /bin/sh -c './scripts/setup/setup-hammerspoon' || { rc=$?; [ $rc -eq 142 ] && echo \"timed out after 1200s: hammerspoon: set MJConfigFile and load the hidutil LaunchAgent\"; exit $rc; }",
         "description": "hammerspoon: set MJConfigFile and load the hidutil LaunchAgent"
       },
@@ -128,10 +115,6 @@
       {
         "command": "perl -e 'alarm shift @ARGV; exec @ARGV' 1200 /bin/sh -c 'if command -v nvim >/dev/null 2>&1; then ./scripts/ops/setup-nvim-treesitter; else echo \"skip nvim: needs nvim\"; fi' || { rc=$?; [ $rc -eq 142 ] && echo \"timed out after 1200s: nvim: pre-install treesitter parsers\"; exit $rc; }",
         "description": "nvim: pre-install treesitter parsers"
-      },
-      {
-        "command": "perl -e 'alarm shift @ARGV; exec @ARGV' 1200 /bin/sh -c 'if command -v brew >/dev/null 2>&1; then ./scripts/setup/setup-upgrade-rust-cargo; else echo \"skip rust: needs brew\"; fi' || { rc=$?; [ $rc -eq 142 ] && echo \"timed out after 1200s: rust: install or update the stable toolchain with rustup\"; exit $rc; }",
-        "description": "rust: install or update the stable toolchain with rustup"
       },
       {
         "command": "perl -e 'alarm shift @ARGV; exec @ARGV' 1200 /bin/sh -c '[ -e \"$HOME/.config/dotfiles/sesh.local.toml\" ] || printf '\\''# Per-machine sesh sessions, not in git (for example work project sessions).\\n'\\'' > \"$HOME/.config/dotfiles/sesh.local.toml\"' || { rc=$?; [ $rc -eq 142 ] && echo \"timed out after 1200s: sesh: create the untracked per-machine sessions file\"; exit $rc; }",

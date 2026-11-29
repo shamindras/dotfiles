@@ -126,7 +126,7 @@ alarm` since macOS has no `timeout`): a hung step exits 142, prints
 | `check-invariants`  | `test_static`  | Runs each `docs/decisions/inv-*.md` `verify` command                                      |
 | `check-paths`       | `test_static`  | Grep gates: repo and notes paths via `REPOS_DIR`/`NOTES_DIR`, no `/Users/<name>`          |
 | `check-doctor`      | `test_sandbox` | doctor with `PATH=/usr/bin:/bin` changes nothing; paste block parses                      |
-| `check-hammerspoon` | `test_static`  | `apps.lua` builder headless with lua: both profiles, off units, baseline tables           |
+| `check-hammerspoon` | `test_static`  | `apps.lua` and `actions.lua` headless with lua: profiles, off units, Raycast/Spotlight    |
 | `check-dropbox`     | `test_sandbox` | `just dropbox_finish` vs a fake Dropbox: link created/repointed, collision refused, notes |
 | `check-layout`      | `test_static`  | Allow-list; no token in `hosts.yml`; nothing tracked is ignored; Claude state ignored    |
 | `check-workflows`   | `test_static`  | zizmor (auditor persona) over `.github`; SKIP without uvx or pipx                        |
@@ -184,11 +184,21 @@ standalone entry point).
 
 ## setup-macos
 
-Two settings come from the profile, read with `plutil` from
+Six settings come from the profile, read with `plutil` from
 `~/.config/dotfiles/resolved.json` (no profile names in the script):
-`remote_login` (home: Remote Login on; work: left alone) and
-`quarantine_warning` (home: off; work: on). Without the file both are left
-as they are.
+
+| Setting                  | Home                                  | Work                |
+| ------------------------ | ------------------------------------- | ------------------- |
+| `remote_login`           | Remote Login on                       | left alone          |
+| `quarantine_warning`     | warning off                           | warning on          |
+| `disk_image_skip_verify` | disk images open unverified           | left alone (verify) |
+| `login_window_info`      | host info + lock screen message       | left alone          |
+| `airdrop_all_interfaces` | AirDrop browses every interface       | left alone          |
+| `system_wide_tweaks`     | boot sound muted, `/Volumes` shown    | left alone          |
+
+Without the file all six are left as they are. The last four exist for
+Xero's open source and security checks
+(`docs/decisions/adr-20-work-open-source-review.md`).
 
 Applies `defaults write` commands for system preferences, Finder, Dock,
 Aerospace, and third-party apps (Skim, Preview, DjView). Manages Login Items
@@ -251,9 +261,10 @@ mechanism. Cleans up redundant login items for apps that do.
 | sketchybar           | brew service (LaunchAgent) | `manifest.json`     |
 
 To add a new login item, append its path to the `login_items` array in
-`setup-macos`. For apps with their own startup mechanism (brew services,
-LaunchAgent, in-app config), do NOT add a login item — use the app's
-native mechanism instead.
+`setup-macos`. An app missing from `/Applications` (off in this profile, or
+not installed yet) is skipped. For apps with their own startup mechanism
+(brew services, LaunchAgent, in-app config), do NOT add a login item — use
+the app's native mechanism instead.
 
 ### Version sensitivity
 

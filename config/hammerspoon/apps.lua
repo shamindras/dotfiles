@@ -12,7 +12,7 @@
 
 local M = {}
 
--- {{{ Pure builder
+-- {{{ Pure builders
 
 local QUIT_IDLE = 10000
 
@@ -95,15 +95,29 @@ function M.build(resolved, opts)
   sort(open)
   sort(quit)
 
-  local function hud(prefix, list, icons)
-    local parts = { prefix }
-    for _, b in ipairs(list) do
-      table.insert(parts, b.key .. ':' .. icons[b.key])
-    end
-    return table.concat(parts, ' ')
-  end
+  return open, quit, M.hud('(o)▸', open, open_icons), M.hud('(q)▸', quit, quit_icons)
+end
 
-  return open, quit, hud('(o)▸', open, open_icons), hud('(q)▸', quit, quit_icons)
+---HUD label for a group: prefix, then key:icon for each binding in order.
+---@param prefix string e.g. '(o)▸'
+---@param list table bindings with a key field
+---@param icons table|nil key -> icon (nil: each binding's own icon field)
+---@return string
+function M.hud(prefix, list, icons)
+  local parts = { prefix }
+  for _, b in ipairs(list) do
+    table.insert(parts, b.key .. ':' .. ((icons and icons[b.key]) or b.icon or '?'))
+  end
+  return table.concat(parts, ' ')
+end
+
+---Is a unit managed (installed by this repo) in the resolved profile?
+---@param resolved table|nil decoded resolved.json
+---@param name string unit name, e.g. 'raycast'
+---@return boolean
+function M.managed(resolved, name)
+  local unit = resolved and resolved.units and resolved.units[name]
+  return unit ~= nil and unit.state == 'managed'
 end
 
 -- }}}
@@ -121,7 +135,8 @@ local function registry_path()
   return real and (real .. '/../../generated/home/resolved.json') or fixed
 end
 
----Read resolved.json and build the groups; never throws.
+---Read resolved.json and build the groups; never throws. The fifth value
+---is the decoded registry (nil when missing) for other per-profile choices.
 function M.load(opts)
   local path = registry_path()
   local ok, resolved = pcall(hs.json.read, path)
@@ -129,7 +144,8 @@ function M.load(opts)
     hs.alert.show('leader: no app registry at ' .. path .. ' (open/quit groups empty)', 6)
     resolved = nil
   end
-  return M.build(resolved, opts)
+  local open, quit, open_hud, quit_hud = M.build(resolved, opts)
+  return open, quit, open_hud, quit_hud, resolved
 end
 
 -- }}}
