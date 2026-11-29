@@ -30,7 +30,6 @@ brew "parallel"
 brew "ripgrep"
 brew "ripgrep-all"
 brew "rsync"
-brew "rustup"
 brew "sesh"
 brew "sevenzip"
 brew "starship"
@@ -91,7 +90,6 @@ brew "zk"
 # module: personal
 brew "djvulibre"
 brew "ffmpeg"
-brew "newsboat"
 
 # module: terminal
 cask "font-jetbrains-mono-nerd-font"

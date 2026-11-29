@@ -37,8 +37,6 @@
   {
     "link": {
       "${HOME}/.zshenv": "config/zsh/.zshenv",
-      "${HOME}/Library/Application Support/Code/User/keybindings.json": "config/vscode/keybindings.json",
-      "${HOME}/Library/Application Support/Code/User/settings.json": "config/vscode/settings.json",
       "${HOME}/Library/Application Support/espanso": "config/espanso",
       "${XDG_CONFIG_HOME}/aerospace": "generated/work/aerospace",
       "${XDG_CONFIG_HOME}/atuin": "config/atuin",
@@ -62,7 +60,6 @@
       "${XDG_CONFIG_HOME}/hammerspoon": "config/hammerspoon",
       "${XDG_CONFIG_HOME}/lazygit": "config/lazygit",
       "${XDG_CONFIG_HOME}/marimo": "config/marimo",
-      "${XDG_CONFIG_HOME}/newsboat": "config/newsboat",
       "${XDG_CONFIG_HOME}/npm": "config/npm",
       "${XDG_CONFIG_HOME}/nvim": "config/nvim",
       "${XDG_CONFIG_HOME}/parallel": "config/parallel",
@@ -128,10 +125,6 @@
       {
         "command": "perl -e 'alarm shift @ARGV; exec @ARGV' 1200 /bin/sh -c 'if command -v nvim >/dev/null 2>&1; then ./scripts/ops/setup-nvim-treesitter; else echo \"skip nvim: needs nvim\"; fi' || { rc=$?; [ $rc -eq 142 ] && echo \"timed out after 1200s: nvim: pre-install treesitter parsers\"; exit $rc; }",
         "description": "nvim: pre-install treesitter parsers"
-      },
-      {
-        "command": "perl -e 'alarm shift @ARGV; exec @ARGV' 1200 /bin/sh -c 'if command -v brew >/dev/null 2>&1; then ./scripts/setup/setup-upgrade-rust-cargo; else echo \"skip rust: needs brew\"; fi' || { rc=$?; [ $rc -eq 142 ] && echo \"timed out after 1200s: rust: install or update the stable toolchain with rustup\"; exit $rc; }",
-        "description": "rust: install or update the stable toolchain with rustup"
       },
       {
         "command": "perl -e 'alarm shift @ARGV; exec @ARGV' 1200 /bin/sh -c '[ -e \"$HOME/.config/dotfiles/sesh.local.toml\" ] || printf '\\''# Per-machine sesh sessions, not in git (for example work project sessions).\\n'\\'' > \"$HOME/.config/dotfiles/sesh.local.toml\"' || { rc=$?; [ $rc -eq 142 ] && echo \"timed out after 1200s: sesh: create the untracked per-machine sessions file\"; exit $rc; }",

@@ -332,11 +332,6 @@ run = "layout floating"
 if.app-id = "com.apple.TextEdit"
 run = "move-node-to-workspace Q"
 
-# vscode
-[[on-window-detected]]
-if.app-id = "com.microsoft.VSCode"
-run = "move-node-to-workspace S"
-
 # wezterm
 [[on-window-detected]]
 if.app-id = "com.github.wez.wezterm"
