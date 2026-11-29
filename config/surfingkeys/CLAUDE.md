@@ -29,6 +29,7 @@ keys spread the base and append their own:
 | `[...baseVideoUnmapKeys, 't', 'c']`           | `['f', 'm', 't', 'c']`   | YouTube                                                                                       |
 | `[...baseVideoUnmapKeys, 't', 'c', 'w']`     | `['f', 'm', 't', 'c', 'w']` | Bilibili                                                                                   |
 | `[...baseVideoUnmapKeys, 'c', 'j', 'k']`     | `['f', 'm', 'c', 'j', 'k']` | Crunchyroll                                                                                |
+| `[...baseVideoUnmapKeys, 'a', 'c']`          | `['f', 'm', 'a', 'c']`   | SBS On Demand (`sbs.com.au/ondemand` only; a = audio description, c = subtitles)             |
 
 ## Site-Specific Key Unmapping (Non-Video)
 

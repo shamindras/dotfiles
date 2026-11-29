@@ -547,6 +547,11 @@ baseVideoUnmapKeys.forEach(key => {
     api.unmap(key, /iview\.abc\.net\.au/);
 });
 
+// SBS On Demand - /ondemand section only (a = audio description, c = subtitles)
+[...baseVideoUnmapKeys, 'a', 'c'].forEach(key => {
+    api.unmap(key, /sbs\.com\.au\/ondemand/);
+});
+
 // iView ABC - Use runtime conditional for / remapping
 if (/iview\.abc\.net\.au/.test(window.location.host)) {
     api.unmap('/');
