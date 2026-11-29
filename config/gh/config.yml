@@ -44,4 +44,7 @@ http_unix_socket:
 # What web browser gh should use when opening URLs. If blank, will refer to
 # environment.
 browser: firefox
+# Whether gh sends usage telemetry to GitHub. Off here.
+# Supported values: enabled, disabled
+telemetry: disabled
 version: "1"

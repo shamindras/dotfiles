@@ -19,6 +19,7 @@ and bat as pager.
 - **Git protocol**: `ssh`
 - **Browser**: firefox
 - **Pager**: bat
+- **Telemetry**: `disabled` (gh sends usage telemetry to GitHub by default)
 - **Aliases** (25+):
   - Repo: `clone` → `repo clone`, `clp` (clone to `$REPOS_DIR/`, default `~/repos`)
   - PR: `co` (checkout), `diff`, `merge`, `vpr` (view in browser)
