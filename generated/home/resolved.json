@@ -133,7 +133,6 @@
     "ouch",
     "outlook",
     "oxipng",
-    "p7zip",
     "pandoc",
     "pandoc-crossref",
     "parallel",
@@ -159,6 +158,7 @@
     "zoxide",
     "sesh",
     "tmux",
+    "sevenzip",
     "shared-mime-info",
     "shellcheck",
     "shottr",
@@ -315,7 +315,6 @@
     "oracle-jdk": "oracle-jdk",
     "ouch": "ouch",
     "oxipng": "oxipng",
-    "p7zip": "p7zip",
     "pandoc": "pandoc",
     "pandoc-crossref": "pandoc-crossref",
     "parallel": "parallel",
@@ -336,6 +335,7 @@
     "zoxide": "zoxide",
     "sesh": "sesh",
     "tmux": "tmux",
+    "sevenzip": "sevenzip",
     "shared-mime-info": "shared-mime-info",
     "shellcheck": "shellcheck",
     "shottr": "shottr",
@@ -1043,11 +1043,6 @@
       "module": "personal",
       "reason": "module personal is on"
     },
-    "p7zip": {
-      "state": "managed",
-      "module": "core",
-      "reason": "module core is on"
-    },
     "pandoc": {
       "state": "managed",
       "module": "docs",
@@ -1200,6 +1195,11 @@
       "reason": "module desktop is on"
     },
     "sesh": {
+      "state": "managed",
+      "module": "core",
+      "reason": "module core is on"
+    },
+    "sevenzip": {
       "state": "managed",
       "module": "core",
       "reason": "module core is on"

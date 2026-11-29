@@ -38,9 +38,9 @@
         "jq",
         "just",
         "ouch",
-        "p7zip",
         "ripgrep-all",
         "rsync",
+        "sevenzip",
         "unar",
         "xdg-ninja",
         "yq",
@@ -1011,7 +1011,7 @@
           "needs": ["ya"]
         }
       ],
-      "requires": ["djvulibre", "ffmpeg", "imagemagick", "ouch", "p7zip", "poppler", "unar"]
+      "requires": ["djvulibre", "ffmpeg", "imagemagick", "ouch", "poppler", "sevenzip", "unar"]
     },
     "zen": {
       "module": "personal",

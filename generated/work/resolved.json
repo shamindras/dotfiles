@@ -84,7 +84,6 @@
     "nvim",
     "ouch",
     "outlook",
-    "p7zip",
     "pandoc",
     "parallel",
     "photo-booth",
@@ -103,6 +102,7 @@
     "zoxide",
     "sesh",
     "tmux",
+    "sevenzip",
     "shellcheck",
     "skim",
     "spotify",
@@ -186,7 +186,6 @@
     "tree-sitter-cli": "tree-sitter-cli",
     "neovim": "nvim",
     "ouch": "ouch",
-    "p7zip": "p7zip",
     "pandoc": "pandoc",
     "parallel": "parallel",
     "poppler": "poppler",
@@ -200,6 +199,7 @@
     "zoxide": "zoxide",
     "sesh": "sesh",
     "tmux": "tmux",
+    "sevenzip": "sevenzip",
     "shellcheck": "shellcheck",
     "skim": "skim",
     "spotify": "spotify",
@@ -611,11 +611,6 @@
         "workspace": "1"
       }
     },
-    "p7zip": {
-      "state": "managed",
-      "module": "core",
-      "reason": "module core is on"
-    },
     "pandoc": {
       "state": "managed",
       "module": "docs",
@@ -723,6 +718,11 @@
       "reason": "module desktop is on"
     },
     "sesh": {
+      "state": "managed",
+      "module": "core",
+      "reason": "module core is on"
+    },
+    "sevenzip": {
       "state": "managed",
       "module": "core",
       "reason": "module core is on"
