@@ -17,7 +17,7 @@ and bat as pager.
 ## Key Settings
 
 - **Git protocol**: `ssh`
-- **Browser**: firefox
+- **Browser**: blank, so gh follows `$BROWSER` (Firefox where installed, else the macOS default browser)
 - **Pager**: bat
 - **Telemetry**: `disabled` (gh sends usage telemetry to GitHub by default)
 - **Aliases** (25+):

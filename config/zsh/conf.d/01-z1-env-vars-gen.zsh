@@ -6,7 +6,9 @@
 export EDITOR=${EDITOR:-nvim}
 export VISUAL=${VISUAL:-nvim}
 export PAGER=${PAGER:-less}
-export BROWSER=${BROWSER:-firefox}
+# Firefox only where it is installed (its folder joins PATH below); without
+# it BROWSER stays unset and tools open the macOS default browser.
+[[ -x /Applications/Firefox.app/Contents/MacOS/firefox ]] && export BROWSER=${BROWSER:-firefox}
 
 # Encodings, languges and misc settings
 export LANG=en_US.UTF-8
