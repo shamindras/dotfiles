@@ -251,9 +251,10 @@ mechanism. Cleans up redundant login items for apps that do.
 | sketchybar           | brew service (LaunchAgent) | `manifest.json`     |
 
 To add a new login item, append its path to the `login_items` array in
-`setup-macos`. For apps with their own startup mechanism (brew services,
-LaunchAgent, in-app config), do NOT add a login item — use the app's
-native mechanism instead.
+`setup-macos`. An app missing from `/Applications` (off in this profile, or
+not installed yet) is skipped. For apps with their own startup mechanism
+(brew services, LaunchAgent, in-app config), do NOT add a login item — use
+the app's native mechanism instead.
 
 ### Version sensitivity
 

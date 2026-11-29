@@ -533,6 +533,7 @@ login_items=(
 )
 
 for app in "${login_items[@]}"; do
+  [[ -d "${app}" ]] || continue # off in this profile, or not installed yet
   app_name=$(basename "${app}" .app)
   if ! osascript -e "tell application \"System Events\" to get the name of every login item" 2>/dev/null | grep -q "${app_name}"; then
     osascript -e "tell application \"System Events\" to make login item at end with properties {path:\"${app}\", hidden:false}"

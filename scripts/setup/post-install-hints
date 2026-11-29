@@ -36,13 +36,15 @@ printf "      1. Find this Mac's LAN IP: System Settings → Wi-Fi → Details�
 printf "      2. From your phone, confirm: ssh %s@<ip>\n" "$(id -un)"
 printf "      If the keyboard ever wedges: ssh in from the phone and run pkill -x Hammerspoon\n"
 printf "\n"
-printf "   🚀 Raycast\n"
-printf "      1. Open Raycast and sign in\n"
-printf "      2. Run: just raycast_import\n"
-printf "      3. Enter export passphrase (🔐 see password manager)\n"
-printf "      4. Reinstall Store extensions + re-auth OAuth tokens\n"
-printf "      📖 See: config/raycast/CLAUDE.md\n"
-printf "\n"
+if [[ -d /Applications/Raycast.app ]]; then
+    printf "   🚀 Raycast\n"
+    printf "      1. Open Raycast and sign in\n"
+    printf "      2. Run: just raycast_import\n"
+    printf "      3. Enter export passphrase (🔐 see password manager)\n"
+    printf "      4. Reinstall Store extensions + re-auth OAuth tokens\n"
+    printf "      📖 See: config/raycast/CLAUDE.md\n"
+    printf "\n"
+fi
 if [[ -d /Applications/Dropbox.app ]]; then
     printf "   📦 Dropbox (pin files local)\n"
     printf "      Fresh installs default new files to online-only placeholders\n"
