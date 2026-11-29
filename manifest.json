@@ -444,7 +444,7 @@
         "${XDG_CONFIG_HOME}/git": "config/git",
         "${XDG_CONFIG_HOME}/dotfiles/gitconfig": "generated/{profile}/gitconfig"
       },
-      "requires": ["delta", "gh", "ssh"]
+      "requires": ["delta", "gh"]
     },
     "glow": {
       "module": "core",
@@ -1113,6 +1113,7 @@
         "font-commit-mono-nerd-font": "managed",
         "font-sf-pro": "off",
         "gdal": "off",
+        "gh-dash": "off",
         "google-chrome": "external",
         "imagemagick": "managed",
         "keychain-access": "managed",
@@ -1133,6 +1134,7 @@
         "shottr": "off",
         "skim": "managed",
         "spotify": "off",
+        "ssh": "off",
         "system-settings": "managed",
         "textedit": "managed",
         "vscode": "off",

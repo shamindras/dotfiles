@@ -27,3 +27,6 @@ Telemetry the review noted is off in both profiles: Homebrew analytics from the 
 The audit before the first work run (2026-11-29) trimmed further: Rust, newsboat (with its `feed` session) and VS Code
 are off at work, `setup-macos` skips its two remaining root-level tweaks there (`system_wide_tweaks`), HTTPie's update
 check is off, and leader keys for apps a profile lacks (NordVPN pause, YouTube in Firefox) are unbound.
+
+GitHub at work is Xero's GitHub Enterprise, set up by hand: the `ssh` and `gh-dash` units are off there (no Homebrew
+OpenSSH, nothing linked into `~/.ssh`, no extension installs), and `setup-github-auth` is a home-only script.

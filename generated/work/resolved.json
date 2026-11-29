@@ -58,9 +58,7 @@
     "font-symbols-only-nerd-font",
     "fzf",
     "gh",
-    "gh-dash",
     "ghostty",
-    "ssh",
     "git",
     "glow",
     "gnupg",
@@ -162,7 +160,6 @@
     "fzf": "fzf",
     "gh": "gh",
     "ghostty": "ghostty",
-    "openssh": "ssh",
     "git": "git",
     "gnupg": "gnupg",
     "gum": "gum",
@@ -424,11 +421,6 @@
       "reason": "module core is on"
     },
     "gh": {
-      "state": "managed",
-      "module": "git",
-      "reason": "module git is on"
-    },
-    "gh-dash": {
       "state": "managed",
       "module": "git",
       "reason": "module git is on"
@@ -721,11 +713,6 @@
         "workspace": "P",
         "quit_workspace": "W"
       }
-    },
-    "ssh": {
-      "state": "managed",
-      "module": "git",
-      "reason": "module git is on"
     },
     "starship": {
       "state": "managed",

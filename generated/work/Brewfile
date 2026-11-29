@@ -76,7 +76,6 @@ brew "git"
 brew "git-delta"
 brew "gnupg"
 brew "lazygit"
-brew "openssh"
 brew "prek"
 
 # module: lint

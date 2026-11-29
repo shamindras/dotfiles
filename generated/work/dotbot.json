@@ -52,7 +52,6 @@
       "${XDG_CONFIG_HOME}/dotfiles/gitconfig": "generated/work/gitconfig",
       "${XDG_CONFIG_HOME}/dotfiles/resolved.json": "generated/work/resolved.json",
       "${XDG_CONFIG_HOME}/fastfetch": "config/fastfetch",
-      "${XDG_CONFIG_HOME}/gh-dash": "config/gh-dash",
       "${XDG_CONFIG_HOME}/gh/config.yml": "config/gh/config.yml",
       "${XDG_CONFIG_HOME}/ghostty": "config/ghostty",
       "${XDG_CONFIG_HOME}/git": "config/git",
@@ -70,7 +69,6 @@
       "${XDG_CONFIG_HOME}/sesh/scripts": "config/sesh/scripts",
       "${XDG_CONFIG_HOME}/sesh/sesh.toml": "generated/work/sesh.toml",
       "${XDG_CONFIG_HOME}/sketchybar": "config/sketchybar",
-      "${XDG_CONFIG_HOME}/ssh": "config/ssh",
       "${XDG_CONFIG_HOME}/starship": "config/starship",
       "${XDG_CONFIG_HOME}/stylua": "config/stylua",
       "${XDG_CONFIG_HOME}/tealdeer": "config/tealdeer",
@@ -81,8 +79,7 @@
       "${XDG_CONFIG_HOME}/wget": "config/wget",
       "${XDG_CONFIG_HOME}/yazi": "config/yazi",
       "${XDG_CONFIG_HOME}/zk": "config/zk",
-      "${XDG_CONFIG_HOME}/zsh": "config/zsh",
-      "${HOME}/.ssh/config": "${XDG_CONFIG_HOME}/ssh/config"
+      "${XDG_CONFIG_HOME}/zsh": "config/zsh"
     }
   },
   {
@@ -106,14 +103,6 @@
       {
         "command": "perl -e 'alarm shift @ARGV; exec @ARGV' 1200 /bin/sh -c 'if command -v espanso >/dev/null 2>&1; then espanso service register; else echo \"skip espanso: needs espanso\"; fi' || { rc=$?; [ $rc -eq 142 ] && echo \"timed out after 1200s: espanso: register the espanso service\"; exit $rc; }",
         "description": "espanso: register the espanso service"
-      },
-      {
-        "command": "perl -e 'alarm shift @ARGV; exec @ARGV' 1200 /bin/sh -c 'if command -v gh >/dev/null 2>&1; then if gh auth status >/dev/null 2>&1; then gh extension install dlvhdr/gh-dash; else echo \"skip gh-dash: gh is not logged in (gh auth login --web)\"; fi; else echo \"skip gh-dash: needs gh\"; fi' || { rc=$?; [ $rc -eq 142 ] && echo \"timed out after 1200s: gh-dash: install the gh-dash extension\"; exit $rc; }",
-        "description": "gh-dash: install the gh-dash extension"
-      },
-      {
-        "command": "perl -e 'alarm shift @ARGV; exec @ARGV' 1200 /bin/sh -c 'if command -v gh >/dev/null 2>&1; then if gh auth status >/dev/null 2>&1; then gh extension upgrade --all; else echo \"skip gh extensions: gh is not logged in\"; fi; else echo \"skip gh-dash: needs gh\"; fi' || { rc=$?; [ $rc -eq 142 ] && echo \"timed out after 1200s: gh-dash: upgrade gh extensions\"; exit $rc; }",
-        "description": "gh-dash: upgrade gh extensions"
       },
       {
         "command": "perl -e 'alarm shift @ARGV; exec @ARGV' 1200 /bin/sh -c './scripts/setup/setup-hammerspoon' || { rc=$?; [ $rc -eq 142 ] && echo \"timed out after 1200s: hammerspoon: set MJConfigFile and load the hidutil LaunchAgent\"; exit $rc; }",
