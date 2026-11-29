@@ -149,6 +149,11 @@ built from the bindings' `icon` fields (`apps.hud`), so unbound keys drop
 out; at home they equal the static labels in `config/bin/leader-hud`, which
 `check-hammerspoon` asserts.
 
+Two more leaves follow their app the same way: `r → n` (NordVPN pause) is
+bound only where `nordvpn` is managed, and `u → i` (YouTube in a private
+Firefox window) only where `firefox` is. The `urls` HUD is built from the
+bindings too.
+
 ### Focus restore for Raycast deeplinks (`restore_focus`)
 
 Raycast restores focus to the previous app only when summoned via its

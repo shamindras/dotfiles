@@ -92,7 +92,7 @@ hs = {
 }
 local actions = require('actions')
 for _, g in ipairs(actions.leader_groups) do
-  if g.name == 'run' or g.name == 'search' then
+  if g.name == 'run' or g.name == 'search' or g.name == 'urls' then
     for _, b in ipairs(g.target.bindings) do
       io.write(g.name, '\t', b.key, '\t', b.label, '\t', b.cmd or 'fn', '\n')
     end
@@ -103,13 +103,13 @@ end
 
 
 def run_actions(resolved):
-    """Bindings and HUD labels of the run and search groups for one registry."""
+    """Bindings and HUD labels of the run, search and urls groups for one registry."""
     code = ACTIONS_DRIVER % {
         "dir": lua_literal(os.path.join(REPO, "config", "hammerspoon")),
         "resolved": lua_literal(resolved),
     }
     out = subprocess.run(["lua", "-"], input=code, capture_output=True, text=True, check=True).stdout
-    binds, huds = {"run": [], "search": []}, {}
+    binds, huds = {"run": [], "search": [], "urls": []}, {}
     for line in out.splitlines():
         f = line.split("\t")
         if f[0] == "HUD":
@@ -198,10 +198,13 @@ def main():
         else:
             report(not uses and search_keys == ["c", "f"], "%s: no raycast, search c/f go to Spotlight" % p,
                    "search %s, raycast leaves %s" % (search_keys, [b[1] for b in uses]))
-        for g in ("run", "search"):
+        for unit, group, key in (("nordvpn", "run", "n"), ("firefox", "urls", "i")):
+            on = resolved[p]["units"].get(unit, {}).get("state") == "managed"
+            report((key in [b[0] for b in binds[group]]) == on, "%s: %s %s is bound only with %s" % (p, group, key, unit))
+        for g in ("run", "search", "urls"):
             hud_keys = re.findall(r" (\w):", huds.get(g, ""))
             report(hud_keys == [b[0] for b in binds[g]], "%s: %s HUD lists exactly the bound keys" % (p, g), huds.get(g, ""))
-            if raycast:
+            if raycast or g == "urls" and "i" in hud_keys:
                 report(huds.get(g) == static_hud(g), "%s: %s HUD matches config/bin/leader-hud" % (p, g),
                        "%s vs %s" % (huds.get(g), static_hud(g)))
 
