@@ -21,14 +21,18 @@ printf "         hs -c \"hs.settings.set('home_address', '<street address>')\" &
 printf "      (MJConfigFile defaults write + hidutil LaunchAgent handled by setup-hammerspoon)\n"
 printf "\n"
 printf "   🔑 GitHub (once per Mac, by hand)\n"
-printf "      1. gh auth login --web\n"
-printf "      2. gh auth refresh -h github.com -s admin:public_key,admin:ssh_signing_key\n"
-printf "      3. scripts/setup/setup-github-auth          # SSH key for push and signing\n"
-printf "      Work Mac: scripts/setup/setup-github-auth --email you@xero.com\n"
 helper_on="$(plutil -extract settings.git_gh_credential_helper raw -o - "${XDG_CONFIG_HOME:-$HOME/.config}/dotfiles/resolved.json" 2>/dev/null || echo unset)"
 if [[ "$helper_on" == false ]]; then
-    printf "      This profile has no git credential helper for github.com: HTTPS pushes need\n"
-    printf "      gh auth login plus git_gh_credential_helper set to true in manifest.json, or Xero's own method.\n"
+    # No gh credential helper in this profile (work): login, keys and SSH
+    # config follow the employer's own method, by hand.
+    printf "      This profile sets up no login, SSH key, SSH config or credential helper.\n"
+    printf "      Follow your employer's GitHub instructions by hand. Only the commit email:\n"
+    printf "        git config --file ~/.config/dotfiles/gitconfig.local user.email <work email>\n"
+    printf "      Do not run setup-github-auth here: it registers a key through gh on github.com.\n"
+else
+    printf "      1. gh auth login --web\n"
+    printf "      2. gh auth refresh -h github.com -s admin:public_key,admin:ssh_signing_key\n"
+    printf "      3. scripts/setup/setup-github-auth          # SSH key for push and signing\n"
 fi
 printf "\n"
 printf "   🛟 SSH-from-phone (home: Remote Login is on)\n"
