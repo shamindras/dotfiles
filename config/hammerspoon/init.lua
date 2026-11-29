@@ -13,6 +13,10 @@ hs.hotkey.alertDuration = 0
 -- Surface unhandled errors to the console rather than the system log.
 hs.crash.crashLogToNSLog = false
 
+-- Keep crash reports on this Mac: no upload to the Hammerspoon project's
+-- Sentry (they carry file paths and extension names).
+hs.uploadCrashData(false)
+
 -- Allow `package.path` to find sibling modules without a full path.
 package.path = hs.configdir .. '/?.lua;' .. package.path
 

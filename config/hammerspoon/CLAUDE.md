@@ -31,6 +31,12 @@ config/hammerspoon/
     └── com.local.hidutil-remap.plist       # Caps→F18 + F1..F12→media at login
 ```
 
+## Crash data
+
+`init.lua` calls `hs.uploadCrashData(false)`, so crash reports (which carry file
+paths and extension names) stay on the Mac and are not sent to the project's
+Sentry.
+
 ## XDG location
 
 Hammerspoon defaults to `~/.hammerspoon/`. The project is symlinked
