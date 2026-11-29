@@ -184,7 +184,7 @@ standalone entry point).
 
 ## setup-macos
 
-Five settings come from the profile, read with `plutil` from
+Six settings come from the profile, read with `plutil` from
 `~/.config/dotfiles/resolved.json` (no profile names in the script):
 
 | Setting                  | Home                                  | Work                |
@@ -194,8 +194,9 @@ Five settings come from the profile, read with `plutil` from
 | `disk_image_skip_verify` | disk images open unverified           | left alone (verify) |
 | `login_window_info`      | host info + lock screen message       | left alone          |
 | `airdrop_all_interfaces` | AirDrop browses every interface       | left alone          |
+| `system_wide_tweaks`     | boot sound muted, `/Volumes` shown    | left alone          |
 
-Without the file all five are left as they are. The last three exist for
+Without the file all six are left as they are. The last four exist for
 Xero's open source and security checks
 (`docs/decisions/adr-20-work-open-source-review.md`).
 

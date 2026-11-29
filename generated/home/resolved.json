@@ -12,6 +12,7 @@
     "disk_image_skip_verify": true,
     "login_window_info": true,
     "airdrop_all_interfaces": true,
+    "system_wide_tweaks": true,
     "sesh_sessions": [
       "blog",
       "career",

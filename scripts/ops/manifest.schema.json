@@ -335,6 +335,7 @@
             "disk_image_skip_verify",
             "login_window_info",
             "airdrop_all_interfaces",
+            "system_wide_tweaks",
             "git_signing",
             "git_gh_credential_helper"
           ],
@@ -362,6 +363,10 @@
             "airdrop_all_interfaces": {
               "type": "boolean",
               "description": "Let AirDrop browse every network interface (home: true; work: false, left as is)."
+            },
+            "system_wide_tweaks": {
+              "type": "boolean",
+              "description": "Mute the boot sound (nvram) and unhide /Volumes, both with sudo (home: true; work: false, left as is)."
             },
             "sesh_sessions": {
               "type": "array",

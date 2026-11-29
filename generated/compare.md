@@ -106,3 +106,4 @@ Settings that differ:
 | quarantine_warning       | false                                                          | true                                 |
 | remote_login             | true                                                           | false                                |
 | sesh_sessions            | ["blog", "career", "dots", "feed", "notes", "play", "scratch"] | ["dots", "feed", "notes", "scratch"] |
+| system_wide_tweaks       | true                                                           | false                                |

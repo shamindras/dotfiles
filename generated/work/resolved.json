@@ -12,6 +12,7 @@
     "disk_image_skip_verify": false,
     "login_window_info": false,
     "airdrop_all_interfaces": false,
+    "system_wide_tweaks": false,
     "sesh_sessions": [
       "dots",
       "feed",

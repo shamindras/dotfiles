@@ -36,8 +36,13 @@ echo "  General UI/UX..."
 #sudo scutil --set LocalHostName "0x6D746873"
 #sudo defaults write /Library/Preferences/SystemConfiguration/com.apple.smb.server NetBIOSName -string "0x6D746873"
 
-# Disable the sound effects on boot
-sudo nvram SystemAudioVolume=" "
+# Disable the sound effects on boot. Profile setting system_wide_tweaks: on
+# at home; at work firmware variables are left alone.
+if [[ "$(setting system_wide_tweaks)" == true ]]; then
+  sudo nvram SystemAudioVolume=" "
+else
+  echo "  boot sound: not managed for this profile; left as is."
+fi
 
 # Set highlight color to green
 defaults write NSGlobalDomain AppleHighlightColor -string "0.764700 0.976500 0.568600"
@@ -237,8 +242,12 @@ fi
 # Show the ~/Library folder
 chflags nohidden ~/Library
 
-# Show the /Volumes folder
-sudo chflags nohidden /Volumes
+# Show the /Volumes folder (profile setting system_wide_tweaks, as above)
+if [[ "$(setting system_wide_tweaks)" == true ]]; then
+  sudo chflags nohidden /Volumes
+else
+  echo "  /Volumes folder: not managed for this profile; left as is."
+fi
 
 # Remove Dropbox’s green checkmark icons in Finder
 # file=/Applications/Dropbox.app/Contents/Resources/emblem-dropbox-uptodate.icns
