@@ -9,6 +9,9 @@
     "notes_dir": "$HOME/notes",
     "remote_login": false,
     "quarantine_warning": true,
+    "disk_image_skip_verify": false,
+    "login_window_info": false,
+    "airdrop_all_interfaces": false,
     "sesh_sessions": [
       "dots",
       "feed",

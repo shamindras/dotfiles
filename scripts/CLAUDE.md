@@ -184,11 +184,20 @@ standalone entry point).
 
 ## setup-macos
 
-Two settings come from the profile, read with `plutil` from
+Five settings come from the profile, read with `plutil` from
 `~/.config/dotfiles/resolved.json` (no profile names in the script):
-`remote_login` (home: Remote Login on; work: left alone) and
-`quarantine_warning` (home: off; work: on). Without the file both are left
-as they are.
+
+| Setting                  | Home                                  | Work                |
+| ------------------------ | ------------------------------------- | ------------------- |
+| `remote_login`           | Remote Login on                       | left alone          |
+| `quarantine_warning`     | warning off                           | warning on          |
+| `disk_image_skip_verify` | disk images open unverified           | left alone (verify) |
+| `login_window_info`      | host info + lock screen message       | left alone          |
+| `airdrop_all_interfaces` | AirDrop browses every interface       | left alone          |
+
+Without the file all five are left as they are. The last three exist for
+Xero's open source and security checks
+(`docs/decisions/adr-20-work-open-source-review.md`).
 
 Applies `defaults write` commands for system preferences, Finder, Dock,
 Aerospace, and third-party apps (Skim, Preview, DjView). Manages Login Items

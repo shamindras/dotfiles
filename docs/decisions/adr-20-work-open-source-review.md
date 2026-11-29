@@ -16,3 +16,6 @@ profiles. A new work package gets the same three checks before it is turned on.
 
 Without Raycast, the Hammerspoon leader's search keys use Spotlight (`s f` files, `s c` clipboard) and the Raycast-only
 keys are unbound.
+
+`setup-macos` leaves three things alone at work, each a profile setting: disk image verification stays on, the login
+window (host info and lock screen message) is the employer's to set, and AirDrop is not widened to every interface.

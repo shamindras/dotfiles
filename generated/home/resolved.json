@@ -9,6 +9,9 @@
     "notes_dir": "$HOME/Dropbox/notes",
     "remote_login": true,
     "quarantine_warning": false,
+    "disk_image_skip_verify": true,
+    "login_window_info": true,
+    "airdrop_all_interfaces": true,
     "sesh_sessions": [
       "blog",
       "career",

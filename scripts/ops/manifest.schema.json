@@ -332,6 +332,9 @@
             "notes_dir",
             "remote_login",
             "quarantine_warning",
+            "disk_image_skip_verify",
+            "login_window_info",
+            "airdrop_all_interfaces",
             "git_signing",
             "git_gh_credential_helper"
           ],
@@ -347,6 +350,18 @@
             },
             "quarantine_warning": {
               "type": "boolean"
+            },
+            "disk_image_skip_verify": {
+              "type": "boolean",
+              "description": "Skip checksum verification when opening disk images (home: true; work: false, left at the macOS default)."
+            },
+            "login_window_info": {
+              "type": "boolean",
+              "description": "Write the login window host info and the lock screen message, both system-wide with sudo (home: true; work: false, left to the employer)."
+            },
+            "airdrop_all_interfaces": {
+              "type": "boolean",
+              "description": "Let AirDrop browse every network interface (home: true; work: false, left as is)."
             },
             "sesh_sessions": {
               "type": "array",

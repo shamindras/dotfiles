@@ -96,9 +96,12 @@ Settings that differ:
 
 | Setting                  | home                                                           | work                                 |
 | ------------------------ | -------------------------------------------------------------- | ------------------------------------ |
+| airdrop_all_interfaces   | true                                                           | false                                |
+| disk_image_skip_verify   | true                                                           | false                                |
 | git_email                | "shamindra.shrotriya@gmail.com"                                | null                                 |
 | git_gh_credential_helper | true                                                           | false                                |
 | git_signing              | true                                                           | false                                |
+| login_window_info        | true                                                           | false                                |
 | notes_dir                | "$HOME/Dropbox/notes"                                          | "$HOME/notes"                        |
 | quarantine_warning       | false                                                          | true                                 |
 | remote_login             | true                                                           | false                                |
