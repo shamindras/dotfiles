@@ -55,6 +55,9 @@ RULES_BEGIN = "# BEGIN manifest: window rules"
 RULES_END = "# END manifest: window rules"
 SESH_TEMPLATE = os.path.join("config", "sesh", "sesh.toml")
 SESH_LOCAL = "~/.config/dotfiles/sesh.local.toml"
+SURFINGKEYS_TEMPLATE = os.path.join("config", "surfingkeys", "surfingkeys-config.js")
+PERSONAL_SEARCH_BEGIN = "// BEGIN manifest: personal search engines"
+PERSONAL_SEARCH_END = "// END manifest: personal search engines"
 XDG_CREATE = [
     "${XDG_BIN_HOME}",
     "${XDG_CONFIG_HOME}",
@@ -450,6 +453,10 @@ def render_profile(m, profile):
     if states.get("sesh", "off") != "off" and os.path.exists(sesh_tpl):
         out["sesh.toml"] = "# %s Profile: %s.\n%s" % (
             HEADER, profile, sesh_config(open(sesh_tpl).read(), p["settings"].get("sesh_sessions")))
+    sk_tpl = os.path.join(REPO, SURFINGKEYS_TEMPLATE)
+    if states.get("surfingkeys", "off") != "off" and os.path.exists(sk_tpl):
+        out["surfingkeys-config.js"] = "// %s Profile: %s.\n// Paste this file into the Surfingkeys settings (;e, Advanced mode).\n%s" % (
+            HEADER, profile, surfingkeys_config(open(sk_tpl).read(), p["settings"]["personal_search_engines"]))
     out.update({
         "Brewfile": brewfile,
         "dotbot.json": json.dumps(dotbot, indent=2) + "\n",
@@ -523,6 +530,19 @@ def sesh_config(template, sessions):
         raise ManifestError("%s has no %r line to anchor the import" % (SESH_TEMPLATE, marker))
     imp = '%s\n\n# Per-machine sessions (not in git), created empty by install.\nimport = ["%s"]' % (marker, SESH_LOCAL)
     return text.replace(marker, imp, 1)
+
+
+def surfingkeys_config(template, personal):
+    """The Surfingkeys config, with the personal search engines block emptied
+    when personal is false (the marker lines stay, with a note between)."""
+    lines = template.split("\n")
+    if PERSONAL_SEARCH_BEGIN not in lines or PERSONAL_SEARCH_END not in lines:
+        raise ManifestError("%s has no %r / %r markers" % (SURFINGKEYS_TEMPLATE, PERSONAL_SEARCH_BEGIN, PERSONAL_SEARCH_END))
+    if personal:
+        return template
+    b, e = lines.index(PERSONAL_SEARCH_BEGIN), lines.index(PERSONAL_SEARCH_END)
+    note = "// Left out: this profile sets personal_search_engines to false."
+    return "\n".join(lines[: b + 1] + [note] + lines[e:])
 
 
 def comparison(m):

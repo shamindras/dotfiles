@@ -1,13 +1,30 @@
 # Surfingkeys Configuration
 
-- **Docs**: https://github.com/nicknisi/surfingkeys-config
-- **Installed version**: N/A (browser extension)
+- **Docs**: https://github.com/brookhong/Surfingkeys
+- **Installed version**: N/A (browser extension, installed in each browser by hand)
 
 ## File Structure
 
-| File                     | Purpose                              |
-| ------------------------ | ------------------------------------ |
-| `surfingkeys-config.js`  | Keybindings and omnibar settings     |
+| File                                        | Purpose                                                 |
+| ------------------------------------------- | ------------------------------------------------------- |
+| `surfingkeys-config.js`                     | Keybindings and omnibar settings (the one file to edit) |
+| `generated/<profile>/surfingkeys-config.js` | Rendered copy per profile; paste this one (see below)   |
+
+## Per-profile copy
+
+`just manifest_render` writes `generated/<profile>/surfingkeys-config.js` from
+`surfingkeys-config.js` (`docs/decisions/adr-21-surfingkeys-per-profile.md`).
+The block between `// BEGIN manifest: personal search engines` and
+`// END manifest: personal search engines` is kept only where the profile sets
+`personal_search_engines` in `manifest.json`:
+
+| Profile | `personal_search_engines` | Personal block (libgen `l`, Anna's Archive `n`, softarchive `s`, `Ctrl-l/n/s`) |
+| ------- | ------------------------- | ------------------------------------------------------------------------------ |
+| home    | `true`                    | kept (the copy equals the source plus a header)                                |
+| work    | `false`                   | left out                                                                       |
+
+Keep anything home-only inside the markers, and run `just manifest_render`
+after every edit (`just manifest_check` fails while a copy is stale).
 
 ## Key Settings
 
@@ -102,9 +119,28 @@ since they are not marimo-native and shadow nothing useful there.
 **Out of scope** (deferred; add if needed): `127.0.0.1:\d+`, `marimo.app`
 (WASM playground).
 
+## Loading into the browser
+
+Nothing syncs the file into the extension; paste it by hand on each Mac
+after a change. Use the profile's copy: Firefox at home, Chrome at work.
+
+1. On any page press `;e` to open the Surfingkeys settings, and switch to
+   Advanced mode.
+2. Replace the settings box with
+   `generated/<profile>/surfingkeys-config.js` (for example
+   `pbcopy < generated/work/surfingkeys-config.js`), then Save.
+
+Chrome only (Manifest V3):
+
+- **Allow User Scripts** on the extension's Details page
+  (`chrome://extensions`) lets the pasted code run (older Chrome: Developer
+  mode). If settings save but the keys do not change, check this first.
+- **Allow in Incognito** on the same page, so `;i` windows get the keys.
+- Chrome opens PDFs in Surfingkeys' own viewer; `;s` toggles back to
+  Chrome's.
+- `chrome://` pages, the Chrome Web Store and the new tab page never run
+  extensions.
+
 ## Development Notes
 
 - JavaScript config; Vimium-compatible mappings for consistency
-- Load into the Surfingkeys extension settings manually in **each browser
-  separately** (Firefox + Chrome) — there's no auto-sync from the dotfiles
-  repo to the extension storage

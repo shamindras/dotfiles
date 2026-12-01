@@ -26,6 +26,8 @@ matter and links, and `scripts/test/check-invariants` runs each invariant's `ver
 | [adr-17-no-recovery-guide](adr-17-no-recovery-guide.md)                         | adr       | No recovery guide in the repo                               |
 | [adr-18-signing-per-profile](adr-18-signing-per-profile.md)                     | adr       | Commit signing is a profile setting                         |
 | [adr-19-credential-helper-per-profile](adr-19-credential-helper-per-profile.md) | adr       | gh as git's credential helper is a profile setting          |
+| [adr-20-work-open-source-review](adr-20-work-open-source-review.md)             | adr       | Work packages pass Xero's open source checks                |
+| [adr-21-surfingkeys-per-profile](adr-21-surfingkeys-per-profile.md)             | adr       | Surfingkeys config is rendered per profile                  |
 | [inv-bootstrap-no-dropbox](inv-bootstrap-no-dropbox.md)                         | invariant | Bootstrap needs no Dropbox                                  |
 | [inv-bootstrap-no-ssh-key](inv-bootstrap-no-ssh-key.md)                         | invariant | Bootstrap needs no SSH key                                  |
 | [inv-generated-matches-manifest](inv-generated-matches-manifest.md)             | invariant | Generated files match the manifest                          |
