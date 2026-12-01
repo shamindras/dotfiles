@@ -34,6 +34,7 @@ SETTINGS = {
     "system_wide_tweaks": False,
     "git_signing": False,
     "git_gh_credential_helper": False,
+    "personal_search_engines": False,
 }
 
 BASE = {
@@ -381,6 +382,41 @@ class StepTimeoutTest(unittest.TestCase):
 
     def test_failure_keeps_its_exit_code(self):
         self.assertEqual(self.run_step({"command": "exit 3", "description": "fails"}).returncode, 3)
+
+
+class SurfingkeysTest(unittest.TestCase):
+    TEMPLATE = "\n".join([
+        "api.map('h', 'E');",
+        mf.PERSONAL_SEARCH_BEGIN,
+        "api.addSearchAlias('l', 'libgen', 'https://example.org/?q=');",
+        mf.PERSONAL_SEARCH_END,
+        "settings.omnibarMaxResults = 10;",
+    ])
+
+    def test_personal_profile_keeps_the_template(self):
+        self.assertEqual(mf.surfingkeys_config(self.TEMPLATE, True), self.TEMPLATE)
+
+    def test_other_profile_empties_the_block_and_keeps_the_rest(self):
+        text = mf.surfingkeys_config(self.TEMPLATE, False)
+        self.assertNotIn("libgen", text)
+        self.assertIn("api.map('h', 'E');", text)
+        self.assertIn("settings.omnibarMaxResults = 10;", text)
+        self.assertIn(mf.PERSONAL_SEARCH_BEGIN, text)
+        self.assertIn(mf.PERSONAL_SEARCH_END, text)
+
+    def test_missing_markers_are_an_error(self):
+        with self.assertRaises(mf.ManifestError):
+            mf.surfingkeys_config("api.map('h', 'E');", False)
+
+    def test_real_work_copy_has_no_personal_search_engines(self):
+        with open(mf.MANIFEST) as f:
+            m = json.load(f)
+        for p in sorted(m["profiles"]):
+            out = mf.render_profile(m, p)
+            if not m["profiles"][p]["settings"]["personal_search_engines"]:
+                self.assertIn("surfingkeys-config.js", out, p)
+                for word in ("libgen", "annas-archive", "softarchive"):
+                    self.assertNotIn(word, out["surfingkeys-config.js"].lower(), p)
 
 
 class CanonicalTest(unittest.TestCase):

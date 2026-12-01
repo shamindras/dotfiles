@@ -20,7 +20,8 @@
     ],
     "git_name": "Shamindra Shrotriya",
     "git_signing": false,
-    "git_gh_credential_helper": false
+    "git_gh_credential_helper": false,
+    "personal_search_engines": false
   },
   "order": [
     "font-jetbrains-mono-nerd-font",
@@ -104,6 +105,7 @@
     "skim",
     "starship",
     "stylua",
+    "surfingkeys",
     "system-settings",
     "tealdeer",
     "television",
@@ -723,6 +725,11 @@
       "state": "managed",
       "module": "lint",
       "reason": "module lint is on"
+    },
+    "surfingkeys": {
+      "state": "managed",
+      "module": "apps",
+      "reason": "set in profile work"
     },
     "system-settings": {
       "state": "managed",

@@ -337,7 +337,8 @@
             "airdrop_all_interfaces",
             "system_wide_tweaks",
             "git_signing",
-            "git_gh_credential_helper"
+            "git_gh_credential_helper",
+            "personal_search_engines"
           ],
           "properties": {
             "repos_dir": {
@@ -391,6 +392,10 @@
             "git_gh_credential_helper": {
               "type": "boolean",
               "description": "Use gh as git's credential helper for github.com HTTPS (home: true; work: false until Xero's setup is known)."
+            },
+            "personal_search_engines": {
+              "type": "boolean",
+              "description": "Keep the personal search engines block of the Surfingkeys config (libgen, Anna's Archive, softarchive) in the rendered copy (home: true; work: false)."
             }
           }
         }

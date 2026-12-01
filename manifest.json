@@ -1094,7 +1094,8 @@
         "git_name": "Shamindra Shrotriya",
         "git_email": "shamindra.shrotriya@gmail.com",
         "git_signing": true,
-        "git_gh_credential_helper": true
+        "git_gh_credential_helper": true,
+        "personal_search_engines": true
       }
     },
     "work": {
@@ -1135,6 +1136,7 @@
         "skim": "managed",
         "spotify": "off",
         "ssh": "off",
+        "surfingkeys": "managed",
         "system-settings": "managed",
         "textedit": "managed",
         "vscode": "off",
@@ -1157,7 +1159,8 @@
         "sesh_sessions": ["dots", "notes", "scratch"],
         "git_name": "Shamindra Shrotriya",
         "git_signing": false,
-        "git_gh_credential_helper": false
+        "git_gh_credential_helper": false,
+        "personal_search_engines": false
       }
     }
   }
