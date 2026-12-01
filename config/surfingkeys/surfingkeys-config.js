@@ -289,7 +289,7 @@ api.removeSearchAlias('b');  // Remove Baidu
 api.removeSearchAlias('d');  // Remove DuckDuckGo (default)
 api.removeSearchAlias('g');  // Remove Google (will re-add with our settings)
 api.removeSearchAlias('h');  // Remove GitHub
-api.removeSearchAlias('s');  // Remove Stack Overflow (will re-add softarchive)
+api.removeSearchAlias('s');  // Remove Stack Overflow (home re-adds s in STEP 5)
 api.removeSearchAlias('w');  // Remove Bing
 api.removeSearchAlias('y');  // Remove YouTube (will re-add)
 
@@ -305,17 +305,9 @@ api.addSearchAlias('k', 'duckduckgo', 'https://duckduckgo.com/?q=', 's', 'https:
         return r.phrase;
     });
 });
-api.addSearchAlias('l', 'libgen', 'https://libgen.li/index.php?columns%5B%5D=t&columns%5B%5D=a&columns%5B%5D=s&columns%5B%5D=y&columns%5B%5D=p&columns%5B%5D=i&objects%5B%5D=f&objects%5B%5D=e&objects%5B%5D=s&objects%5B%5D=a&objects%5B%5D=p&objects%5B%5D=w&topics%5B%5D=l&res=100&filesuns=all&curtab=f&order=year&ordermode=desc&req=');
 api.addSearchAlias('m', 'google-maps', 'https://www.google.com/maps?q=', 's', 'https://www.google.com/complete/search?client=chrome&q=', function(response) {
     var res = JSON.parse(response.text);
     return res[1];
-});
-api.addSearchAlias('n', 'annas-archive', 'https://annas-archive.gl/search?index=&page=1&sort=newest&content=book_nonfiction&content=book_fiction&content=book_unknown&ext=pdf&ext=epub&lang=en&display=list_compact&q=');
-api.addSearchAlias('s', 'softarchive', 'https://softarchive.download/search?scope=title&category=5&q=', 's', 'https://softarchive.download/ajax/getSearchKeywords.ajax.php?q=', function(response) {
-    var res = JSON.parse(response.text);
-    return res.map(function(item) {
-        return item.query;
-    });
 });
 api.addSearchAlias('w', 'wikipedia', 'https://www.wikipedia.org/w/index.php?title=Special:Search&search=', 's', 'https://en.wikipedia.org/w/api.php?action=opensearch&format=json&formatversion=2&namespace=0&limit=40&search=', function(response) {
     var res = JSON.parse(response.text);
@@ -418,11 +410,8 @@ api.unmap('ode');
 api.unmap('oe');
 api.unmap('og');
 api.unmap('ok');
-api.unmap('ol');
 api.unmap('om');
-api.unmap('on');
 api.unmap('oq');
-api.unmap('os');
 api.unmap('oth');
 api.unmap('ow');
 api.unmap('oy');
@@ -438,17 +427,8 @@ api.mapkey('<Ctrl-g>', 'Search Google', function() {
 api.mapkey('<Ctrl-k>', 'Search DuckDuckGo', function() {
     api.Front.openOmnibar({type: "SearchEngine", extra: "k"});
 });
-api.mapkey('<Ctrl-l>', 'Search Libgen', function() {
-    api.Front.openOmnibar({type: "SearchEngine", extra: "l"});
-});
 api.mapkey('<Ctrl-m>', 'Search Google Maps', function() {
     api.Front.openOmnibar({type: "SearchEngine", extra: "m"});
-});
-api.mapkey('<Ctrl-n>', 'Search Anna\'s Archive', function() {
-    api.Front.openOmnibar({type: "SearchEngine", extra: "n"});
-});
-api.mapkey('<Ctrl-s>', 'Search Softarchive', function() {
-    api.Front.openOmnibar({type: "SearchEngine", extra: "s"});
 });
 api.mapkey('<Ctrl-w>', 'Search Wikipedia', function() {
     api.Front.openOmnibar({type: "SearchEngine", extra: "w"});
@@ -468,6 +448,32 @@ api.mapkey('<Ctrl-q>', 'Quick Google (I\'m Feeling Lucky)', function() {
 api.mapkey('<Ctrl-d>', 'Search Dictionary', function() {
     api.Front.openOmnibar({type: "SearchEngine", extra: "de"});
 });
+
+// STEP 5: Personal search engines (home only)
+// BEGIN manifest: personal search engines
+// Kept where the profile sets personal_search_engines (home). The work copy,
+// generated/work/surfingkeys-config.js, is rendered without these lines.
+api.addSearchAlias('l', 'libgen', 'https://libgen.li/index.php?columns%5B%5D=t&columns%5B%5D=a&columns%5B%5D=s&columns%5B%5D=y&columns%5B%5D=p&columns%5B%5D=i&objects%5B%5D=f&objects%5B%5D=e&objects%5B%5D=s&objects%5B%5D=a&objects%5B%5D=p&objects%5B%5D=w&topics%5B%5D=l&res=100&filesuns=all&curtab=f&order=year&ordermode=desc&req=');
+api.addSearchAlias('n', 'annas-archive', 'https://annas-archive.gl/search?index=&page=1&sort=newest&content=book_nonfiction&content=book_fiction&content=book_unknown&ext=pdf&ext=epub&lang=en&display=list_compact&q=');
+api.addSearchAlias('s', 'softarchive', 'https://softarchive.download/search?scope=title&category=5&q=', 's', 'https://softarchive.download/ajax/getSearchKeywords.ajax.php?q=', function(response) {
+    var res = JSON.parse(response.text);
+    return res.map(function(item) {
+        return item.query;
+    });
+});
+api.unmap('ol');
+api.unmap('on');
+api.unmap('os');
+api.mapkey('<Ctrl-l>', 'Search Libgen', function() {
+    api.Front.openOmnibar({type: "SearchEngine", extra: "l"});
+});
+api.mapkey('<Ctrl-n>', 'Search Anna\'s Archive', function() {
+    api.Front.openOmnibar({type: "SearchEngine", extra: "n"});
+});
+api.mapkey('<Ctrl-s>', 'Search Softarchive', function() {
+    api.Front.openOmnibar({type: "SearchEngine", extra: "s"});
+});
+// END manifest: personal search engines
 
 
 // ============================================
