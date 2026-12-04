@@ -70,10 +70,24 @@ if [ "$(id -u)" -eq 0 ] || ! [ -t 0 ]; then
   RUN="$HOME/.config/bin/run-as-user"
   WEZTERM="/Applications/WezTerm.app/Contents/MacOS/wezterm"
   exec "$RUN" "$WEZTERM" start -- /bin/zsh -c \
-    "'$0'; printf '\n===[ BREW UPDATE END ]===\n'; printf '\nPress any key to close this window...'; read -k 1 -s"
+    "BREW_UPDATE_POPUP=1 '$0'; printf '\n===[ BREW UPDATE END ]===\n'; printf '\nPress any key to close this window...'; read -k 1 -s"
 fi
 
 # --- Running as the console user with a TTY from here --------------------
+# A fresh pop-up opens at 80x24 and the window manager resizes it roughly
+# 120ms later. Text printed before that resize is reflowed by WezTerm with
+# the cursor left on the first row, so the next line lands beside it. Wait
+# here until the size has held still for 300ms (1.5s at most) before
+# printing anything.
+if [ -n "${BREW_UPDATE_POPUP:-}" ]; then
+  size="$(stty size 2>/dev/null || true)"; still=0
+  for _ in $(seq 1 30); do
+    sleep 0.05
+    now="$(stty size 2>/dev/null || true)"
+    if [ "$now" = "$size" ]; then still=$((still + 1)); else still=0; size="$now"; fi
+    [ "$still" -ge 6 ] && break
+  done
+fi
 SECONDS=0
 RED=$'\033[0;31m'; YEL=$'\033[0;33m'; GRN=$'\033[0;32m'
 DIM=$'\033[2m';    NC=$'\033[0m'
