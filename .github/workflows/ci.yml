@@ -76,6 +76,12 @@ jobs:
       - name: Real bootstrap on a clean runner
         env:
           PROFILE: ${{ matrix.profile }}
+          # Packages upstream has broken, left out of this run only (./install
+          # lists them as skipped). Empty this once the upstream fix lands.
+          # libreoffice: the 26.8.3 DMG was re-uploaded on 2026-11-28 and the
+          # cask checksum is stale until Homebrew/homebrew-cask#307871 merges.
+          # Revisit by 2027-01-15.
+          DOTFILES_SKIP_PACKAGES: "libreoffice"
         run: ./bootstrap --profile "$PROFILE" --no-hints </dev/null
       - name: Second run changes nothing it should not
         run: ./install --links-only

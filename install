@@ -23,6 +23,11 @@
 # collected into the summary. Setup steps whose commands are missing are
 # skipped with a reason (see `needs` in manifest.json). Exits non-zero only
 # at the end, when something failed.
+#
+# DOTFILES_SKIP_PACKAGES="<pkg> ..." leaves those brew or cask packages out of
+# this run and lists each as skipped in the summary. CI uses it for a package
+# that upstream has broken (see .github/workflows/ci.yml); it is not a profile
+# setting, so manifest.json and generated/ stay as they are.
 
 set -Eeuo pipefail
 
@@ -46,7 +51,7 @@ while [[ $# -gt 0 ]]; do
         --dry-run) MODE=dry ;;
         --no-hints) DOTFILES_NO_HINTS=1 ;;
         -h | --help)
-            sed -n '3,25p' "$0" | sed 's/^# \{0,1\}//'
+            sed -n '3,30p' "$0" | sed 's/^# \{0,1\}//'
             exit 0
             ;;
         *)
@@ -89,6 +94,8 @@ source "$GEN/env.sh"
 
 FAILURES=()
 fail() { FAILURES+=("$*"); }
+SKIPPED=()
+SKIP_PACKAGES=" ${DOTFILES_SKIP_PACKAGES:-} "
 
 # ── 1. dotbot (submodule over HTTPS) ──────────────────────────────────────────
 DOTBOT="submods/core/dotbot/bin/dotbot"
@@ -101,6 +108,7 @@ if [[ "$MODE" == dry ]]; then
     dotbot --dry-run --only create clean link
     step_outer 2 3 🍺 "Packages that would install, by module"
     awk '/^# module: /{m=$3} /^(brew|cask) /{n[m]++} END{for (k in n) printf "  ├─ %s: %d\n", k, n[k]}' "$GEN/Brewfile" | sort
+    [[ -n "${DOTFILES_SKIP_PACKAGES:-}" ]] && echo "  └─ left out (DOTFILES_SKIP_PACKAGES): $DOTFILES_SKIP_PACKAGES"
     step_outer 3 3 🔧 "Setup steps that would run, in order"
     python3 -c 'import json,sys; [print("  ├─ " + s["description"]) for d in json.load(open(sys.argv[1])) if "shell" in d for s in d["shell"]]' "$GEN/dotbot.json"
     exit 0
@@ -197,6 +205,19 @@ else
     for mod in $modules; do
         i=$((i + 1))
         lines="$(awk -v m="$mod" '/^# module: /{cur=$3; next} cur==m && /^(brew|cask) /' "$GEN/Brewfile")"
+        kept=""
+        while IFS= read -r line; do
+            [[ -n "$line" ]] || continue
+            pkg="$(printf '%s' "$line" | sed -E 's/^[a-z]+ "([^"]+)".*/\1/')"
+            if [[ "$SKIP_PACKAGES" == *" $pkg "* ]]; then
+                echo "  ↳ leaving out ${line%% *} $pkg (DOTFILES_SKIP_PACKAGES)"
+                SKIPPED+=("${line%% *} $pkg")
+            else
+                kept+="$line"$'\n'
+            fi
+        done <<<"$lines"
+        lines="${kept%$'\n'}"
+        [[ -n "$lines" ]] || continue
         step_inner "$i" "$n_mod" "$mod ($(printf '%s\n' "$lines" | grep -c .) packages)"
         printf '%s\n%s\n' "$taps" "$lines" >"$tmp/$mod.Brewfile"
         if ! brew bundle install --file="$tmp/$mod.Brewfile"; then
@@ -230,6 +251,10 @@ dotbot --only shell || fail "one or more setup steps (see the dotbot output abov
 # ── Summary ───────────────────────────────────────────────────────────────────
 if [[ "$DOTFILES_NO_HINTS" != 1 ]]; then
     ./scripts/setup/post-install-hints || true
+fi
+if [[ ${#SKIPPED[@]} -gt 0 ]]; then
+    printf '\n⚠️  left out on purpose (DOTFILES_SKIP_PACKAGES):\n'
+    printf '   - %s\n' "${SKIPPED[@]}"
 fi
 if [[ ${#FAILURES[@]} -gt 0 ]]; then
     printf '\n❌ install finished with %d problem(s):\n' "${#FAILURES[@]}"
