@@ -18,6 +18,8 @@ This is a personal macOS dotfiles repository that follows the XDG Base Directory
 Profiles are `home` and `work` (`generated/<profile>/`). Both commands accept
 `--links-only` (links only, no Homebrew or setup), `--dry-run` (change
 nothing, print the plan) and `--no-hints`.
+`DOTFILES_SKIP_PACKAGES="<pkg> ..."` leaves named packages out of one run and lists
+them as skipped; CI uses it for a package upstream has broken (`docs/decisions/adr-22-*`).
 
 ```bash
 git clone https://github.com/shamindras/dotfiles.git ~/repos/dotfiles
