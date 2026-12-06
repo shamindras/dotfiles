@@ -92,14 +92,38 @@ def first_surname(authors):
     return None
 
 
+# Elision tiers for over-long titles, weakest words first. A title that fits
+# the cap keeps every word ("Where Do Numbers Come From" ends on a preposition
+# legitimately); only an over-cap title sheds words, and then never ends on one.
+_ELISION_TIERS = (
+    {"a", "an", "the"},                                    # articles
+    {"and", "or", "nor"},                                  # conjunctions
+    {"of", "in", "on", "for", "to", "with", "from", "by",  # prepositions etc.
+     "at", "as", "into", "through", "its", "their"},
+)
+_WEAK_WORDS = frozenset().union(*_ELISION_TIERS)
+
+
 def title_slug(title):
-    """Main title only (subtitle dropped), <= MAX_TITLE_WORDS hyphenated words."""
+    """Main title only (subtitle dropped), <= MAX_TITLE_WORDS hyphenated words.
+    Over-cap titles elide articles/conjunctions/prepositions (left to right,
+    weakest tier first) before truncating, so stems keep content words and
+    never end mid-phrase on a connective."""
     if not (title or "").strip():
         return None
     main = re.split(r"[:;?(–—]", title.strip())[0]
     main = ascii_fold(main).lower().replace("&", " and ")
     words = re.sub(r"[^a-z0-9 ]", "", main).split()
-    return "-".join(words[:MAX_TITLE_WORDS]) or None
+    if len(words) > MAX_TITLE_WORDS:
+        for tier in _ELISION_TIERS:
+            while len(words) > MAX_TITLE_WORDS and any(w in tier for w in words):
+                words.remove(next(w for w in words if w in tier))
+            if len(words) <= MAX_TITLE_WORDS:
+                break
+        words = words[:MAX_TITLE_WORDS]
+        while words and words[-1] in _WEAK_WORDS:
+            words.pop()
+    return "-".join(words) or None
 
 
 def extract_year(text):
