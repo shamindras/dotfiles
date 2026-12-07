@@ -6,3 +6,4 @@ four consecutive weeks.
 
 | Date | mise | Modules (✓ installed, ✗ failed) |
 | ---- | ---- | ------------------------------- |
+| 2026-12-07 | 2026.12.4 macos-arm64 (2026-12-06) | ✓ core ✓ data-science ✗ desktop ✓ docs ✓ editor ✓ fonts-extra ✓ git ✓ lint ✓ notes ✓ personal ✓ terminal (10/11) |
