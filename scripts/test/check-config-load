@@ -55,7 +55,7 @@ interactive_zsh_clean() {
         return 1
     }
     # "can't change option: zle" is zsh's own notice for -i without a terminal.
-    if grep -vE "can't change option: zle" "$err" | grep -qiE 'not found|no such file|parse error|error'; then
+    if grep -qiE 'not found|no such file|parse error|error' < <(grep -vE "can't change option: zle" "$err"); then
         grep -vE "can't change option: zle" "$err" | sed 's/^/        /' | head -20
         return 1
     fi
