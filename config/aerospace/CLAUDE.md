@@ -1,7 +1,7 @@
 # AeroSpace Configuration
 
 - **Docs**: https://nikitabobko.github.io/AeroSpace/
-- **Installed version**: aerospace 0.21.3-Beta (verified 2026-10-08)
+- **Installed version**: aerospace 0.22.1-Beta (verified 2026-12-13)
 
 ## Overview
 
@@ -27,6 +27,12 @@ layout with Alt-based keybindings and maps 40+ apps to named workspaces.
   `after-login-command` is deprecated since 0.19.0 and must stay empty.
   AeroSpace also registers the workspace-change trigger for sketchybar via
   `exec-on-workspace-change`
+- **Restart after an upgrade**: a cask upgrade replaces `AeroSpace.app` but
+  the old server keeps running, and every `aerospace` call then warns that
+  client and server versions differ. A stale server can stop tracking new
+  windows (seen with a relaunched Firefox: not routed to `B`, not hidden on a
+  workspace switch, no app name in sketchybar). Quit and reopen AeroSpace;
+  `just doctor` reports the mismatch
 - **App routing**: `on-window-detected` rules are generated (not hand-written)
   from each unit's app block in `manifest.json` (`bundle_id`, `workspace`,
   `floating`). `aerospace.toml` here is the template: `manifest_render`
