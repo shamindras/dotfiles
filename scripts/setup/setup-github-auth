@@ -111,7 +111,7 @@ pub_body="$(awk '{print $2}' "$KEY.pub")"
 register() { # register <type> <api path>
     local type=$1 path=$2 keys
     keys="$("$GH" api "$path" --jq '.[] | [.key, .title] | @tsv' 2>/dev/null || true)"
-    if printf '%s\n' "$keys" | awk -F'\t' '{split($1, k, " "); print k[2]}' | grep -qxF "$pub_body"; then
+    if grep -qxF "$pub_body" < <(awk -F'\t' '{split($1, k, " "); print k[2]}' <<<"$keys"); then
         echo "✓ $type key registered"
     else
         "$GH" ssh-key add "$KEY.pub" --type "$type" --title "$TITLE" >/dev/null

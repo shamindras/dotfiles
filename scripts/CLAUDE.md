@@ -182,6 +182,12 @@ Pipes, redirects, and CI environments fall back to plain text.
 owns strict mode. The `scripts/step` wrapper does set strict mode (it's a
 standalone entry point).
 
+Under `pipefail`, never end a pipe in `grep -q` (ShellCheck SC2337): `grep`
+can exit on the first match while the writer is still running, the writer
+dies of SIGPIPE, and the pipe fails although it matched. Feed `grep` with a
+here-string (`grep -q x <<<"$var"`) or process substitution
+(`grep -q x < <(cmd)`) instead.
+
 ## setup-macos
 
 Six settings come from the profile, read with `plutil` from

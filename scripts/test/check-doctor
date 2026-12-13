@@ -45,7 +45,7 @@ elif bad="$(printf '%s\n' "$block" | grep -vE '^(profile|macos|summary|ok|warn|i
 else
     t_pass "paste block parses ($(printf '%s\n' "$block" | wc -l | tr -d ' ') lines)"
 fi
-if printf '%s\n' "$block" | grep -q '^ok: all [0-9]* links present and resolving$'; then
+if grep -q '^ok: all [0-9]* links present and resolving$' <<<"$block"; then
     t_pass "doctor sees the links install made"
 else
     t_fail "doctor did not report the throwaway links as present"

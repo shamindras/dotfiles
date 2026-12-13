@@ -104,7 +104,7 @@ else
                 tr -d '[],' | xargs)"
             for r in $refs; do
                 if [[ "$k" == "depends_on" ]]; then
-                    printf '%s\n' "$ids" | grep -qx "$r" || { t_fail "$id: depends_on unknown node $r" && graph_ok=0; }
+                    grep -qx "$r" <<<"$ids" || { t_fail "$id: depends_on unknown node $r" && graph_ok=0; }
                 else
                     [[ -f "$NOTES/$r.md" ]] || { t_fail "$id: $k unknown note $r" && graph_ok=0; }
                 fi
@@ -114,7 +114,7 @@ else
     for f in "$NOTES"/inv-*.md; do
         [[ -e "$f" ]] || continue
         n="$(front_value "$f" enforced_from)"
-        printf '%s\n' "$ids" | grep -qx "$n" || { t_fail "$(basename "$f" .md): enforced_from unknown node $n" && graph_ok=0; }
+        grep -qx "$n" <<<"$ids" || { t_fail "$(basename "$f" .md): enforced_from unknown node $n" && graph_ok=0; }
     done
     if [[ $graph_ok -eq 1 ]]; then t_pass "$(printf '%s\n' "$ids" | wc -l | tr -d ' ') nodes in ${GRAPH#"$TEST_REPO"/} are well formed"; fi
 fi
