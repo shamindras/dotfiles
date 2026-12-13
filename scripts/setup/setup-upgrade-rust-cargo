@@ -24,7 +24,7 @@ if ! command -v rustup >/dev/null 2>&1; then
     exit 0
 fi
 
-if rustup default >/dev/null 2>&1 && rustup toolchain list | grep -q stable; then
+if rustup default >/dev/null 2>&1 && grep -q stable < <(rustup toolchain list); then
     echo "Updating the stable toolchain..."
     rustup update stable --no-self-update
 else
