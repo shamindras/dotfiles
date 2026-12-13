@@ -96,7 +96,7 @@ the subdir already provides that context.
 | `ensure-dropbox-link`        | Ensure `~/Dropbox` symlink points at the canonical CloudStorage path; called by bootstrap (Phase 6) and re-runnable for manual repair |
 | `setup-firefox`              | Sync user.js, chrome/, policies.json into active Firefox profile |
 | `setup-nvim-treesitter`      | Install/update treesitter parsers in one headless nvim each (`--status` for a read-only table); installs the nvim plugins first on a fresh machine |
-| `doctor`                     | Read-only report (system, clone, Homebrew, apps, links, auth, Dropbox) with a paste block; macOS built-ins only |
+| `doctor`                     | Read-only report (system, clone, Homebrew, apps, AeroSpace server version, links, auth, Dropbox) with a paste block; macOS built-ins only |
 | `manifest`                   | Resolver for `manifest.json` (Python 3.9+ stdlib): `render`, `check`, `set`, `why`, `diff` |
 
 `manifest.schema.json` (next to the resolver) is the JSON Schema for
