@@ -72,7 +72,7 @@ printf 'dotfiles doctor — %s\n' "$(date '+%Y-%m-%d %H:%M')"
 # ── System ────────────────────────────────────────────────────────────────────
 section "System"
 info "macOS $(sw_vers -productVersion) ($(sw_vers -buildVersion)), $(uname -m)"
-if id -Gn | tr ' ' '\n' | grep -qx admin; then ok "user is an admin"; else warn "user is not an admin: casks and macOS settings that need sudo will be skipped"; fi
+if grep -qx admin < <(id -Gn | tr ' ' '\n'); then ok "user is an admin"; else warn "user is not an admin: casks and macOS settings that need sudo will be skipped"; fi
 mdm="$(profiles status -type enrollment 2>/dev/null | tr '\n' ' ' || true)"
 case "$mdm" in
     *"MDM enrollment: Yes"*) info "device is MDM-enrolled (managed): expect policy limits" ;;
