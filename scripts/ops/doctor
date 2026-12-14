@@ -161,6 +161,29 @@ while IFS=$'\t' read -r name path bid; do
     fi
 done <<<"$apps"
 
+# ── AeroSpace (a cask upgrade swaps the app but leaves the old server running) ─
+# A stale server stops tracking some new windows: they are never routed to
+# their workspace or hidden on a switch, and sketchybar shows no app for them.
+section "AeroSpace"
+AERO=""
+for a in /opt/homebrew/bin/aerospace /usr/local/bin/aerospace; do [[ -x "$a" ]] && AERO="$a" && break; done
+if [[ -z "$AERO" ]]; then
+    info "AeroSpace not installed"
+elif ! pgrep -x AeroSpace >/dev/null 2>&1; then
+    info "AeroSpace is not running"
+else
+    aero_ver="$("$AERO" --version 2>&1 || true)"
+    aero_cli="$(printf '%s\n' "$aero_ver" | sed -n 's/^aerospace CLI client version: \([^ ]*\).*/\1/p')"
+    aero_srv="$(printf '%s\n' "$aero_ver" | sed -n 's/^AeroSpace.app server version: \([^ ]*\).*/\1/p')"
+    if [[ -z "$aero_cli" || -z "$aero_srv" ]]; then
+        info "AeroSpace versions not readable"
+    elif [[ "$aero_cli" == "$aero_srv" ]]; then
+        ok "AeroSpace server matches the CLI ($aero_cli)"
+    else
+        warn "AeroSpace server $aero_srv is running but $aero_cli is installed: restart AeroSpace.app (new windows may go untracked)"
+    fi
+fi
+
 # ── Links ─────────────────────────────────────────────────────────────────────
 section "Links"
 if [[ -n "$PROFILE" && -f "$BASEDIR/generated/$PROFILE/dotbot.json" ]]; then
