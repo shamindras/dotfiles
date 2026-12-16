@@ -9,9 +9,8 @@ function z1_aliases {
   alias ...='z ../..'
   alias ....='z ../../..'
   alias asl='aerospace list-apps'
-  # asr is a function (config/zsh/functions/asr): reload-config, self-healing
-  # the post-upgrade stale-server case. asf below is the forced restart.
-  alias asf='(killall AeroSpace || true) && open -a AeroSpace;clear;' # [a]eroSpace [f]orced [r]estart
+  # asr and asf are functions (config/zsh/functions/): asr reloads the config
+  # and hands over to asf on a stale server; asf is the verified restart.
   alias b='bat'
   alias bu='$HOME/.config/bin/brew-update'
   alias brewinfo='brew leaves | xargs brew desc --eval-all'

@@ -1,0 +1,111 @@
+##? asf - force-restart AeroSpace and check that the new server took over
+##?
+##? Use it when AeroSpace stops tracking windows (apps missing from
+##? `aerospace list-apps`, windows not routed to their workspace), which is
+##? what a stale server does after `brew upgrade aerospace` swaps the app
+##? while the old process keeps running. `asr` calls this when it sees one.
+##?
+##? Steps, each with a timeout so nothing hangs:
+##?   1. Quit AeroSpace cleanly (it un-hides every window on a clean quit),
+##?      then escalate to SIGTERM and SIGKILL if it does not exit.
+##?   2. Wait until the old process is gone, so `open` starts a new server
+##?      instead of re-activating the dying one.
+##?   3. Launch AeroSpace.app and wait until the server answers the CLI.
+##?   4. Fail if the server version still differs from the CLI version.
+##?   5. Refresh the sketchybar workspace items and print what is tracked.
+##?
+##? usage:
+##?   asf [-h|--help]
+##?
+##? options:
+##?   -h, --help  show help
+##?
+##? exit status:
+##?   0  AeroSpace restarted and the server matches the CLI
+##?   1  the old process would not exit, the new server never answered, or
+##?      the versions still differ
+
+asf() {
+  emulate -L zsh
+  [[ "$1" == "-h" || "$1" == "--help" ]] && { grep "^##?" "${(%):-%x}" | cut -c 5-; return 0; }
+
+  if (( ! $+commands[aerospace] )); then
+    print -u2 -r -- "asf: aerospace CLI not found"
+    return 1
+  fi
+
+  # Poll every 0.2s until AeroSpace has exited; $1 is the number of polls.
+  local -i i
+  _asf_gone() {
+    for (( i = 0; i < $1; i++ )); do
+      pgrep -x AeroSpace >/dev/null 2>&1 || return 0
+      sleep 0.2
+    done
+    return 1
+  }
+
+  # 1 + 2. Stop the old server. The AppleScript timeout keeps an
+  # unresponsive app from blocking the quit request for two minutes.
+  if pgrep -x AeroSpace >/dev/null 2>&1; then
+    osascript \
+      -e 'with timeout of 3 seconds' \
+      -e 'tell application "AeroSpace" to quit' \
+      -e 'end timeout' >/dev/null 2>&1
+    if ! _asf_gone 25; then
+      killall AeroSpace 2>/dev/null
+      if ! _asf_gone 10; then
+        killall -9 AeroSpace 2>/dev/null
+        if ! _asf_gone 10; then
+          unfunction _asf_gone
+          print -u2 -r -- "asf: AeroSpace would not exit; quit it from Activity Monitor and run asf again"
+          return 1
+        fi
+      fi
+    fi
+  fi
+  unfunction _asf_gone
+
+  # 3. Start the new server and wait (up to 10s) until it answers.
+  if ! open -a AeroSpace; then
+    print -u2 -r -- "asf: could not launch AeroSpace.app"
+    return 1
+  fi
+  local focused=""
+  for (( i = 0; i < 50; i++ )); do
+    focused="$(aerospace list-workspaces --focused 2>/dev/null)" && [[ -n "$focused" ]] && break
+    focused=""
+    sleep 0.2
+  done
+  if [[ -z "$focused" ]]; then
+    print -u2 -r -- "asf: AeroSpace started but the server did not answer within 10s"
+    return 1
+  fi
+
+  # 4. The point of a restart is a server that matches the installed CLI.
+  local ver cli srv
+  ver="$(aerospace --version 2>&1)"
+  cli="$(print -r -- "$ver" | sed -n 's/^aerospace CLI client version: \([^ ]*\).*/\1/p')"
+  srv="$(print -r -- "$ver" | sed -n 's/^AeroSpace.app server version: \([^ ]*\).*/\1/p')"
+  if [[ -n "$cli" && -n "$srv" && "$cli" != "$srv" ]]; then
+    print -u2 -r -- "asf: server is still $srv but the CLI is $cli; reinstall with: brew reinstall --cask aerospace"
+    return 1
+  fi
+
+  # 5. The bar only redraws on a workspace change, so nudge it once.
+  if (( $+commands[sketchybar] )); then
+    sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE="$focused" >/dev/null 2>&1
+  fi
+
+  # The server answers before it has found every window, so wait (up to 4s)
+  # until the count stops growing before reporting it.
+  local -i nwin=-1 prev=-2 napp
+  for (( i = 0; i < 8 && nwin != prev; i++ )); do
+    prev=$nwin
+    sleep 0.5
+    nwin=${#${(f)"$(aerospace list-windows --all 2>/dev/null)"}}
+  done
+  napp=${#${(f)"$(aerospace list-apps 2>/dev/null)"}}
+  print -r -- "AeroSpace ${srv:-?} restarted: $nwin windows from $napp apps tracked"
+}
+
+# vim: ft=zsh

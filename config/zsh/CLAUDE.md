@@ -5,7 +5,7 @@
 Modular zsh config with custom "Z1" framework. Numbered `conf.d/` files ensure
 deterministic load order. Plugin system based on
 [zsh_unplugged](https://github.com/mattmc3/zsh_unplugged) (git-based, 2 plugins:
-zsh-autosuggestions, zsh-syntax-highlighting). 25 autoloaded functions in `functions/`.
+zsh-autosuggestions, zsh-syntax-highlighting). 26 autoloaded functions in `functions/`.
 
 - **Docs**: https://zsh.sourceforge.io/Doc/
 - **Installed version**: zsh 5.9 (system `/bin/zsh`, verified 2026-03-25)
@@ -33,7 +33,7 @@ config/zsh/
 │   ├── 10-z1-brew-apps.zsh          # zoxide, fzf, atuin (cached via __memoize_cmd)
 │   ├── 11-z1-aliases.zsh            # 90+ aliases (regular, suffix, global)
 │   └── 12-z1-prompt.zsh             # Simple vcs_info prompt
-└── functions/                        # Autoloaded functions (25 files)
+└── functions/                        # Autoloaded functions (26 files)
     ├── k, ki                         # Zettelkasten (zk) wrappers
     ├── kd                            # Today's journal in nvim with the split layout (sesh journal-layout.lua)
     ├── ns                            # New markdown scratch note (wrapper over ~/.config/bin/scratch-new)
@@ -51,6 +51,7 @@ config/zsh/
     ├── convcomm                      # Conventional commit helper (gum)
     ├── zr                            # Reload zsh config (tmux-aware)
     ├── asr                           # Reload AeroSpace; self-heal stale server
+    ├── asf                           # Restart AeroSpace and verify the new server
     └── ...                           # br, rmt, up, ffc, gi, brew_rebuild
 ```
 
@@ -227,7 +228,7 @@ re-investigation:
 | essays | `es` posts on the go; `es <short>` opens a post with its preview; `-n` new, `-p` preview, `-l` all, `-f` picker; via `~/.config/bin/site-post`; nvim twin is `<leader>e*` |
 | sesh   | `sc` connect: fzf-pick or `sc <name\|alias>` direct (safe reattach; aliases like `dd` from sesh.toml); `sn` ad-hoc session from dirs.list; `sesh-reset <name\|alias>` force-recreate (`sra` = `--all`, derived from sesh.toml) |
 | uv     | `ua` activates nearest Python venv                 |
-| aerospace | `asr` reloads config + self-heals post-upgrade stale server; `asf` forced restart |
+| aerospace | `asr` reloads config, and hands over to `asf` when the server version differs from the CLI or AeroSpace is not running; `asf` restarts (clean quit, then TERM/KILL), waits for the new server and fails if versions still differ |
 
 ## Scratch slug rule
 
