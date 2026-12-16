@@ -31,8 +31,10 @@ layout with Alt-based keybindings and maps 40+ apps to named workspaces.
   the old server keeps running, and every `aerospace` call then warns that
   client and server versions differ. A stale server can stop tracking new
   windows (seen with a relaunched Firefox: not routed to `B`, not hidden on a
-  workspace switch, no app name in sketchybar). Quit and reopen AeroSpace;
-  `just doctor` reports the mismatch
+  workspace switch, no app name in sketchybar). `brew-update` restarts a
+  stale server as its last step; by hand, run `asf` (restart and verify) or
+  `asr` (reloads, and restarts only when stale). `just doctor` reports the
+  mismatch
 - **App routing**: `on-window-detected` rules are generated (not hand-written)
   from each unit's app block in `manifest.json` (`bundle_id`, `workspace`,
   `floating`). `aerospace.toml` here is the template: `manifest_render`
