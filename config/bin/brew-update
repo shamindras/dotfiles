@@ -6,7 +6,8 @@
 # .metadata-only stubs) → tri-state mode detect (steady / drift /
 # bootstrap) → manifest drift report (read-only) → brew update → brew
 # upgrade --greedy (tolerant) → brew bundle install (recovery + bootstrap)
-# → brew cleanup → emoji summary. Sudo is invoked lazily — only when the
+# → brew cleanup → restart apps left running an old version (AeroSpace,
+# espanso) → emoji summary. Sudo is invoked lazily — only when the
 # Caskroom sweep has orphans to remove or when brew itself escalates for a
 # pkg-shaped cask — so quiet runs never prompt for a password.
 #
@@ -144,9 +145,9 @@ if [ -d "$CASKROOM" ]; then
   done
 fi
 if [ "${#SWEEP[@]}" -eq 0 ]; then
-  printf '🧹 [1/7] Caskroom sweep: nothing to clean\n'
+  printf '🧹 [1/8] Caskroom sweep: nothing to clean\n'
 else
-  printf '🧹 [1/7] Sweeping %d broken Caskroom dir(s)\n' "${#SWEEP[@]}"
+  printf '🧹 [1/8] Sweeping %d broken Caskroom dir(s)\n' "${#SWEEP[@]}"
   for entry in "${SWEEP[@]}"; do
     path="${entry%|*}"; kind="${entry##*|}"
     if [ "$kind" = upgrading ]; then
@@ -234,7 +235,7 @@ else
     MODE=drift
   fi
 fi
-printf '🧭 [2/7] Mode: %s\n' "$MODE"
+printf '🧭 [2/8] Mode: %s\n' "$MODE"
 
 # Step 3 — Manifest drift report (read-only). Two directions:
 #   NOT_DECLARED : installed on request (or a cask) but not in this
@@ -244,7 +245,7 @@ printf '🧭 [2/7] Mode: %s\n' "$MODE"
 #                  or uninstalled by hand; brew-update cannot tell which).
 #                  Drift mode leaves these out of step 6: run ./install or
 #                  brew install to add a new one. Bootstrap mode installs all.
-printf '📋 [3/7] Manifest drift (%s profile)\n' "$PROFILE"
+printf '📋 [3/8] Manifest drift (%s profile)\n' "$PROFILE"
 DECLARED=$(sed -nE 's/^(brew|cask) "([^"]+)".*/\2/p' "$BREWFILE" | sed 's|.*/||' | sort -u)
 NOT_DECLARED=$(comm -13 <(printf '%s\n' "$DECLARED") \
   <( ("$BREW" leaves --installed-on-request 2>/dev/null; cat "$INST_C") | sed 's|.*/||' | sort -u) \
@@ -268,13 +269,13 @@ unit_of() { # unit_of <package> -> manifest unit that owns it (or the name)
 "$BREW" list --versions --cask    >"$PRE_C" || true
 
 # Step 4 — Refresh taps.
-printf '🔄 [4/7] brew update\n'
+printf '🔄 [4/8] brew update\n'
 "$BREW" update
 
 # Step 5 — Greedy upgrade. Tolerated: pkg-shaped auto_updates casks
 # (nordvpn, xquartz, zoom) fail the uninstall→reinstall cycle and exit
 # non-zero; step 6 re-installs anything step 5 silently dropped.
-printf '⬆️  [5/7] brew upgrade --greedy (tolerant of individual cask failures)\n'
+printf '⬆️  [5/8] brew upgrade --greedy (tolerant of individual cask failures)\n'
 UPGRADE_EXIT=0
 "$BREW" upgrade --greedy || UPGRADE_EXIT=$?
 
@@ -283,15 +284,88 @@ UPGRADE_EXIT=0
 
 # Step 6 — Reconcile against Brewfile. Upgrade-by-default, so this both
 # bootstraps missing entries and recovers anything step 5 dropped.
-printf '🔧 [6/7] brew bundle install (recovery + bootstrap)\n'
+printf '🔧 [6/8] brew bundle install (recovery + bootstrap)\n'
 BUNDLE_EXIT=0
 "$BREW" bundle install --file="$KEEP_BREWFILE" || BUNDLE_EXIT=$?
 
 "$BREW" list --versions --cask >"$POST_C" || true
 
 # Step 7 — Cleanup.
-printf '🧹 [7/7] brew cleanup\n'
+printf '🧹 [7/8] brew cleanup\n'
 "$BREW" cleanup 2>&1 | tee "$CLEAN_LOG" || true
+
+# Step 8 — Restart apps an upgrade left running their old version. A cask
+# upgrade swaps the app on disk but not the running process, and two apps
+# misbehave until restarted:
+#   aerospace : the old server stops tracking some windows (they are not
+#               routed to their workspace). Detected by comparing the CLI
+#               version with the running server's, so a stale server left
+#               by an earlier run or a by-hand upgrade is healed too. The
+#               restart is the `asf` zsh function, loaded by path because a
+#               non-interactive zsh does not read .zshrc.
+#   espanso   : still reports "running" but expansions are dead. Restarted
+#               only when this run changed the cask version.
+# Each is skipped unless its command is installed and the app is running.
+printf '🔁 [8/8] Restart upgraded apps\n'
+BREW_BIN="$(dirname "$BREW")"
+RESTARTED=""
+RESTART_FAILED=""
+cask_version() { awk -v n="$2" '$1 == n { print $2; exit }' "$1"; }
+
+# Each app that was checked and left alone gets a dim bullet saying why, so
+# a quiet run shows what it found; a closing line then says nothing was
+# restarted.
+CHECKED=0
+note_ok() { CHECKED=$((CHECKED + 1)); printf '   %s· %s%s\n' "$DIM" "$1" "$NC"; }
+
+AERO="$BREW_BIN/aerospace"
+if [ -x "$AERO" ]; then
+  if ! pgrep -x AeroSpace >/dev/null 2>&1; then
+    note_ok "AeroSpace is not running"
+  else
+    aero_ver="$("$AERO" --version 2>&1 || true)"
+    aero_cli="$(printf '%s\n' "$aero_ver" | sed -n 's/^aerospace CLI client version: \([^ ]*\).*/\1/p')"
+    aero_srv="$(printf '%s\n' "$aero_ver" | sed -n 's/^AeroSpace.app server version: \([^ ]*\).*/\1/p')"
+    if [ -z "$aero_cli" ] || [ -z "$aero_srv" ]; then
+      note_ok "AeroSpace versions not readable"
+    elif [ "$aero_cli" = "$aero_srv" ]; then
+      note_ok "AeroSpace $aero_srv is current"
+    else
+      printf '   AeroSpace server %s is stale (%s installed), restarting\n' "$aero_srv" "$aero_cli"
+      # shellcheck disable=SC2016 # $1 is expanded by the inner zsh
+      if PATH="$BREW_BIN:$PATH" /bin/zsh -c 'autoload -Uz "$1" && asf' zsh \
+           "$DOTFILES_DIR/config/zsh/functions/asf"; then
+        RESTARTED="${RESTARTED}aerospace "
+      else
+        RESTART_FAILED="${RESTART_FAILED}aerospace "
+      fi
+    fi
+  fi
+fi
+
+ESPANSO="$BREW_BIN/espanso"
+ESP_PRE="$(cask_version "$PRE_C" espanso)"
+ESP_POST="$(cask_version "$POST_C" espanso)"
+if [ -x "$ESPANSO" ] && [ -n "$ESP_POST" ]; then
+  if [ -z "$ESP_PRE" ] || [ "$ESP_PRE" = "$ESP_POST" ]; then
+    note_ok "espanso was not upgraded"
+  elif ! pgrep -x espanso >/dev/null 2>&1; then
+    note_ok "espanso was upgraded but is not running"
+  else
+    printf '   espanso %s was upgraded to %s, restarting\n' "$ESP_PRE" "$ESP_POST"
+    if "$ESPANSO" restart >/dev/null 2>&1; then
+      RESTARTED="${RESTARTED}espanso "
+    else
+      RESTART_FAILED="${RESTART_FAILED}espanso "
+    fi
+  fi
+fi
+if [ "$CHECKED" -eq 0 ] && [ -z "$RESTARTED$RESTART_FAILED" ]; then
+  note_ok "AeroSpace and espanso are not installed"
+fi
+if [ -z "$RESTARTED$RESTART_FAILED" ]; then
+  printf '   %s✔ nothing needed a restart%s\n' "$GRN" "$NC"
+fi
 
 # --- Summary -------------------------------------------------------------
 upgraded_count() {
@@ -337,6 +411,7 @@ if [ "$FORMULAE_UP"    -gt 0 ]      \
 || [ "$RECOVERED_N"    -gt 0 ]      \
 || [ "$NOT_DECLARED_N" -gt 0 ]      \
 || [ "$MISSING_N"      -gt 0 ]      \
+|| [ -n "$RESTARTED$RESTART_FAILED" ] \
 || [ "$DISK_FREED"     != 0B ]; then
   ZERO=0
 fi
@@ -385,11 +460,18 @@ else
     printf '🔧 Recovered:         0\n'
   fi
   printf '🧹 Cleanup freed:     %s\n' "$DISK_FREED"
+  if [ -n "$RESTARTED" ]; then
+    printf '🔁 Restarted:         %s\n' "${RESTARTED% }"
+  fi
   printf '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n'
 
   if [ -n "$UNRECOVERED" ]; then
     printf '%s⚠️  Unrecovered (needs manual fix): %s%s\n' \
       "$RED" "$(printf '%s' "$UNRECOVERED" | tr '\n' ' ')" "$NC"
+  fi
+  if [ -n "$RESTART_FAILED" ]; then
+    printf '%s⚠️  Restart failed (restart by hand): %s%s\n' \
+      "$RED" "${RESTART_FAILED% }" "$NC"
   fi
   if [ "$UPGRADE_EXIT" -ne 0 ]; then
     printf '%s… upgrade step exited %d (tolerated)%s\n' \
