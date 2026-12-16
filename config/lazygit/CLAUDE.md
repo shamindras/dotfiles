@@ -1,7 +1,7 @@
 # Lazygit Configuration
 
 - **Docs**: https://github.com/jesseduffield/lazygit
-- **Installed version**: lazygit 0.66.0 (verified 2026-10-07)
+- **Installed version**: lazygit 0.68.0 (verified 2026-12-16)
 
 ## Overview
 
