@@ -144,7 +144,6 @@
     "photo-booth",
     "php",
     "poppler-qt5",
-    "positron",
     "prek",
     "prettier",
     "preview",
@@ -155,7 +154,6 @@
     "r",
     "raycast",
     "ripgrep-all",
-    "rstudio",
     "rsync",
     "rust",
     "scroll-reverser",
@@ -310,6 +308,7 @@
     "netlify-cli": "netlify-cli",
     "newsboat": "newsboat",
     "node": "node",
+    "nordvpn": "nordvpn",
     "notunes": "notunes",
     "ripgrep": "ripgrep",
     "tree-sitter-cli": "tree-sitter-cli",
@@ -332,7 +331,6 @@
     "r-app": "r",
     "raycast": "raycast",
     "ripgrep-all": "ripgrep-all",
-    "rstudio": "rstudio",
     "rsync": "rsync",
     "rustup": "rust",
     "scroll-reverser": "scroll-reverser",
@@ -362,6 +360,7 @@
     "unbound": "unbound",
     "uv": "uv",
     "vlc": "vlc",
+    "visual-studio-code": "vscode",
     "wezterm": "wezterm",
     "wget": "wget",
     "xdg-ninja": "xdg-ninja",
@@ -1093,16 +1092,6 @@
       "module": "review",
       "reason": "module review is on"
     },
-    "positron": {
-      "state": "managed",
-      "module": "data-science",
-      "reason": "module data-science is on",
-      "app": {
-        "path": "/Applications/Positron.app",
-        "bundle_id": "co.posit.positron",
-        "workspace": "O"
-      }
-    },
     "prek": {
       "state": "managed",
       "module": "git",
@@ -1173,16 +1162,6 @@
       "state": "managed",
       "module": "core",
       "reason": "module core is on"
-    },
-    "rstudio": {
-      "state": "managed",
-      "module": "data-science",
-      "reason": "module data-science is on",
-      "app": {
-        "path": "/Applications/RStudio.app",
-        "bundle_id": "com.rstudio.desktop",
-        "workspace": "O"
-      }
     },
     "rsync": {
       "state": "managed",

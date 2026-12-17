@@ -175,7 +175,6 @@ re-investigation:
 | `~/.Trash`               | macOS         | System directory; no override on macOS.                   |
 | `~/.dropbox`             | Dropbox       | App-controlled; [dropbox/nautilus-dropbox#5][iss-dropbox].|
 | `~/.vscode`              | VSCode        | [microsoft/vscode#3884][iss-vscode].                      |
-| `~/.positron`            | Positron      | VSCode fork; inherits the same limitation.                |
 | `~/.kindle`              | Amazon Kindle | Proprietary, no XDG support.                              |
 | `~/.duckdb`              | DuckDB CLI    | No env var or flag; upstream does not support relocation. |
 | `~/.Xauthority`, `~/.serverauth.*` | XQuartz / X11 | `XAUTHORITY` env var risky to set; xdg-ninja warns moving can break X11 sessions. |

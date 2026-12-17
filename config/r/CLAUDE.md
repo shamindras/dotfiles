@@ -14,7 +14,7 @@ The `r-app` cask installs CRAN's official macOS framework R at
 - **CRAN binary packages**: `install.packages()` uses pre-compiled binaries
   that match the framework build. The Homebrew `r` formula has different ABI
   (OpenBLAS, GCC) — all packages would recompile from source (slow, fragile).
-- **Editor detection**: Positron, RStudio, and VSCode auto-detect framework R.
+- **Editor detection**: VS Code auto-detects framework R.
   The formula version requires manual PATH/config to be found.
 - **Trade-off**: `r-app`'s CLI R uses macOS `libedit` instead of GNU readline,
   so terminal R has no command history. Use IDE consoles for interactive work
@@ -40,8 +40,6 @@ not exist.
 | IDE / context        | Writes to `R_HISTFILE`? | Actual history mechanism                         |
 | -------------------- | ----------------------- | ------------------------------------------------ |
 | Terminal R (r-app)   | no                      | libedit — no history at all                      |
-| RStudio              | no (documented)         | `~/Library/Application Support/RStudio/` DB      |
-| Positron (ark)       | no (not in ark source)  | Jupyter protocol history + Positron storage     |
 | VSCode (vscode-R)    | no                      | spawns r-app `R` in VSCode terminal — same libedit limitation |
 
 Setting `R_HISTFILE` has no effect in any of these contexts, so it is omitted.
