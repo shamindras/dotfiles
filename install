@@ -26,8 +26,8 @@
 #
 # DOTFILES_SKIP_PACKAGES="<pkg> ..." leaves those brew or cask packages out of
 # this run and lists each as skipped in the summary. CI uses it for a package
-# that upstream has broken (see .github/workflows/ci.yml); it is not a profile
-# setting, so manifest.json and generated/ stay as they are.
+# that upstream has broken (see .github/workflows/bootstrap.yml); it is not a
+# profile setting, so manifest.json and generated/ stay as they are.
 
 set -Eeuo pipefail
 

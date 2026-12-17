@@ -1,0 +1,54 @@
+# Layer 3, weekly: a real ./bootstrap per profile on a clean macOS runner,
+# then a second links-only run (see docs/decisions/adr-23-bootstrap-weekly.md).
+#
+# Moved out of ci.yml on 2026-12-17: the home bootstrap took about 31 minutes
+# (mostly MacTeX) and held up every push. ci.yml still runs layers 1 and 2 on
+# every push. Scheduled runs check out main, so they install what main's
+# generated/<profile>/Brewfile lists that week. Run it by hand on any branch
+# with `gh workflow run bootstrap.yml --ref <branch>` before merging a change
+# to the install path.
+#
+# Sunday, so it does not compete with weekly.yml (Monday) for the scarce
+# macOS arm64 runners, and the result is in before the Tuesday CI check.
+# Actions are pinned to commit SHAs (version in the trailing comment);
+# .github/dependabot.yml moves them. No checkout keeps its token.
+name: bootstrap
+
+on:
+  schedule:
+    - cron: "43 3 * * 0" # Sundays 03:43 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bootstrap-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  bootstrap:
+    name: bootstrap (${{ matrix.profile }})
+    runs-on: macos-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [home, work]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Real bootstrap on a clean runner
+        env:
+          PROFILE: ${{ matrix.profile }}
+          # Packages upstream has broken, left out of this run only (./install
+          # lists them as skipped). Empty this once the upstream fix lands.
+          # libreoffice: the 26.8.3 DMG was re-uploaded on 2026-11-28 and the
+          # cask checksum is stale until Homebrew/homebrew-cask#307871 merges.
+          # Revisit by 2027-01-15.
+          DOTFILES_SKIP_PACKAGES: "libreoffice"
+        run: ./bootstrap --profile "$PROFILE" --no-hints </dev/null
+      - name: Second run changes nothing it should not
+        run: ./install --links-only

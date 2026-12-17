@@ -2,8 +2,8 @@
 #
 # static:  Linux, layer 1 (just test_static, which includes zizmor).
 # macos:   one job per profile, layers 1 and 2 (just test).
-# bootstrap: layer 3, a real ./bootstrap per profile on a clean runner, then a
-#          second links-only run.
+# Layer 3, the real bootstrap, runs weekly in bootstrap.yml, not here: it took
+# about 31 minutes per push (docs/decisions/adr-23-bootstrap-weekly.md).
 # Every PASS, FAIL, XFAIL, XPASS and SKIP line goes to the run summary.
 # Actions are pinned to commit SHAs (version in the trailing comment);
 # .github/dependabot.yml moves them. No checkout keeps its token.
@@ -62,29 +62,3 @@ jobs:
         run: command -v shellcheck || brew install shellcheck
       - name: Static and sandbox tests
         run: just test
-
-  bootstrap:
-    name: bootstrap (${{ matrix.profile }})
-    runs-on: macos-latest
-    timeout-minutes: 120
-    strategy:
-      fail-fast: false
-      matrix:
-        profile: [home, work]
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - name: Real bootstrap on a clean runner
-        env:
-          PROFILE: ${{ matrix.profile }}
-          # Packages upstream has broken, left out of this run only (./install
-          # lists them as skipped). Empty this once the upstream fix lands.
-          # libreoffice: the 26.8.3 DMG was re-uploaded on 2026-11-28 and the
-          # cask checksum is stale until Homebrew/homebrew-cask#307871 merges.
-          # Revisit by 2027-01-15.
-          DOTFILES_SKIP_PACKAGES: "libreoffice"
-        run: ./bootstrap --profile "$PROFILE" --no-hints </dev/null
-      - name: Second run changes nothing it should not
-        run: ./install --links-only
