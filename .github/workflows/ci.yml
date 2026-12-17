@@ -7,11 +7,14 @@
 # Every PASS, FAIL, XFAIL, XPASS and SKIP line goes to the run summary.
 # Actions are pinned to commit SHAs (version in the trailing comment);
 # .github/dependabot.yml moves them. No checkout keeps its token.
+# Push only, no pull_request: every PR here comes from a branch of this repo,
+# whose push run already reports its checks on the PR. Both triggers ran each
+# commit twice, two concurrency groups, eight macOS jobs at once, and the
+# scarce macOS arm64 runners then dropped jobs as "not acquired by Runner".
 name: ci
 
 on:
   push:
-  pull_request:
   workflow_dispatch:
 
 permissions:
