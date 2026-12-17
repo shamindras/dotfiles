@@ -395,7 +395,7 @@
             },
             "personal_search_engines": {
               "type": "boolean",
-              "description": "Keep the personal search engines block of the Surfingkeys config (libgen, Anna's Archive, softarchive) in the rendered copy (home: true; work: false)."
+              "description": "Keep the personal search engines block of the Surfingkeys config (libgen, softarchive) in the rendered copy (home: true; work: false)."
             }
           }
         }

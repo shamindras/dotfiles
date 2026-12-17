@@ -131,7 +131,7 @@ api.mapkey('<Ctrl-t>', '#8Open thesaurus', function() {
 // Stage 2: If no delimiters, take first contiguous word (before first space)
 // Examples:
 //   "GitHub - microsoft/vscode" -> "GitHub"
-//   "Anna's Archive | Books" -> "Anna's Archive"
+//   "MDN Web Docs | Array" -> "MDN Web Docs"
 //   "dotfiles/.config/file.lua at main" -> "dotfiles/.config/file.lua"
 const createMarkdownLink = (text, url) => {
     let trimmedText;
@@ -456,7 +456,6 @@ api.mapkey('<Ctrl-d>', 'Search Dictionary', function() {
 // Kept where the profile sets personal_search_engines (home). The work copy,
 // generated/work/surfingkeys-config.js, is rendered without these lines.
 api.addSearchAlias('l', 'libgen', 'https://libgen.li/index.php?columns%5B%5D=t&columns%5B%5D=a&columns%5B%5D=s&columns%5B%5D=y&columns%5B%5D=p&columns%5B%5D=i&objects%5B%5D=f&objects%5B%5D=e&objects%5B%5D=s&objects%5B%5D=a&objects%5B%5D=p&objects%5B%5D=w&topics%5B%5D=l&res=100&filesuns=all&curtab=f&order=year&ordermode=desc&req=');
-api.addSearchAlias('n', 'annas-archive', 'https://annas-archive.gl/search?index=&page=1&sort=newest&content=book_nonfiction&content=book_fiction&content=book_unknown&ext=pdf&ext=epub&lang=en&display=list_compact&q=');
 api.addSearchAlias('s', 'softarchive', 'https://softarchive.download/search?scope=title&category=5&q=', 's', 'https://softarchive.download/ajax/getSearchKeywords.ajax.php?q=', function(response) {
     var res = JSON.parse(response.text);
     return res.map(function(item) {
@@ -464,13 +463,9 @@ api.addSearchAlias('s', 'softarchive', 'https://softarchive.download/search?scop
     });
 });
 api.unmap('ol');
-api.unmap('on');
 api.unmap('os');
 api.mapkey('<Ctrl-l>', 'Search Libgen', function() {
     api.Front.openOmnibar({type: "SearchEngine", extra: "l"});
-});
-api.mapkey('<Ctrl-n>', 'Search Anna\'s Archive', function() {
-    api.Front.openOmnibar({type: "SearchEngine", extra: "n"});
 });
 api.mapkey('<Ctrl-s>', 'Search Softarchive', function() {
     api.Front.openOmnibar({type: "SearchEngine", extra: "s"});
@@ -693,7 +688,7 @@ if (/^localhost:\d+$/.test(window.location.host)) {
     // Ctrl-* search shortcuts disabled on marimo (Ctrl-f kept for link hints)
     const marimoCtrlUnmapKeys = [
         '<Ctrl-b>', '<Ctrl-g>', '<Ctrl-k>', '<Ctrl-l>',
-        '<Ctrl-m>', '<Ctrl-n>', '<Ctrl-s>', '<Ctrl-w>', '<Ctrl-y>',
+        '<Ctrl-m>', '<Ctrl-s>', '<Ctrl-w>', '<Ctrl-y>',
         '<Ctrl-z>', '<Ctrl-e>', '<Ctrl-q>', '<Ctrl-d>', '<Ctrl-t>',
         '<Ctrl-x>',
     ];

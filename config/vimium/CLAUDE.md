@@ -12,8 +12,7 @@
 ## Key Settings
 
 - **Tab navigation**: h/l for prev/next, `<`/`>` for move
-- **Search engines**: Amazon, Google, IMDb, Anna's Archive, LibGen,
-  Wikipedia, YouTube
+- **Search engines**: Amazon, Google, IMDb, LibGen, Wikipedia, YouTube
 - **Link hint CSS**: Catppuccin Macchiato theme
 - **Exclusions**: localhost:8888-8890, DataCamp, Google Docs, Gather.town
 

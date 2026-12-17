@@ -1,8 +1,8 @@
-"""Structured parsing of legacy filenames (libgen / Anna's Archive / sanet).
+"""Structured parsing of legacy filenames (libgen / double-dash / sanet).
 
 The library's non-conforming names are mostly machine-generated and carry
 real signal: '(Series) Author - Title-Publisher (Year).pdf' from libgen,
-'Title -- Author -- year -- Publisher -- isbn13 ... -- Anna's Archive.pdf',
+'Title -- Author -- year -- Publisher -- isbn13 ... -- source.pdf',
 and bare-ISBN names like '_sanet.st_0521895448.pdf' / '978-3-319-58988-6.pdf'.
 Used both as a resolution rung (capped confidence) and to corroborate API
 records.
@@ -43,7 +43,7 @@ def parse(name):
     corroboration signal only — the API supplies the real title."""
     stem = re.sub(r"\.(pdf|djvu|epub)$", "", name, flags=re.I)
     if " -- " in stem:
-        return _parse_annas(stem)
+        return _parse_double_dash(stem)
     m = re.fullmatch(r"([a-z]+?)((?:19|20)\d{2})([a-z0-9_]*)", stem)
     if m:
         return {
@@ -56,8 +56,8 @@ def parse(name):
     return _parse_libgen(stem)
 
 
-def _parse_annas(stem):
-    # Title -- Author(s) -- [edition,] year -- Publisher -- isbn13 … -- hash -- Anna's Archive
+def _parse_double_dash(stem):
+    # Title -- Author(s) -- [edition,] year -- Publisher -- isbn13 … -- hash -- source
     parts = [p.strip() for p in stem.split(" -- ") if p.strip()]
     if len(parts) < 2:
         return None

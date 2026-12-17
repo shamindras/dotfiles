@@ -415,7 +415,7 @@ class SurfingkeysTest(unittest.TestCase):
             out = mf.render_profile(m, p)
             if not m["profiles"][p]["settings"]["personal_search_engines"]:
                 self.assertIn("surfingkeys-config.js", out, p)
-                for word in ("libgen", "annas-archive", "softarchive"):
+                for word in ("libgen", "softarchive"):
                     self.assertNotIn(word, out["surfingkeys-config.js"].lower(), p)
 
 
