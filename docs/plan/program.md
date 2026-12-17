@@ -72,4 +72,5 @@ For each node, in the dependency order of `graph.yaml`:
 | `just test`         | both                                                              |
 
 CI (`.github/workflows/ci.yml`) runs `test_static` on Linux and `test` on macOS, and writes every PASS, FAIL, XFAIL,
-XPASS and SKIP line to the run summary.
+XPASS and SKIP line to the run summary. The real bootstrap (layer 3) runs weekly and by hand in
+`.github/workflows/bootstrap.yml`.
