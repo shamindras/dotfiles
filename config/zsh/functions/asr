@@ -1,12 +1,13 @@
 ##? asr - reload AeroSpace config, auto-restarting the app on version mismatch
 ##?
 ##? Runs `aerospace reload-config` for the common case (you just edited
-##? aerospace.toml). If the reload fails because the CLI client and the
-##? running server have incompatible versions — which happens after
-##? `brew upgrade aerospace` swaps the binary while the old server keeps
-##? running — it quits and relaunches AeroSpace.app so the new server takes
-##? over. Any other reload failure (e.g. a syntax error in aerospace.toml)
-##? is printed and left on screen; the app is NOT restarted.
+##? aerospace.toml). First it compares the CLI version with the running
+##? server's: they differ after `brew upgrade aerospace` swaps the app while
+##? the old server keeps running, and a stale server stops tracking some
+##? windows even though reload-config still succeeds. On a mismatch, or when
+##? AeroSpace is not running, it hands over to `asf`, which restarts the app
+##? and verifies the new server. A reload failure such as a syntax error in
+##? aerospace.toml is printed and left on screen; the app is NOT restarted.
 ##?
 ##? Contrast with `asf` (forced restart, no reload attempt). `asr` is the
 ##? everyday command: reload, and self-heal only when the server is stale.
@@ -24,17 +25,32 @@ asr() {
   emulate -L zsh
   [[ "$1" == "-h" || "$1" == "--help" ]] && { grep "^##?" "${(%):-%x}" | cut -c 5-; return 0; }
 
+  # A stale server (or none at all) is checked first: after a patch upgrade
+  # reload-config still succeeds against the old server, so its exit status
+  # alone would hide the problem. asf restarts and verifies.
+  local ver cli srv
+  ver="$(aerospace --version 2>&1)"
+  cli="$(print -r -- "$ver" | sed -n 's/^aerospace CLI client version: \([^ ]*\).*/\1/p')"
+  srv="$(print -r -- "$ver" | sed -n 's/^AeroSpace.app server version: \([^ ]*\).*/\1/p')"
+  if ! pgrep -x AeroSpace >/dev/null 2>&1; then
+    print -r -- "AeroSpace is not running, starting it…"
+    asf
+    return
+  elif [[ -n "$cli" && -n "$srv" && "$cli" != "$srv" ]]; then
+    print -r -- "AeroSpace server $srv is stale (CLI is $cli), restarting…"
+    asf
+    return
+  fi
+
   local out
   if out="$(aerospace reload-config 2>&1)"; then
     # Normal path: config re-read succeeded, just freshen the screen.
     clear
   elif print -r -- "$out" | grep -q 'incompatible'; then
-    # Stale server after `brew upgrade aerospace`: client/server protocol
-    # versions differ. reload-config can't fix this — only relaunching the
-    # .app swaps in the upgraded server binary.
-    print -r -- "AeroSpace server is stale (post-upgrade version mismatch) — restarting…"
-    osascript -e 'quit app "AeroSpace"' 2>/dev/null
-    open -a AeroSpace
+    # Fallback for a mismatch the version check could not read: the client
+    # and server protocols differ, and only a restart swaps the server.
+    print -r -- "AeroSpace server is stale (incompatible with the CLI), restarting…"
+    asf
   else
     # Genuine config error (e.g. bad aerospace.toml): surface it, change
     # nothing, do NOT restart — a restart won't fix a syntax typo.

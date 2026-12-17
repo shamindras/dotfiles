@@ -67,7 +67,12 @@ this policy.
    Brewfile, re-installing anything step 6 silently dropped, but never
    what was uninstalled by hand (those entries are left out of the
    reinstall list). In bootstrap mode it installs everything.
-8. `brew cleanup` + emoji summary.
+8. `brew cleanup`.
+9. Restart apps an upgrade left running their old version, then the emoji
+   summary. AeroSpace is restarted (through the `asf` zsh function) when
+   the running server's version differs from the installed CLI's; espanso
+   (`espanso restart`) when this run changed its cask version. Each is
+   skipped unless installed and running.
 
 ### Known limitation: pkg-shaped auto-updating casks
 
