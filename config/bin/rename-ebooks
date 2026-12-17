@@ -5,7 +5,7 @@
 #     all lowercase, strictly [a-z0-9-]  (e.g. cheng-2023-is-math-real.epub)
 #
 # Author/title/year come from the epub's embedded OPF metadata (source
-# filenames from libgen / Anna's Archive / sanet.st are unreliable). Year
+# filenames from libgen / sanet.st and similar are unreliable). Year
 # is the publication year of the edition in hand (dc:date), not the
 # original first-publication year. Files already conforming are ignored;
 # files with unusable metadata or a name collision are left untouched and
