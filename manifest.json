@@ -573,7 +573,7 @@
     },
     "nordvpn": {
       "module": "personal",
-      "note": "Installed outside Homebrew (the cask failed a checksum on the last fresh install).",
+      "cask": ["nordvpn"],
       "app": {
         "path": "/Applications/NordVPN.app",
         "bundle_id": "com.nordvpn.macos",

@@ -54,9 +54,10 @@
     ]
   },
   "packages_added": {
-    "agreed": "Plan v2, 'Packages and updates': rustup from brew instead of the rustup installer (module K, 2026-11-11); djview4 formula replaces the disabled djview cask (Shamindra, 2026-11-14); sevenzip replaces p7zip (Shamindra, 2026-11-29)",
+    "agreed": "Plan v2, 'Packages and updates': rustup from brew instead of the rustup installer (module K, 2026-11-11); djview4 formula replaces the disabled djview cask (Shamindra, 2026-11-14); sevenzip replaces p7zip (Shamindra, 2026-11-29); NordVPN back on its cask (Shamindra, 2026-12-17)",
     "names": [
       "djview4",
+      "nordvpn",
       "rustup",
       "sevenzip"
     ]
