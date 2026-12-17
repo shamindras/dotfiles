@@ -314,7 +314,7 @@ run = "move-node-to-workspace 2"
 # nordvpn
 [[on-window-detected]]
 if.app-id = "com.nordvpn.macos"
-run = "move-node-to-workspace N"
+run = ['layout tiling', 'move-node-to-workspace N']
 
 # opensuperwhisper
 [[on-window-detected]]

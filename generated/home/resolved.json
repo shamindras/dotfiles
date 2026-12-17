@@ -985,6 +985,7 @@
         "icon": "\udb82\udd28",
         "process": "NordVPN",
         "workspace": "N",
+        "floating": false,
         "quit_workspace": "B",
         "fullscreen": "N",
         "return_workspace": "B"

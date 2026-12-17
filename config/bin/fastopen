@@ -8,9 +8,9 @@
 #
 # Usage: fastopen <app-path> [--fullscreen <workspace> --return <workspace>]
 #
-# Flags (evaluated after the app opens):
+# Flags:
 #   --fullscreen <ws>  Poll for the window on <ws> and fullscreen it
-#   --return <ws>      Switch to <ws> after opening
+#   --return <ws>      Open in the background and switch to <ws>
 
 set -eu
 
@@ -20,23 +20,7 @@ AERO=/opt/homebrew/bin/aerospace
 APP="$1"
 shift
 
-# ── Fast path: open the app immediately ────────────────────────
-# The app path comes from the registry (manifest.json app blocks, built into
-# Hammerspoon's open group by apps.lua); there is no name table here.
-case "$APP" in
-  /*.app)
-    if [ -d "$APP" ]; then
-      "$RUN" /usr/bin/open "$APP"
-    else
-      # Not at the registry path (yet): open the app by name, wherever it is
-      # (e.g. /Applications/DjView.app before djview4 is installed).
-      "$RUN" /usr/bin/open -a "$(basename "$APP" .app)"
-    fi
-    ;;
-  *) echo "fastopen: expected an app path ending in .app, got '$APP'" >&2; exit 1 ;;
-esac
-
-# ── Optional flags: evaluated after the app is already opening ─
+# ── Flags ──────────────────────────────────────────────────────
 FULLSCREEN_WS=""
 RETURN_WS=""
 while [ $# -gt 0 ]; do
@@ -47,20 +31,47 @@ while [ $# -gt 0 ]; do
   shift
 done
 
-[ -z "$FULLSCREEN_WS" ] && [ -z "$RETURN_WS" ] && exit 0
+# With --return the user never stays on the app's workspace, so open it in the
+# background (-g): activating it would flash its small startup window first.
+BG=""
+[ -n "$RETURN_WS" ] && BG="-g"
 
-# Poll until window appears on target workspace (max 5s)
-WID=""
-if [ -n "$FULLSCREEN_WS" ]; then
-  for _ in $(seq 1 25); do
-    WID=$("$RUN" "$AERO" list-windows --workspace "$FULLSCREEN_WS" --format '%{window-id}' 2>/dev/null | head -1)
-    [ -n "$WID" ] && break
-    sleep 0.2
-  done
-fi
+# ── Open the app ───────────────────────────────────────────────
+# The app path comes from the registry (manifest.json app blocks, built into
+# Hammerspoon's open group by apps.lua); there is no name table here.
+# $BG is unquoted on purpose: empty means no argument.
+case "$APP" in
+  /*.app)
+    if [ -d "$APP" ]; then
+      # shellcheck disable=SC2086
+      "$RUN" /usr/bin/open $BG "$APP"
+    else
+      # Not at the registry path (yet): open the app by name, wherever it is
+      # (e.g. /Applications/DjView.app before djview4 is installed).
+      # shellcheck disable=SC2086
+      "$RUN" /usr/bin/open $BG -a "$(basename "$APP" .app)"
+    fi
+    ;;
+  *) echo "fastopen: expected an app path ending in .app, got '$APP'" >&2; exit 1 ;;
+esac
 
-# Switch to return workspace first (user gets control back)
 [ -n "$RETURN_WS" ] && "$RUN" "$AERO" workspace "$RETURN_WS"
+[ -n "$FULLSCREEN_WS" ] || exit 0
+
+# Poll until the window appears on its workspace (max 5s)
+WID=""
+for _ in $(seq 1 25); do
+  WID=$("$RUN" "$AERO" list-windows --workspace "$FULLSCREEN_WS" --format '%{window-id}' 2>/dev/null | head -1)
+  [ -n "$WID" ] && break
+  sleep 0.2
+done
+[ -n "$WID" ] || exit 0
 
 # Fullscreen the window by ID (works cross-workspace)
-[ -n "$WID" ] && "$RUN" "$AERO" fullscreen on --window-id "$WID"
+"$RUN" "$AERO" fullscreen on --window-id "$WID"
+
+# An app can still activate itself while launching and pull focus to its
+# workspace; go back once more if it did.
+if [ -n "$RETURN_WS" ] && [ "$("$RUN" "$AERO" list-workspaces --focused)" = "$FULLSCREEN_WS" ]; then
+  "$RUN" "$AERO" workspace "$RETURN_WS"
+fi

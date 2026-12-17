@@ -248,7 +248,8 @@
           "pattern": "^[A-Z0-9]$"
         },
         "floating": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "true always floats, false always tiles; leave it out to let AeroSpace decide."
         },
         "quit_workspace": {
           "type": "string",

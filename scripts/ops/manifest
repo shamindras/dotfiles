@@ -473,7 +473,8 @@ def aerospace_rules(units, names):
     out = []
     for n in sorted(names):
         app = units[n].get("app", {})
-        cmds = (["layout floating"] if app.get("floating") else []) + (
+        layout = {True: ["layout floating"], False: ["layout tiling"]}.get(app.get("floating"), [])
+        cmds = layout + (
             ["move-node-to-workspace %s" % app["workspace"]] if app.get("workspace") else []
         )
         if not cmds:
