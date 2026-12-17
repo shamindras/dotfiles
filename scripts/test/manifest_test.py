@@ -288,11 +288,13 @@ class AerospaceTest(unittest.TestCase):
             "b": {"app": {"bundle_id": "x.b", "floating": True}},
             "c": {"app": {"bundle_id": "x.c", "workspace": "9", "floating": True}},
             "d": {"module": "core"},
+            "e": {"app": {"bundle_id": "x.e", "workspace": "E", "floating": False}},
         }
-        text = "\n".join(mf.aerospace_rules(units, ["c", "b", "a", "d"]))
+        text = "\n".join(mf.aerospace_rules(units, ["c", "b", "a", "d", "e"]))
         self.assertIn('if.app-id = "x.a"\nrun = "move-node-to-workspace A"', text)
         self.assertIn('if.app-id = "x.b"\nrun = "layout floating"', text)
         self.assertIn("run = ['layout floating', 'move-node-to-workspace 9']", text)
+        self.assertIn("run = ['layout tiling', 'move-node-to-workspace E']", text)
         self.assertLess(text.index("x.a"), text.index("x.b"))
         self.assertNotIn("# d", text)
 

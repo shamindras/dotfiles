@@ -43,7 +43,10 @@ layout with Alt-based keybindings and maps 40+ apps to named workspaces.
   with only that profile's apps, which install links as `~/.config/aerospace`.
   Edit `manifest.json` for rules and this file for everything else, then run
   `just manifest_render`; `just manifest_check` fails on hand edits inside the
-  block. Rules match on app id only (38 today; a second Cisco rule that never
+  block. `floating: true` always floats an app, `false` always tiles it, and
+  leaving it out lets AeroSpace decide. NordVPN is `false`: AeroSpace floated
+  its window, and fullscreen on a floating window is a one-off resize that is
+  not kept. Rules match on app id only (38 today; a second Cisco rule that never
   fired was dropped)
   by `app-id`; system utils float
 - **Keybindings**: Alt+hjkl (focus), Alt+Shift+hjkl (move), Alt+number/letter
