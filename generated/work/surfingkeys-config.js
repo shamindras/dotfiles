@@ -131,7 +131,7 @@ api.mapkey('<Ctrl-t>', '#8Open thesaurus', function() {
 // Stage 2: If no delimiters, take first contiguous word (before first space)
 // Examples:
 //   "GitHub - microsoft/vscode" -> "GitHub"
-//   "Anna's Archive | Books" -> "Anna's Archive"
+//   "MDN Web Docs | Array" -> "MDN Web Docs"
 //   "dotfiles/.config/file.lua at main" -> "dotfiles/.config/file.lua"
 const createMarkdownLink = (text, url) => {
     let trimmedText;
@@ -672,7 +672,7 @@ if (/^localhost:\d+$/.test(window.location.host)) {
     // Ctrl-* search shortcuts disabled on marimo (Ctrl-f kept for link hints)
     const marimoCtrlUnmapKeys = [
         '<Ctrl-b>', '<Ctrl-g>', '<Ctrl-k>', '<Ctrl-l>',
-        '<Ctrl-m>', '<Ctrl-n>', '<Ctrl-s>', '<Ctrl-w>', '<Ctrl-y>',
+        '<Ctrl-m>', '<Ctrl-s>', '<Ctrl-w>', '<Ctrl-y>',
         '<Ctrl-z>', '<Ctrl-e>', '<Ctrl-q>', '<Ctrl-d>', '<Ctrl-t>',
         '<Ctrl-x>',
     ];

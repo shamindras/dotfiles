@@ -18,10 +18,10 @@ The block between `// BEGIN manifest: personal search engines` and
 `// END manifest: personal search engines` is kept only where the profile sets
 `personal_search_engines` in `manifest.json`:
 
-| Profile | `personal_search_engines` | Personal block (libgen `l`, Anna's Archive `n`, softarchive `s`, `Ctrl-l/n/s`) |
-| ------- | ------------------------- | ------------------------------------------------------------------------------ |
-| home    | `true`                    | kept (the copy equals the source plus a header)                                |
-| work    | `false`                   | left out                                                                       |
+| Profile | `personal_search_engines` | Personal block (libgen `l`, softarchive `s`, `Ctrl-l/s`) |
+| ------- | ------------------------- | -------------------------------------------------------- |
+| home    | `true`                    | kept (the copy equals the source plus a header)          |
+| work    | `false`                   | left out                                                 |
 
 Keep anything home-only inside the markers, and run `just manifest_render`
 after every edit (`just manifest_check` fails while a copy is stale).
