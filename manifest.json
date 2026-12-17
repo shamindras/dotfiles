@@ -643,15 +643,6 @@
         "floating": true
       }
     },
-    "positron": {
-      "module": "data-science",
-      "note": "Installed outside Homebrew when used.",
-      "app": {
-        "path": "/Applications/Positron.app",
-        "bundle_id": "co.posit.positron",
-        "workspace": "O"
-      }
-    },
     "preview": {
       "module": "apps",
       "note": "Ships with macOS.",
@@ -700,19 +691,6 @@
       "brew": ["ripgrep"],
       "links": {
         "${XDG_CONFIG_HOME}/ripgrep": "config/ripgrep"
-      }
-    },
-    "rstudio": {
-      "module": "data-science",
-      "cask": ["rstudio"],
-      "links": {
-        "${XDG_CONFIG_HOME}/rstudio": "config/rstudio"
-      },
-      "requires": ["r"],
-      "app": {
-        "path": "/Applications/RStudio.app",
-        "bundle_id": "com.rstudio.desktop",
-        "workspace": "O"
       }
     },
     "rust": {
@@ -952,11 +930,19 @@
     },
     "vscode": {
       "module": "editor",
-      "note": "Installed outside Homebrew today.",
+      "note": "Also the R editor (RStudio and Positron were dropped 2026-12-17); R itself is the r unit.",
+      "cask": ["visual-studio-code"],
       "links": {
         "${HOME}/Library/Application Support/Code/User/keybindings.json": "config/vscode/keybindings.json",
         "${HOME}/Library/Application Support/Code/User/settings.json": "config/vscode/settings.json"
       },
+      "setup": [
+        {
+          "command": "code --install-extension REditorSupport.r --install-extension quarto.quarto",
+          "description": "install the R and Quarto extensions",
+          "needs": ["code"]
+        }
+      ],
       "app": {
         "path": "/Applications/Visual Studio Code.app",
         "bundle_id": "com.microsoft.VSCode",
@@ -1130,7 +1116,6 @@
         "quicktime": "managed",
         "r": "off",
         "raycast": "off",
-        "rstudio": "off",
         "rust": "off",
         "shottr": "off",
         "skim": "managed",

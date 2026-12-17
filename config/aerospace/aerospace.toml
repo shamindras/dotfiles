@@ -331,11 +331,6 @@ run = "move-node-to-workspace 1"
 if.app-id = "com.apple.PhotoBooth"
 run = "layout floating"
 
-# positron
-[[on-window-detected]]
-if.app-id = "co.posit.positron"
-run = "move-node-to-workspace O"
-
 # preview
 [[on-window-detected]]
 if.app-id = "com.apple.Preview"
@@ -345,11 +340,6 @@ run = "move-node-to-workspace D"
 [[on-window-detected]]
 if.app-id = "com.apple.QuickTimePlayerX"
 run = ['layout floating', 'move-node-to-workspace 9']
-
-# rstudio
-[[on-window-detected]]
-if.app-id = "com.rstudio.desktop"
-run = "move-node-to-workspace O"
 
 # shottr
 [[on-window-detected]]

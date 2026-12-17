@@ -302,11 +302,6 @@ run = "move-node-to-workspace 1"
 if.app-id = "com.apple.PhotoBooth"
 run = "layout floating"
 
-# positron
-[[on-window-detected]]
-if.app-id = "co.posit.positron"
-run = "move-node-to-workspace O"
-
 # preview
 [[on-window-detected]]
 if.app-id = "com.apple.Preview"

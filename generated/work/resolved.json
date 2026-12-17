@@ -88,7 +88,6 @@
     "parallel",
     "photo-booth",
     "poppler",
-    "positron",
     "prek",
     "prettier",
     "preview",
@@ -609,16 +608,6 @@
       "state": "managed",
       "module": "docs",
       "reason": "set in profile work"
-    },
-    "positron": {
-      "state": "managed",
-      "module": "data-science",
-      "reason": "module data-science is on",
-      "app": {
-        "path": "/Applications/Positron.app",
-        "bundle_id": "co.posit.positron",
-        "workspace": "O"
-      }
     },
     "prek": {
       "state": "managed",

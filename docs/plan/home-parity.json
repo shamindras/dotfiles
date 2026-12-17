@@ -2,7 +2,7 @@
   "baseline": "acec184",
   "note": "Home parity: generated/home must equal the install at the baseline commit (main before the overhaul, tagged pre-overhaul locally), apart from the agreed changes listed here. Each change names where it was agreed.",
   "packages_removed": {
-    "agreed": "Package review page, Home unticked (2026-11-10); formatter ownership, Mason owns nvim's tools (2026-11-11): jsonlint, shfmt, taplo, yamllint (no script or CI calls them); djview cask, disabled by Homebrew 2026-09-01 (app-only unit now); p7zip, replaced by sevenzip (official 7-Zip, gets security fixes sooner) after the Xero open source review (Shamindra, 2026-11-29)",
+    "agreed": "Package review page, Home unticked (2026-11-10); formatter ownership, Mason owns nvim's tools (2026-11-11): jsonlint, shfmt, taplo, yamllint (no script or CI calls them); djview cask, disabled by Homebrew 2026-09-01 (app-only unit now); p7zip, replaced by sevenzip (official 7-Zip, gets security fixes sooner) after the Xero open source review (Shamindra, 2026-11-29); RStudio replaced by VS Code (Shamindra, 2026-12-17)",
     "names": [
       "aom",
       "apache-arrow",
@@ -42,6 +42,7 @@
       "proselint",
       "python@3.9",
       "qt@5",
+      "rstudio",
       "shellharden",
       "shfmt",
       "taplo",
@@ -54,18 +55,20 @@
     ]
   },
   "packages_added": {
-    "agreed": "Plan v2, 'Packages and updates': rustup from brew instead of the rustup installer (module K, 2026-11-11); djview4 formula replaces the disabled djview cask (Shamindra, 2026-11-14); sevenzip replaces p7zip (Shamindra, 2026-11-29); NordVPN back on its cask (Shamindra, 2026-12-17)",
+    "agreed": "Plan v2, 'Packages and updates': rustup from brew instead of the rustup installer (module K, 2026-11-11); djview4 formula replaces the disabled djview cask (Shamindra, 2026-11-14); sevenzip replaces p7zip (Shamindra, 2026-11-29); NordVPN back on its cask (Shamindra, 2026-12-17); VS Code replaces RStudio as the R editor (Shamindra, 2026-12-17)",
     "names": [
       "djview4",
       "nordvpn",
       "rustup",
-      "sevenzip"
+      "sevenzip",
+      "visual-studio-code"
     ]
   },
   "links_removed": {
-    "agreed": "Plan v2, 'Notes and sessions': rendered sesh.toml per profile (module J, 2026-11-11); ~/.config/sesh becomes a real folder with three links; ~/.config/gh becomes a real folder so gh owns hosts.yml (2026-11-12)",
+    "agreed": "Plan v2, 'Notes and sessions': rendered sesh.toml per profile (module J, 2026-11-11); ~/.config/sesh becomes a real folder with three links; ~/.config/gh becomes a real folder so gh owns hosts.yml (2026-11-12); RStudio replaced by VS Code (Shamindra, 2026-12-17)",
     "dests": [
       "${XDG_CONFIG_HOME}/gh",
+      "${XDG_CONFIG_HOME}/rstudio",
       "${XDG_CONFIG_HOME}/sesh"
     ]
   },

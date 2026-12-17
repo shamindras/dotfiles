@@ -60,7 +60,6 @@ brew "gdal"
 brew "uv"
 cask "quarto"
 cask "r-app"
-cask "rstudio"
 cask "xquartz"
 
 # module: desktop
@@ -95,6 +94,7 @@ brew "lua"
 brew "neovim"
 brew "node"
 brew "tree-sitter-cli"
+cask "visual-studio-code"
 
 # module: fonts-extra
 cask "font-cascadia-code-nf"

@@ -1,7 +1,7 @@
 # VS Code Configuration
 
 - **Docs**: https://code.visualstudio.com/docs
-- **Installed version**: N/A (check via `code --version`)
+- **Installed version**: 1.151.0 (`visual-studio-code` cask, home only)
 
 ## File Structure
 
@@ -22,5 +22,7 @@
 
 ## Development Notes
 
-- Assigned to workspace V in **aerospace**
+- The R editor: the `vscode` unit in `manifest.json` installs the R
+  (`REditorSupport.r`) and Quarto (`quarto.quarto`) extensions; see `config/r/CLAUDE.md`
+- Assigned to workspace S in **aerospace**
 - Launched/quit via the **Hammerspoon leader**

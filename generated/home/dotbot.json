@@ -70,7 +70,6 @@
       "${XDG_CONFIG_HOME}/parallel": "config/parallel",
       "${XDG_CONFIG_HOME}/python": "config/python",
       "${XDG_CONFIG_HOME}/ripgrep": "config/ripgrep",
-      "${XDG_CONFIG_HOME}/rstudio": "config/rstudio",
       "${XDG_CONFIG_HOME}/sesh/dirs.list": "config/sesh/dirs.list",
       "${XDG_CONFIG_HOME}/sesh/scripts": "config/sesh/scripts",
       "${XDG_CONFIG_HOME}/sesh/sesh.toml": "generated/home/sesh.toml",
@@ -161,6 +160,10 @@
       {
         "command": "perl -e 'alarm shift @ARGV; exec @ARGV' 1200 /bin/sh -c 'if command -v cargo >/dev/null 2>&1; then ./scripts/setup/setup-upgrade-ttyper; else echo \"skip ttyper: needs cargo\"; fi' || { rc=$?; [ $rc -eq 142 ] && echo \"timed out after 1200s: ttyper: install or upgrade ttyper with cargo\"; exit $rc; }",
         "description": "ttyper: install or upgrade ttyper with cargo"
+      },
+      {
+        "command": "perl -e 'alarm shift @ARGV; exec @ARGV' 1200 /bin/sh -c 'if command -v code >/dev/null 2>&1; then code --install-extension REditorSupport.r --install-extension quarto.quarto; else echo \"skip vscode: needs code\"; fi' || { rc=$?; [ $rc -eq 142 ] && echo \"timed out after 1200s: vscode: install the R and Quarto extensions\"; exit $rc; }",
+        "description": "vscode: install the R and Quarto extensions"
       },
       {
         "command": "perl -e 'alarm shift @ARGV; exec @ARGV' 1200 /bin/sh -c 'if command -v ya >/dev/null 2>&1; then ya pkg install; else echo \"skip yazi: needs ya\"; fi' || { rc=$?; [ $rc -eq 142 ] && echo \"timed out after 1200s: yazi: install yazi plugins and flavors\"; exit $rc; }",
