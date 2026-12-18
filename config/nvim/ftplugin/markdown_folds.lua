@@ -123,14 +123,14 @@ end
 
 -- {{{ Focus Heading
 
--- Autocmd group for restoring expr foldmethod after manual fold cycling
-local fold_augroup = vim.api.nvim_create_augroup('MarkdownFoldRestore', { clear = true })
-
 -- Build manual folds from heading structure for precise fold boundaries.
 -- Treesitter foldexpr can leave content "loose" at the wrong fold level
 -- (especially after heading level changes), causing leaks. Manual folds
 -- give us exact control: each section spans heading line to the line
 -- before the next same-or-higher-level heading.
+-- foldmethod stays manual afterwards: vim shifts the ranges as lines are
+-- edited, so the focused view survives edits (J, dd, typing). Resetting to
+-- expr on edit would reopen every fold. Folds are rebuilt on each zv/zj/zk.
 local function rebuild_manual_folds(headings)
   vim.wo.foldmethod = 'manual'
   vim.cmd('normal! zE') -- eliminate all existing folds
@@ -188,21 +188,6 @@ local function rebuild_manual_folds(headings)
   end
 end
 
--- Schedule restore of expr foldmethod on next buffer edit
-local function schedule_fold_restore()
-  vim.api.nvim_clear_autocmds({ group = fold_augroup })
-  vim.api.nvim_create_autocmd({ 'TextChanged', 'TextChangedI' }, {
-    group = fold_augroup,
-    buffer = vim.api.nvim_get_current_buf(),
-    once = true,
-    callback = function()
-      vim.wo.foldmethod = 'expr'
-      vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
-      vim.wo.foldlevel = 99
-    end,
-  })
-end
-
 -- Collapse all heading folds, keeping every heading visible as a fold bar.
 -- Used by toggle_or_focus() collapse paths; focus_heading() handles uncollapse.
 -- No explicit ancestor/preamble opening needed — ensure_headings_visible opens
@@ -210,7 +195,6 @@ end
 -- exposes preamble content (opening H1 to reveal H2 also reveals lines between them).
 local function collapse_all_headings(headings)
   rebuild_manual_folds(headings)
-  schedule_fold_restore()
   vim.cmd('normal! zM')
   ensure_headings_visible(headings)
 end
@@ -241,9 +225,8 @@ local function focus_heading(headings, target_line)
     end
   end
 
-  -- Rebuild folds with precise boundaries, then restore expr on next edit
+  -- Rebuild folds with precise boundaries
   rebuild_manual_folds(headings)
-  schedule_fold_restore()
 
   -- Close all folds
   vim.cmd('normal! zM')
