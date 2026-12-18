@@ -292,7 +292,10 @@ Style keys: `b`=bold, `i`=italic, `s`=strikethrough, `c`=code span
 ### Buffer Settings (ftplugin/markdown.lua)
 
 - Spell check auto-enabled (en_AU/en_GB)
-- Treesitter-based heading folding (all folds open by default)
+- Treesitter-based heading folding as the initial state; auto-collapse on load
+  and every `zv`/`zj`/`zk` rebuild manual folds from the headings, and
+  `foldmethod` then stays `manual` so the focused view survives edits (a newly
+  typed heading gets its fold on the next `zv`/`zj`/`zk`)
 - Section text object `h` via mini.ai + custom treesitter query
   (`after/queries/markdown/textobjects.scm`)
 - Theme-aware heading + code block highlights — palettes imported from

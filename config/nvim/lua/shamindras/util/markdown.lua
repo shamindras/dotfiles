@@ -80,11 +80,6 @@ end
 
 -- {{{ Fold Management
 
--- Autocmd group for restoring expr foldmethod after manual fold cycling
--- Share the same augroup as ftplugin/markdown_folds.lua so clearing one
--- clears both — prevents stale restore autocmds from firing during swaps.
-local fold_augroup = vim.api.nvim_create_augroup('MarkdownFoldRestore', { clear = true })
-
 -- Open all folds in a line range (inclusive)
 function M.open_folds_in_range(from, to)
   local saved = vim.api.nvim_win_get_cursor(0)
@@ -159,21 +154,6 @@ local function rebuild_manual_folds(headings)
   end
 end
 
--- Schedule restore of expr foldmethod on next buffer edit
-local function schedule_fold_restore()
-  vim.api.nvim_clear_autocmds({ group = fold_augroup })
-  vim.api.nvim_create_autocmd({ 'TextChanged', 'TextChangedI' }, {
-    group = fold_augroup,
-    buffer = vim.api.nvim_get_current_buf(),
-    once = true,
-    callback = function()
-      vim.wo.foldmethod = 'expr'
-      vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
-      vim.wo.foldlevel = 99
-    end,
-  })
-end
-
 -- Close all folds, open ancestor chain one level at a time, open target section
 -- recursively, keep preamble (YAML/TOC) visible, center viewport.
 function M.focus_heading(headings, target_line)
@@ -200,9 +180,9 @@ function M.focus_heading(headings, target_line)
     end
   end
 
-  -- Rebuild folds with precise boundaries, then restore expr on next edit
+  -- Rebuild folds with precise boundaries; foldmethod stays manual so the
+  -- focused view survives later edits
   rebuild_manual_folds(headings)
-  schedule_fold_restore()
 
   -- Close all folds
   vim.cmd('normal! zM')
@@ -346,19 +326,12 @@ function M.move_section(direction)
   vim.api.nvim_win_set_cursor(0, { new_cursor, cursor_col })
 
   -- Rebuild folds: collapse all, focus the moved section (like zj/zk behavior).
-  -- Clear fold-restore autocmd first — the swap's pending TextChanged would
-  -- otherwise trigger it and reset foldmethod to expr with foldlevel=99,
-  -- blowing all folds open. Re-register on next event loop tick (after the
-  -- swap's TextChanged has passed).
-  vim.api.nvim_clear_autocmds({ group = fold_augroup })
   local new_headings = M.get_headings()
   if #new_headings > 0 then
     local containing = M.find_containing_heading(new_headings, new_cursor)
     if containing then
       M.focus_heading(new_headings, containing.line)
       vim.api.nvim_win_set_cursor(0, { new_cursor, cursor_col })
-      vim.api.nvim_clear_autocmds({ group = fold_augroup })
-      vim.schedule(schedule_fold_restore)
     end
   end
 end

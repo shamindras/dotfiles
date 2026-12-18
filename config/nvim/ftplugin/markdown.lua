@@ -6,7 +6,8 @@
 vim.wo.spell = true
 vim.opt_local.spelllang = { 'en_au', 'en_gb' }
 
--- Fold by heading level using Treesitter
+-- Fold by heading level using Treesitter. Initial state only: once a buffer
+-- with headings is shown, markdown_folds.lua switches to manual folds for good.
 vim.wo.foldmethod = 'expr'
 vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
 vim.wo.foldlevel = 99 -- Start with all folds open
