@@ -41,6 +41,18 @@ yt() {
   local tmp cwd
   tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
 
+  # Inside tmux, hold off until this pane is the one on screen. Yazi asks
+  # the outer terminal for its image support once, at launch, and tmux only
+  # delivers the reply to the focused pane of the displayed window. A yazi
+  # started in a background window (every sesh launch) would otherwise fall
+  # back to chafa for its whole lifetime. Ctrl-C cancels the wait.
+  if [[ -n "$TMUX" && -n "$TMUX_PANE" ]]; then
+    until [[ "$(command tmux display-message -p -t "$TMUX_PANE" \
+      '#{&&:#{session_attached},#{&&:#{window_active},#{pane_active}}}' 2>/dev/null)" != 0 ]]; do
+      sleep 0.2
+    done
+  fi
+
   tmux-resize
   "$HOME/.config/bin/yazi-tabs" "${args[@]}" --cwd-file="$tmp"
 

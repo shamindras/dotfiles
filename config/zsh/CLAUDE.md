@@ -221,7 +221,7 @@ re-investigation:
 | tmux   | `tmux-resize` before TUI apps, `c` clears history |
 | zoxide | Replaces `cd`, used in all nav aliases             |
 | fzf    | Ctrl-T (files), Ctrl-R (history), Alt-C (dirs)    |
-| yazi   | `y` wrapper preserves cwd on exit; `yt` launches with preloaded tabs (wash by default, `-W` skips; logic in `~/.config/bin/yazi-tabs`); `yh` = home variant; `R w`/`R c` in yazi run `wash`/`clean` on cwd via `zsh -ic` |
+| yazi   | `y` wrapper preserves cwd on exit; `yt` launches with preloaded tabs (wash by default, `-W` skips; inside tmux waits until its pane is visible so image previews are detected; logic in `~/.config/bin/yazi-tabs`); `yh` = home variant; `R w`/`R c` in yazi run `wash`/`clean` on cwd via `zsh -ic` |
 | zk     | `k`/`ki` functions with template sync; `kd` opens today's journal with the sesh split layout (`~/.config/sesh/scripts/journal-layout.lua`), `kds` syncs templates first |
 | scratch | `ns [title]` new scratch note (prompt when no title; `-l` newest, `-f` picker) via `~/.config/bin/scratch-new`; nvim twin is `<leader>n*` — see § Scratch slug rule |
 | essays | `es` posts on the go; `es <short>` opens a post with its preview; `-n` new, `-p` preview, `-l` all, `-f` picker; via `~/.config/bin/site-post`; nvim twin is `<leader>e*` |
