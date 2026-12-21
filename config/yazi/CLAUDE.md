@@ -181,6 +181,24 @@ name/index resolution. It is invoked by the zsh `yt` function, the tmux
 entry point gets the same tabs without manual `cd`-ing. Run
 `yazi-tabs --help` for the interface.
 
+## Image previews inside tmux
+
+Yazi asks the outer terminal (WezTerm) for its image support once, at
+launch, through tmux passthrough. tmux delivers the reply only to the
+focused pane of the window the client is displaying, so a yazi started in
+a background window detects nothing and falls back to chafa for its whole
+lifetime (`failed to spawn chafa` in the preview pane; chafa is not
+installed). Verified on tmux 3.8a + yazi 26.9.1; upstream tmux does not
+support replies to passthrough queries (tmux/tmux#5530).
+
+- **Guard**: the zsh `yt` function polls every 0.2s until its pane is
+  visible and focused, then launches. Sesh windows therefore start yazi on
+  first visit. `Ctrl-C` cancels the wait.
+- **Check**: run `ya env` in the pane in question — `Drivers.matches`
+  should say `Sixel`, not `Chafa`. Do not judge from a detached window.
+- **Recover a stuck instance**: quit yazi and relaunch it while looking
+  at it.
+
 ## Development Notes
 
 - **Reload caveat**: yazi merges its preset keymap with user
