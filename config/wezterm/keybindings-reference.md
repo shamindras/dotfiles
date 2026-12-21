@@ -2,6 +2,9 @@
 
 Source of truth: `utils/keybindings.lua`. Update this file whenever bindings change.
 
+Ghostty mirrors every `CMD` binding below as a `keybind = super+<key>=text:<bytes>` line in `config/ghostty/config` —
+change that line too.
+
 ## Modifier Layers
 
 | Layer | Modifier  | Scope                         |
