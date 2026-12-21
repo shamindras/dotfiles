@@ -81,6 +81,12 @@ to the prompt, the window survives). Extra args forward verbatim: most
 sessions pass `downloads` (active tab); `feed.sh` passes
 `--profile books`.
 
+Yazi starts lazily in these windows: `yt` waits until its pane is the
+focused pane of the displayed window before launching, so a fresh session
+shows a waiting shell in the yazi window until you first visit it. Reason:
+image-preview detection only works from the visible pane (see
+`config/yazi/CLAUDE.md` § Image previews inside tmux).
+
 Per-session scripts source helpers via:
 ```bash
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
