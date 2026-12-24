@@ -16,6 +16,12 @@
 # `Node: <id>`. N1 (this harness) counts as landed from the start.
 # DOTFILES_TEST_LANDED="N1 N2 ..." overrides the git lookup (self-test only).
 
+# A git hook exports GIT_DIR, GIT_INDEX_FILE and friends. With those set,
+# `git -C <throwaway clone>` still acts on the REAL repository (a pre-push run
+# once rewrote its origin URL), so drop them before any test calls git.
+# shellcheck disable=SC2046
+unset $(git rev-parse --local-env-vars 2>/dev/null) 2>/dev/null || true
+
 TEST_REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 _t_pass=0 _t_fail=0 _t_xfail=0 _t_xpass=0 _t_skip=0
 _t_report=""

@@ -65,7 +65,8 @@ pass_filenames = false
 [[repos.hooks]]
 id = "just-test"
 name = "just test (static + sandbox)"
-entry = "just test"
+# git exports GIT_DIR to hooks; the tests and ./install must not inherit it.
+entry = "sh -c 'unset $(git rev-parse --local-env-vars); exec just test'"
 language = "system"
 stages = ["pre-push"]
 always_run = true
