@@ -1,5 +1,5 @@
 # Moves the commit-SHA pins of the actions in .github/workflows (the version
-# stays in the trailing comment). The weekly workflow moves every other pin.
+# stays in the trailing comment). `just update-all` moves every other pin.
 version: 2
 updates:
   - package-ecosystem: github-actions

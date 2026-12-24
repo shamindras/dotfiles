@@ -16,7 +16,7 @@ ALLOWED=(
     CLAUDE.md README.md justfile manifest.json bootstrap install
     config scripts generated submods docs .github
     .claude .gitattributes .gitignore .gitmodules .markdownlint-cli2.yaml
-    .prettierignore .prettierrc.yaml .stylua.toml .taplo.toml .vscode
+    .prettierignore .prettierrc.yaml .stylua.toml .taplo.toml .vscode prek.toml
 )
 
 t_header "layout"

@@ -20,7 +20,7 @@ set -Eeuo pipefail
 # shellcheck source=scripts/test/lib.sh
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
-# CI runs one profile per matrix job via DOTFILES_TEST_PROFILES.
+# DOTFILES_TEST_PROFILES narrows the run to one profile.
 PROFILES="${DOTFILES_TEST_PROFILES:-home work}"
 
 t_header "sandbox install"
@@ -82,7 +82,9 @@ old_clone_folder_links() {
     (cd "$TEST_REPO" && env -u XDG_CONFIG_HOME -u XDG_DATA_HOME HOME="$box/home" ./install --links-only --profile "$profile" >/dev/null 2>&1) || { echo "install failed" && return 1; }
     [[ -d "$box/home/.config/gh" && ! -L "$box/home/.config/gh" ]] || { echo "gh still a folder link" && return 1; }
     cmp -s "$old/config/gh/hosts.yml" "$box/home/.config/gh/hosts.yml" || { echo "hosts.yml not kept" && return 1; }
-    [[ "$(readlink "$box/home/.config/gh/config.yml")" == "$TEST_REPO"/config/gh/config.yml ]] || { echo "config.yml not linked to this clone" && return 1; }
+    # ./install links to the clone's physical path; TEST_REPO may be spelled
+    # through a symlink (~/Dropbox -> ~/Library/CloudStorage/Dropbox).
+    [[ "$(readlink "$box/home/.config/gh/config.yml")" == "$(cd "$TEST_REPO" && pwd -P)"/config/gh/config.yml ]] || { echo "config.yml not linked to this clone" && return 1; }
     [[ -L "$box/home/.config/sesh/sesh.toml" && -f "$old/config/sesh/sesh.toml" && ! -L "$old/config/sesh/sesh.toml" ]] || { echo "sesh not relinked, or the old clone was touched" && return 1; }
     rm -rf "$box"
 }

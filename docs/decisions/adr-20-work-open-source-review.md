@@ -8,8 +8,8 @@ supersedes: none
 
 # Work packages pass Xero's open source checks
 
-Every package the work profile installs passes Xero IT's three checks: a permissive licence or one fine for local
-use, a security sense-check (reputable, maintained, telemetry noted), and no internal data sent to third parties. The
+Every package the work profile installs passes Xero IT's three checks: a permissive licence or one fine for local use, a
+security sense-check (reputable, maintained, telemetry noted), and no internal data sent to third parties. The
 2026-11-18 review kept WezTerm and ripgrep-all, and turned off Raycast (closed source, AI and cloud sync), Spotify
 (closed source) and the SF Pro font (Apple's licence) for work. p7zip became `sevenzip`, the official 7-Zip, in both
 profiles. A new work package gets the same three checks before it is turned on.

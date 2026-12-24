@@ -1,16 +1,17 @@
-# CI for the profile-driven bootstrap (node N1 skeleton).
+# CI on every push: the static layer on Linux (just test_static, which
+# includes zizmor) plus actionlint. About 25 seconds, never queues.
 #
-# static:  Linux, layer 1 (just test_static, which includes zizmor).
-# macos:   one job per profile, layers 1 and 2 (just test).
-# Layer 3, the real bootstrap, runs weekly in bootstrap.yml, not here: it took
-# about 31 minutes per push (docs/decisions/adr-23-bootstrap-weekly.md).
+# The macOS jobs that ran `just test` per profile are gone
+# (docs/decisions/adr-24-local-hooks.md): they spent most pushes waiting for a
+# scarce macOS arm64 runner and caught nothing this job or a local run does
+# not. `just test` now runs on the Mac itself from the pre-push hook
+# (prek.toml). Layer 3, the real bootstrap, runs weekly in bootstrap.yml
+# (docs/decisions/adr-23-bootstrap-weekly.md).
 # Every PASS, FAIL, XFAIL, XPASS and SKIP line goes to the run summary.
 # Actions are pinned to commit SHAs (version in the trailing comment);
 # .github/dependabot.yml moves them. No checkout keeps its token.
 # Push only, no pull_request: every PR here comes from a branch of this repo,
-# whose push run already reports its checks on the PR. Both triggers ran each
-# commit twice, two concurrency groups, eight macOS jobs at once, and the
-# scarce macOS arm64 runners then dropped jobs as "not acquired by Runner".
+# whose push run already reports its checks on the PR.
 name: ci
 
 on:
@@ -40,25 +41,3 @@ jobs:
         run: just test_static
       - name: actionlint
         run: docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:1.7.12 -color
-
-  macos:
-    name: macos (${{ matrix.profile }})
-    runs-on: macos-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        profile: [home, work]
-    env:
-      DOTFILES_TEST_PROFILES: ${{ matrix.profile }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
-        with:
-          just-version: "1.59.0"
-      - name: Install shellcheck
-        run: command -v shellcheck || brew install shellcheck
-      - name: Static and sandbox tests
-        run: just test

@@ -1,0 +1,73 @@
+# Local git hooks, run by prek (https://prek.j178.dev). `./install` registers
+# them (the prek unit in manifest.json); by hand: `prek install`.
+#
+# pre-commit: fast checks on the staged files only (usually under a second).
+# pre-push:   `just test`, the static and sandbox layers on this Mac (~20 s).
+#
+# These replace the macOS jobs ci.yml used to run on every push
+# (docs/decisions/adr-24-local-hooks.md). The Linux static job in ci.yml stays
+# as the backstop for commits that never pass through a hook.
+# Every hook calls a tool already on the Mac; prek downloads nothing.
+#:schema https://www.schemastore.org/prek.json
+
+default_install_hook_types = ["pre-commit", "pre-push"]
+default_stages = ["pre-commit"]
+
+[[repos]]
+repo = "local"
+
+[[repos.hooks]]
+id = "stylua"
+name = "stylua (check; fix with `just stylua_config`)"
+entry = "stylua --check"
+language = "system"
+files = '^config/.*\.lua$'
+
+[[repos.hooks]]
+id = "prettier"
+name = "prettier (check; fix with `just prettier_md`)"
+entry = "prettier --check --log-level warn"
+language = "system"
+files = '(\.md|^manifest\.json)$'
+
+[[repos.hooks]]
+id = "shellcheck-tests"
+name = "shellcheck scripts/test"
+entry = "shellcheck -x"
+language = "system"
+files = '^scripts/test/'
+types = ["shell"]
+
+[[repos.hooks]]
+id = "manifest"
+name = "manifest.json valid, generated/ current"
+entry = "scripts/ops/manifest check"
+language = "system"
+files = '^(manifest\.json|generated/|scripts/ops/manifest)'
+pass_filenames = false
+
+[[repos.hooks]]
+id = "docs"
+name = "decision notes, plan graph, README flags"
+entry = "scripts/test/check-docs"
+language = "system"
+files = '^(docs/|README\.md|install|bootstrap|justfile)'
+pass_filenames = false
+
+[[repos.hooks]]
+id = "workflows"
+name = "zizmor over .github/workflows"
+entry = "scripts/test/check-workflows"
+language = "system"
+files = '^\.github/'
+pass_filenames = false
+
+[[repos.hooks]]
+id = "just-test"
+name = "just test (static + sandbox)"
+# git exports GIT_DIR to hooks; the tests and ./install must not inherit it.
+entry = "sh -c 'unset $(git rev-parse --local-env-vars); exec just test'"
+language = "system"
+stages = ["pre-push"]
+always_run = true
+pass_filenames = false

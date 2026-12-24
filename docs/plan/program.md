@@ -71,6 +71,6 @@ For each node, in the dependency order of `graph.yaml`:
 | `just test_sandbox` | config-load test and the throwaway-HOME install test              |
 | `just test`         | both                                                              |
 
-CI (`.github/workflows/ci.yml`) runs `test_static` on Linux and `test` on macOS, and writes every PASS, FAIL, XFAIL,
-XPASS and SKIP line to the run summary. The real bootstrap (layer 3) runs weekly and by hand in
-`.github/workflows/bootstrap.yml`.
+The pre-push hook (`prek.toml`) runs `just test` on the Mac. CI (`.github/workflows/ci.yml`) runs `test_static` on Linux
+and writes every PASS, FAIL, XFAIL, XPASS and SKIP line to the run summary. The real bootstrap (layer 3) runs weekly and
+by hand in `.github/workflows/bootstrap.yml`.
