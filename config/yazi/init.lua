@@ -1,17 +1,28 @@
 -- Yazi startup hook (~/.config/yazi/init.lua, auto-loaded at launch).
 
--- Custom linemode: file size followed by mtime ("12.9M  06/02 18:47").
--- Selected via [mgr].linemode = "size_and_mtime" in yazi.toml.
--- Directories (no intrinsic size) show only mtime.
-function Linemode:size_and_mtime()
-  local time = math.floor(self._file.cha.mtime or 0)
+-- Custom linemodes: file size followed by a timestamp ("12.9M  06/02 18:47").
+-- `size_and_mtime` is the default ([mgr].linemode in yazi.toml) and
+-- `size_and_btime` is used by the birth-time sort keys (keymap.toml), so the
+-- size column stays visible whatever the sort order.
+-- Directories show only the time until yazi has computed their size
+-- (which sorting by size does).
+local function size_and_time(file, time)
+  time = math.floor(time or 0)
   local time_str = time > 0 and os.date('%m/%d %H:%M', time) or ''
-  local size = self._file:size()
+  local size = file:size()
   if size then
     return ui.Line(string.format(' %s  %s ', ya.readable_size(size), time_str))
   else
     return ui.Line(string.format(' %s ', time_str))
   end
+end
+
+function Linemode:size_and_mtime()
+  return size_and_time(self._file, self._file.cha.mtime)
+end
+
+function Linemode:size_and_btime()
+  return size_and_time(self._file, self._file.cha.btime)
 end
 
 -- Reads two env vars set by `~/.config/bin/yazi-tabs` (the single

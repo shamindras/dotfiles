@@ -33,6 +33,10 @@ local plugin lives alongside the ya pkg-managed ones.
   `<size>  <mm/dd HH:MM>` for files, `<mm/dd HH:MM>` for directories.
   Yazi preset `m*` prefix (`ms`, `mt`, `mb`, `mp`, `mo`, `mn`) still cycles
   through built-in linemodes mid-session; relaunch resets to this default.
+  The sort keys `,m` `,M` `,s` `,S` are overridden in `keymap.toml` to keep
+  `size_and_mtime` (the preset switches them to the single-column `mtime` /
+  `size` linemodes), and `,b` `,B` use `size_and_btime`, so the size column
+  survives every sort change.
 - **Preview render budget**: `[preview]` `max_width = 1000`,
   `max_height = 1000` (defaults are 600x900; 1600x2400 overflowed the
   pane and rendered slowly, 1000x1500 filled nearly full pane height —

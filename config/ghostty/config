@@ -1,5 +1,9 @@
 # vim: set filetype=sh
 
+# Kept in step with config/wezterm: same look, and the same CMD shortcuts
+# translated into tmux prefix (C-a) sequences. tmux does all multiplexing;
+# Ghostty's own tabs and splits are not used.
+
 # NOTE: Improper handling of window title sequences can lead to arbitrary command execution
 # https://github.com/ghostty-org/ghostty/security/advisories/GHSA-5hcq-3j4q-4v6p
 title = Ghostty
@@ -8,31 +12,33 @@ title = Ghostty
 shell-integration = zsh
 shell-integration-features = "no-cursor,sudo,title"
 
-# UI
-bold-is-bright = true
+# window
 macos-titlebar-style = hidden
 macos-window-shadow = false
-mouse-hide-while-typing = true
-window-decoration = true
-window-padding-balance = true
-window-padding-x = 2
-window-padding-y = 4
+window-decoration = auto
+window-padding-x = 0
+window-padding-y = 0
 window-save-state = always
 window-theme = auto
-theme = light:catppuccin-mocha,dark:catppuccin-macchiato
-background-opacity = 0.9
-# background-blur-radius = 20
+maximize = true
+confirm-close-surface = false
+mouse-hide-while-typing = true
 
-# maximise by default
-window-width = 9999
-window-height = 9999
+# colours (wezterm: active.theme = 'nightfox', opacity = 1)
+theme = Nightfox
+background-opacity = 1
+bold-color = bright
 
-# visuals
-font-family = "CommitMono Nerd Font"
-font-size = 20
+# font (wezterm: Victor Mono 16, Nerd Font fallback for icons)
+font-family = "Victor Mono"
+font-family = "JetBrainsMono Nerd Font Mono"
+font-size = 16
+
+# cursor: steady block, inverted against the cell under it
 cursor-style = block
 cursor-style-blink = false
-cursor-invert-fg-bg = true
+cursor-color = cell-foreground
+cursor-text = cell-background
 
 # clipboard
 clipboard-read = "allow"
@@ -41,3 +47,81 @@ clipboard-write = "allow"
 
 # keybindings
 macos-option-as-alt = true
+
+# CMD -> tmux passthrough. Source of truth: config/wezterm/utils/keybindings.lua
+# (table in config/wezterm/keybindings-reference.md). Change both together.
+#   \x01 = C-a (tmux prefix)   \x0f = C-o   \x1b[1;3X = M-Arrow   \x23 = #
+# Layers: CMD = pane/window, CMD+SHIFT = modify/create, CMD+CTRL = session.
+
+# pane management
+keybind = super+d=text:\x01|
+keybind = super+shift+d=text:\x01-
+keybind = super+w=text:\x01x
+keybind = super+m=text:\x01z
+keybind = super+;=text:\x01;
+keybind = super+o=text:\x01\x0f
+keybind = super+e=text:\x01E
+keybind = super+shift+b=text:\x01!
+
+# pane resize
+keybind = super+shift+arrow_left=text:\x01\x1b[1;3D
+keybind = super+shift+arrow_right=text:\x01\x1b[1;3C
+keybind = super+shift+arrow_up=text:\x01\x1b[1;3A
+keybind = super+shift+arrow_down=text:\x01\x1b[1;3B
+
+# window management
+keybind = super+t=text:\x01c
+keybind = super+shift+w=text:\x01&
+keybind = super+h=text:\x01p
+keybind = super+l=text:\x01n
+keybind = super+shift+h=text:\x01<
+keybind = super+shift+l=text:\x01>
+keybind = super+shift+e=text:\x01,
+keybind = super+0=text:\x01a
+keybind = super+1=text:\x011
+keybind = super+2=text:\x012
+keybind = super+3=text:\x013
+keybind = super+4=text:\x014
+keybind = super+5=text:\x015
+keybind = super+6=text:\x016
+keybind = super+7=text:\x017
+keybind = super+8=text:\x018
+keybind = super+9=text:\x019
+# Ghostty also binds the physical digit keys to its own tabs; send those too
+keybind = super+digit_1=text:\x011
+keybind = super+digit_2=text:\x012
+keybind = super+digit_3=text:\x013
+keybind = super+digit_4=text:\x014
+keybind = super+digit_5=text:\x015
+keybind = super+digit_6=text:\x016
+keybind = super+digit_7=text:\x017
+keybind = super+digit_8=text:\x018
+keybind = super+digit_9=text:\x019
+
+# session management: tmux N (navigate) key table
+keybind = super+k=text:\x01Ns
+keybind = super+shift+k=text:\x01N\x23
+keybind = super+ctrl+k=text:\x01Nd
+keybind = super+j=text:\x01Nj
+keybind = super+n=text:\x01Nn
+keybind = super+ctrl+h=text:\x01Nh
+keybind = super+ctrl+l=text:\x01Nl
+keybind = super+ctrl+e=text:\x01Ne
+keybind = super+ctrl+w=text:\x01Nk
+
+# copy mode and reload
+keybind = super+[=text:\x01[
+keybind = super+shift+r=text:\x01r
+
+# tool launchers: tmux O (open) key table
+keybind = super+g=text:\x01Og
+keybind = super+y=text:\x01Oy
+keybind = super+i=text:\x01Oi
+keybind = super+b=text:\x01Ob
+keybind = super+c=text:\x01OC
+keybind = super+shift+c=text:\x01Oc
+keybind = super+u=text:\x01Ou
+keybind = super+s=text:\x01Os
+
+# Ghostty-native: new window, inherits the current working directory
+keybind = super+shift+n=new_window

@@ -32,6 +32,9 @@ Installed version: wezterm 20240203-110809-5046fc22 (verified 2026-02-22)
   `CMD+CTRL+key`. WezTerm never manages panes or tabs — tmux handles
   all multiplexing. Full binding reference: [`keybindings-reference.md`](keybindings-reference.md)
   — update it whenever bindings change in `utils/keybindings.lua`.
+- **Ghostty mirror**: `config/ghostty/config` copies the appearance values
+  in `active` (theme, font, size, opacity, padding) and every `CMD` binding
+  as a `keybind = super+<key>=text:<bytes>` line. Change both together.
 - **Dark/light detection**: `depending_on_appearance()` handles both string
   and boolean API returns from `wezterm.gui.get_appearance()`.
 

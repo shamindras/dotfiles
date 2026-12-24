@@ -174,7 +174,8 @@ sourced by parent processes (e.g., sketchybar items) do NOT add strict mode.
 Canonical palette: `config/sketchybar/colors.sh`.
 
 **Cross-tool keybinding updates**: when changing bindings in wezterm or tmux,
-update both `config/wezterm/keybindings-reference.md` and the relevant
+update `config/wezterm/keybindings-reference.md`, the mirrored `keybind`
+lines in `config/ghostty/config` and the relevant
 CLAUDE.md binding tables.
 
 **Tool reload after config changes**: some tools require a reload when
