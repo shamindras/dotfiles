@@ -97,7 +97,7 @@
     },
     "git": {
       "note": "Version control, signing and SSH.",
-      "brew": ["commitizen", "gnupg", "prek"]
+      "brew": ["commitizen", "gnupg"]
     },
     "lint": {
       "note": "Only the Homebrew copies that repo scripts, just recipes or CI call: prettier (just prettier_md, manifest_set) and shellcheck (just test_static). Mason installs every formatter and linter nvim uses (decision adr-16-formatters-mason). stylua is its own unit (just stylua_config).",
@@ -636,6 +636,18 @@
         "bundle_id": "com.apple.PhotoBooth",
         "floating": true
       }
+    },
+    "prek": {
+      "module": "git",
+      "note": "Git hook runner. prek.toml lists this repo's hooks: checks on staged files at commit, just test before push (decision adr-24-local-hooks). --allow-missing-config lets a branch without prek.toml still commit.",
+      "brew": ["prek"],
+      "setup": [
+        {
+          "command": "if git rev-parse --git-dir >/dev/null 2>&1; then prek install --allow-missing-config -t pre-commit -t pre-push; fi",
+          "description": "register this repo's pre-commit and pre-push hooks",
+          "needs": ["prek"]
+        }
+      ]
     },
     "preview": {
       "module": "apps",
