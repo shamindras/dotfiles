@@ -178,14 +178,7 @@
       "brew": ["bat"],
       "links": {
         "${XDG_CONFIG_HOME}/bat": "config/bat"
-      },
-      "setup": [
-        {
-          "command": "command bat cache --build",
-          "description": "build the bat theme cache",
-          "needs": ["bat"]
-        }
-      ]
+      }
     },
     "bin": {
       "module": "core",
