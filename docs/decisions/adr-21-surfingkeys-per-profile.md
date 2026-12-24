@@ -11,7 +11,7 @@ supersedes: none
 `config/surfingkeys/surfingkeys-config.js` stays the one hand-edited file. `manifest_render` writes a copy for each
 profile to `generated/<profile>/surfingkeys-config.js`, and that copy is what gets pasted into the extension's settings
 on each Mac (Firefox at home, Chrome at work). The personal search engines (libgen, softarchive, and their `Ctrl-l`,
-`Ctrl-s` keys) sit between marker comments and are kept only where the profile sets
-`personal_search_engines`: on at home, off at work. The `surfingkeys` unit is managed at work so its copy is rendered;
-it installs nothing (the extension is MIT-licensed and added in the browser by hand). Follows
-[values, not branches](pattern-values-not-branches.md) and [Xero's open source checks](adr-20-work-open-source-review.md).
+`Ctrl-s` keys) sit between marker comments and are kept only where the profile sets `personal_search_engines`: on at
+home, off at work. The `surfingkeys` unit is managed at work so its copy is rendered; it installs nothing (the extension
+is MIT-licensed and added in the browser by hand). Follows [values, not branches](pattern-values-not-branches.md) and
+[Xero's open source checks](adr-20-work-open-source-review.md).

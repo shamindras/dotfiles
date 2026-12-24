@@ -68,7 +68,7 @@ vim.api.nvim_create_autocmd('BufWritePost', {
 -- hammerspoon config (reload via the in-app hs CLI; no sudo)
 vim.api.nvim_create_autocmd('BufWritePost', {
   pattern = { '*/hammerspoon/*.lua' },
-  command = "execute 'silent !hs -c \"hs.reload()\" >/dev/null 2>&1'",
+  command = 'execute \'silent !hs -c "hs.reload()" >/dev/null 2>&1\'',
 })
 
 -- borders config
