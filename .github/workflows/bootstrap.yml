@@ -8,8 +8,8 @@
 # with `gh workflow run bootstrap.yml --ref <branch>` before merging a change
 # to the install path.
 #
-# Sunday, so it does not compete with weekly.yml (Monday) for the scarce
-# macOS arm64 runners, and the result is in before the Tuesday CI check.
+# Sunday 03:43 UTC, a quiet hour for the scarce macOS arm64 runners. This is
+# the only workflow left that needs one.
 # Actions are pinned to commit SHAs (version in the trailing comment);
 # .github/dependabot.yml moves them. No checkout keeps its token.
 name: bootstrap

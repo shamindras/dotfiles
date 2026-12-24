@@ -62,7 +62,7 @@ OpenSSH nor gh-dash: follow the employer's GitHub instructions by hand. Only the
 ./install          # re-run any time; reads the profile from ~/.config/dotfiles
 bu                 # brew-update: upgrade, then report drift from the manifest
 just test          # static checks and sandbox tests (never touch the real HOME)
-just update-all    # move pinned versions; a weekly CI job does this as a PR
+just update-all    # move pinned versions (nvim, zsh plugins, yazi, treesitter, submodules)
 ```
 
 `./install` and `./bootstrap` also take `--links-only`, `--dry-run` and `--no-hints`.
