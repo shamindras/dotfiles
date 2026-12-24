@@ -1,7 +1,7 @@
 # bat Configuration
 
 - **Docs**: https://github.com/sharkdp/bat
-- **Installed version**: bat 0.26.1 (verified 2026-02-26)
+- **Installed version**: bat 0.27.0 (verified 2026-12-24)
 
 ## File Structure
 
@@ -21,8 +21,13 @@ bat ships built-in themes — no vendored files needed.
 
 - **List themes**: `bat --list-themes`
 - **Set theme**: edit `--theme="<name>"` in `config`
-- **Rebuild cache**: `bat cache --build` (only needed if adding custom
-  `.tmTheme` files to `~/.config/bat/themes/`)
+- **No cache**: nothing builds `~/.cache/bat`. A built cache is tied to
+  the bat version, so after a bat upgrade every `bat` call fails with
+  "binary caches ... are not compatible". Fix: `bat cache --clear` (or
+  `brew_rebuild`).
+- **Custom themes**: if `.tmTheme` files are ever added under
+  `~/.config/bat/themes/`, `bat cache --build` is needed again, after
+  every bat upgrade too.
 
 ## Development Notes
 

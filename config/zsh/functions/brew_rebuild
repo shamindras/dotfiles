@@ -1,17 +1,19 @@
-##? brew_rebuild - rebuild cache for various brew packages
+##? brew_rebuild - reset caches for various brew packages
 ##?
 ##? usage:
 ##?   brew_rebuild
 ##?
 ##? examples:
-##?   brew_rebuild    # rebuild bat and tldr caches
+##?   brew_rebuild    # clear the bat cache, update the tldr cache
 
 brew_rebuild() {
   [[ "$1" == "-h" || "$1" == "--help" ]] && { grep "^##?" "${(%):-%x}" | cut -c 5-; return 0; }
 
-  printf ">>> updating bat cache...\n"
-  bat cache --build
-  printf ">>> bat cache updated...\n"
+  # bat needs no cache while config/bat has no custom themes or syntaxes, and
+  # a built one stops bat from starting after the next bat upgrade.
+  printf ">>> clearing bat cache...\n"
+  bat cache --clear
+  printf ">>> bat cache cleared...\n"
   printf "\n"
   printf ">>> updating tldr cache...\n"
   tldr --update

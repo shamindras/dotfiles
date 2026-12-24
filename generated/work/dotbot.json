@@ -98,10 +98,6 @@
         "description": "sketchybar: restart the sketchybar service"
       },
       {
-        "command": "perl -e 'alarm shift @ARGV; exec @ARGV' 1200 /bin/sh -c 'if command -v bat >/dev/null 2>&1; then command bat cache --build; else echo \"skip bat: needs bat\"; fi' || { rc=$?; [ $rc -eq 142 ] && echo \"timed out after 1200s: bat: build the bat theme cache\"; exit $rc; }",
-        "description": "bat: build the bat theme cache"
-      },
-      {
         "command": "perl -e 'alarm shift @ARGV; exec @ARGV' 1200 /bin/sh -c 'if command -v espanso >/dev/null 2>&1; then espanso service register; else echo \"skip espanso: needs espanso\"; fi' || { rc=$?; [ $rc -eq 142 ] && echo \"timed out after 1200s: espanso: register the espanso service\"; exit $rc; }",
         "description": "espanso: register the espanso service"
       },
