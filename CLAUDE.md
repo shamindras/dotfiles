@@ -141,7 +141,7 @@ same run, then hands off to `./install`, which:
    `~/.config/dotfiles/{env.sh,env.zsh,resolved.json}` for this profile
 2. Installs packages module by module from `generated/<profile>/Brewfile`
 3. Imports the environment `.zshenv` builds and runs the setup steps and
-   services (bat cache, gh extensions, espanso, Hammerspoon, treesitter,
+   services (gh extensions, espanso, Hammerspoon, treesitter,
    yazi, TPM, macOS defaults, ...), skipping any whose command is missing
 
 Dropbox is data only (notes, books, media) and home only. Its unit installs
