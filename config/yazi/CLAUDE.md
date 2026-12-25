@@ -17,7 +17,7 @@ local plugin lives alongside the ya pkg-managed ones.
 | --------------------------------- | -------------------------------------------------------------- |
 | `yazi.toml`                       | Main config — only non-default `[mgr]`, openers, previewers    |
 | `keymap.toml`                     | `prepend_keymap` only — yazi merges with its preset            |
-| `theme.toml`                      | Flavor selection (`dark`/`light` slots)                        |
+| `theme.toml`                      | Flavor selection (`dark`/`light` slots) + `[icon]` overrides   |
 | `init.lua`                        | Startup hook — reads `YAZI_STARTUP_TABS` env var (see below)   |
 | `package.toml`                    | Pinned plugin + flavor revisions (committed for reproducibility)|
 | `flavors/*.yazi/`                 | Deployed flavors (managed by `ya pkg`)                         |
@@ -68,6 +68,9 @@ local plugin lives alongside the ya pkg-managed ones.
 - Yazi honors macOS Appearance automatically — dark/light slot is chosen
   at launch; **theme.toml is NOT live-reloaded**, any flavor change
   requires relaunching yazi.
+- **Icon overrides**: `[icon] prepend_exts` in `theme.toml` gives `.djvu` /
+  `.djv` a closed blue book (nf-fa-book, `#519aba`), distinct from the open
+  orange book of epub/mobi; yazi's preset has no DjVu icon. Add further per-extension icons there.
 
 ### Flavor picker (hand-rolled plugin)
 
@@ -75,7 +78,8 @@ Keybind `F` launches `plugins/flavor-picker.yazi/main.lua`:
 
 1. fzf picks a flavor from `~/.config/yazi/flavors/*.yazi`
 2. fzf picks a slot: `dark`, `light`, or `both`
-3. `theme.toml` is atomically rewritten
+3. `theme.toml` is atomically rewritten — only the `dark` / `light` lines
+   change, so the `[icon]` overrides survive
 4. `ya.emit("quit", {})` exits yazi; the zsh `y` wrapper relaunches
    with cwd preserved, and the new flavor renders on restart
 

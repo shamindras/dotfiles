@@ -5,3 +5,11 @@
 [flavor]
 dark  = "gruvbox-dark"
 light = "gruvbox-dark"
+
+# DjVu has no icon in yazi's preset, so it falls back to the generic file
+# glyph. Give it a closed blue book, distinct from epub/mobi's open orange one.
+[icon]
+prepend_exts = [
+  { name = "djvu", text = "", fg = "#519aba" },
+  { name = "djv", text = "", fg = "#519aba" },
+]
