@@ -27,18 +27,37 @@ local function shell_pipe(cmd_str, prompt)
   return (output.stdout:gsub('[\r\n]+$', '')), nil
 end
 
-local function write_theme(dark, light)
+-- Slot picker choice -> the theme.toml keys it sets.
+local SLOTS = { both = { 'dark', 'light' }, dark = { 'dark' }, light = { 'light' } }
+
+-- Used only when theme.toml does not exist yet.
+local DEFAULT_THEME = [[
+# A TOML linter such as https://taplo.tamasfe.dev/ can use this schema to validate your config.
+# If you encounter any issues, please make an issue at https://github.com/yazi-rs/schemas.
+#:schema https://yazi-rs.github.io/schemas/theme.json
+
+[flavor]
+dark  = "catppuccin-mocha"
+light = "catppuccin-latte"
+]]
+
+local function read_theme()
+  local f = io.open(THEME_FILE, 'r')
+  if not f then
+    return DEFAULT_THEME
+  end
+  local text = f:read('*a')
+  f:close()
+  return text
+end
+
+local function write_theme(text)
   local tmp = THEME_FILE .. '.tmp'
   local f, oerr = io.open(tmp, 'w')
   if not f then
     return Err('Cannot open %s: %s', tmp, oerr)
   end
-  f:write('# A TOML linter such as https://taplo.tamasfe.dev/ can use this schema to validate your config.\n')
-  f:write('# If you encounter any issues, please make an issue at https://github.com/yazi-rs/schemas.\n')
-  f:write('#:schema https://yazi-rs.github.io/schemas/theme.json\n\n')
-  f:write('[flavor]\n')
-  f:write(string.format('dark  = "%s"\n', dark))
-  f:write(string.format('light = "%s"\n', light))
+  f:write(text)
   f:close()
   local ok, rerr = os.rename(tmp, THEME_FILE)
   if not ok then
@@ -47,16 +66,19 @@ local function write_theme(dark, light)
   return nil
 end
 
-local function read_current_slots()
-  local f = io.open(THEME_FILE, 'r')
-  if not f then
-    return 'catppuccin-mocha', 'catppuccin-latte'
+-- Point each key at `flavor`, editing only those lines so the rest of
+-- theme.toml (e.g. the [icon] overrides) survives a flavor switch.
+local function set_flavor(keys, flavor)
+  local text, n = read_theme(), nil
+  for _, key in ipairs(keys) do
+    text, n = text:gsub('(\n' .. key .. '%s*=%s*")[^"]*', function(prefix)
+      return prefix .. flavor
+    end, 1)
+    if n == 0 then
+      return Err('No `%s` line under [flavor] in %s', key, THEME_FILE)
+    end
   end
-  local text = f:read('*a')
-  f:close()
-  local dark = text:match('dark%s*=%s*"([^"]+)"') or 'catppuccin-mocha'
-  local light = text:match('light%s*=%s*"([^"]+)"') or 'catppuccin-latte'
-  return dark, light
+  return write_theme(text)
 end
 
 function M:entry()
@@ -83,17 +105,7 @@ function M:entry()
     return
   end
 
-  local cur_dark, cur_light = read_current_slots()
-  local new_dark, new_light = cur_dark, cur_light
-  if slot == 'both' then
-    new_dark, new_light = flavor, flavor
-  elseif slot == 'dark' then
-    new_dark = flavor
-  elseif slot == 'light' then
-    new_light = flavor
-  end
-
-  local werr = write_theme(new_dark, new_light)
+  local werr = set_flavor(SLOTS[slot], flavor)
   if werr then
     return ya.notify({
       title = 'Flavor picker',
