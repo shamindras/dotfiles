@@ -14,13 +14,67 @@ import shutil
 import subprocess
 import tempfile
 
-from booklib import config
+from booklib import config, smartcase
 
 _ESCAPE = re.compile(r"(?<!\\)([&%#_$])")
 
 
 def _esc(s):
     return _ESCAPE.sub(r"\\\1", s)
+
+
+_CORPORATE = re.compile(
+    r"\b(Trust|Society|Institute|Association|Press|Committee|Center|Centre|"
+    r"Group|Foundation|Laboratory|University|Publishing|Project)\b"
+)
+
+
+def _author_field(names):
+    """Join authors; corporate names get literal braces so BibTeX never
+    splits them on an internal 'and' or inverts them at a comma."""
+    return " and ".join(
+        f"{{{n}}}" if _CORPORATE.search(n) else n for n in names
+    )
+
+
+_ED_TAIL = re.compile(
+    r"^(?P<rest>.*?)(?:,\s*)?(?P<revised>Revised\s+)?"
+    r"(?P<ed>First|Second|Third|Fourth|Fifth|Sixth|Seventh|Eighth|Ninth|Tenth"
+    r"|\d+(?:st|nd|rd|th))\s+Edition$",
+    re.IGNORECASE,
+)
+_ED_NUM = {"first": "1", "second": "2", "third": "3", "fourth": "4",
+           "fifth": "5", "sixth": "6", "seventh": "7", "eighth": "8",
+           "ninth": "9", "tenth": "10"}
+_VOL_LEAD = re.compile(
+    r"^(?:Volume|Vol\.?|Part|Book)\s+(?:\d+[ab]?|[IVXivx]+|One|Two|Three|Four|Five)"
+    r"\s*[:,]?\s*",
+    re.IGNORECASE,
+)
+_VOL_TAIL = re.compile(
+    r"[,:;]?\s*(?:Volume|Vol\.?|Part|Book)\s+(?:\d+[ab]?|[IVXivx]+|One|Two|Three|Four|Five)$",
+    re.IGNORECASE,
+)
+_STEM_VOL = re.compile(r"-vol(?P<v>\d+[ab]?)(?:-part(?P<p>\d+))?-")
+
+
+def _split_subtitle(sub):
+    """subtitle text -> (subtitle or None, edition or None).
+
+    Trailing edition statements move to the edition field; a leading
+    'Volume N'/'Part N' marker is dropped (the stem-derived volume field
+    carries it); what remains, if anything, is the real subtitle."""
+    edition = None
+    sub = (sub or "").strip()
+    m = _ED_TAIL.match(sub)
+    if m:
+        word = m.group("ed").lower()
+        num = _ED_NUM.get(word) or re.sub(r"(st|nd|rd|th)$", "", word)
+        edition = f"Revised {num}" if m.group("revised") else num
+        sub = m.group("rest").strip().rstrip(",")
+    sub = _VOL_LEAD.sub("", sub).strip()
+    sub = _VOL_TAIL.sub("", sub).strip()
+    return (sub or None), edition
 
 
 def _stem_fallback(stem):
@@ -60,7 +114,7 @@ def entries(manifest):
     for stem, row in by_stem.items():
         fields = {}
         if row["authors_json"]:
-            fields["author"] = " and ".join(json.loads(row["authors_json"]))
+            fields["author"] = _author_field(json.loads(row["authors_json"]))
             fields["title"] = row["title"] or ""
             year = row["edition_year"]
         else:
@@ -71,6 +125,16 @@ def entries(manifest):
                 fields["title"] = title
         if row["title"]:
             fields["title"] = row["title"]
+        subtitle, edition = _split_subtitle(row["subtitle"])
+        if subtitle:
+            fields["subtitle"] = subtitle
+        if edition:
+            fields["edition"] = edition
+        m = _STEM_VOL.search(stem + "-")
+        if m:
+            fields["volume"] = m.group("v")
+            if m.group("p"):
+                fields["part"] = m.group("p")
         if year:
             fields["year"] = str(year)
         if row["publisher"]:
@@ -88,9 +152,13 @@ def render(entry_map):
     for key in sorted(entry_map):
         fields = entry_map[key]
         lines.append(f"@book{{{key},")
-        for name in ("author", "title", "year", "publisher", "isbn"):
+        for name in ("author", "title", "subtitle", "edition", "volume",
+                     "part", "year", "publisher", "isbn"):
             if name in fields:
-                lines.append(f"  {name} = {{{_esc(fields[name])}}},")
+                value = fields[name]
+                if name in ("title", "subtitle"):
+                    value = smartcase.bib_title(value)
+                lines.append(f"  {name} = {{{_esc(value)}}},")
         lines[-1] = lines[-1].rstrip(",")
         lines.append("}")
         lines.append("")
