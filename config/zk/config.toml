@@ -31,6 +31,14 @@ paths = ["ideas"]
 [group.ideas.note]
 template = "idea.md"
 
+# Group: Books (one note per cited book, named by its booklib stem, no id)
+[group.books]
+paths = ["books"]
+
+[group.books.note]
+filename = "{{slug title}}"
+template = "book.md"
+
 # Aliases for common commands
 [alias]
 # Create new daily journal entry
