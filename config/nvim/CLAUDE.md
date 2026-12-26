@@ -6,7 +6,7 @@ Neovim editor config with lazy.nvim plugin manager, ~29 plugins, leader-based
 keymaps, and deep cross-tool integration (tmux, aerospace, lazygit, zk).
 
 - **Docs**: https://neovim.io/doc/
-- **Installed version**: NVIM v0.12.6 (verified 2026-10-31)
+- **Installed version**: NVIM v0.13.0 (verified 2026-12-26)
 - **Lua conventions**: `.claude/conventions/lua.md`
 
 ## Architecture
@@ -27,6 +27,8 @@ config/nvim/
 │   ├── util/
 │   │   ├── markdown.lua              # Shared treesitter helpers (headings, folds, section ops)
 │   │   ├── slug.lua                  # Title <-> slug helpers shared by zk ideas and scratch notes
+│   │   ├── links.lua                 # Open local markdown links in nvim, cursor restored (<CR>, <leader>xo)
+│   │   ├── books.lua                 # books.bib reader for zk book notes: parse, link label, title case
 │   │   ├── file.lua                  # rename_to / rename_prompt (behind <leader>br and <leader>nr)
 │   │   ├── essays.lua                # shamindras.com posts: new, open, preview, prose check
 │   │   ├── scratch.lua               # Markdown scratch notes: create, pick, rename, promote, delete
@@ -77,7 +79,7 @@ config/nvim/
 | `<leader>e`  | Essays: shamindras.com posts (new, open, preview, prose)     |
 | `<leader>f`  | Find (files, buffers, colorscheme, mini.files explorer)      |
 | `<leader>i`  | Insert (blank lines above/below)                             |
-| `<leader>k`  | Zettelkasten (daily, idea, search, grep, backlinks)          |
+| `<leader>k`  | Zettelkasten (daily, idea, book, search, grep, backlinks)    |
 | `<leader>m`  | Markdown ops (checkbox, TOC, list, heading promote/demote)   |
 | `<leader>n`  | Note scratch (new, find, grep, last, rename, promote, delete) |
 | `<leader>q`  | Quit (save-all-and-exit, force-quit-all)                     |
@@ -85,7 +87,7 @@ config/nvim/
 | `<leader>t`  | Toggle (line numbers, spell, theme, cursorword, hipatterns, inlay hints, render-markdown) |
 | `<leader>v`  | Version control (lazygit)                                    |
 | `<leader>w`  | Window (split, equalize, maximize, resize, swap)             |
-| `<leader>x`  | Execute (Lua line/visual/buffer, open URL, increment/decrement, case toggle) |
+| `<leader>x`  | Execute (Lua line/visual/buffer, open URL or note, increment/decrement, case toggle) |
 
 Depth-1 allow-list (bindings that terminate at `<leader>X`):
 `<leader>d`, `<leader>y`, `<leader>Y`, `<leader>p` (v-mode), `<leader><space>`.
@@ -161,6 +163,49 @@ timestamp path. An existing `<slug>.md` is opened, never overwritten.
 Slug rule (one definition, two implementations kept in step):
 `util/slug.lua` and `config/bin/scratch-new` — see `config/zsh/CLAUDE.md`
 § Scratch slug rule.
+
+## Book Notes (`<leader>kb`)
+
+Cite a book from the library in a zk note. `<leader>kb` (`:ZkBook`) opens a
+Snacks picker over `$DROPBOX_BOOKS_DIR/books.bib`; Enter creates
+`books/<stem>.md` in the notebook when it is missing and inserts
+`[Bressoud (1989)](../books/<stem>)` after the cursor. The current buffer
+never changes; `<CR>` on the link opens the book note.
+
+- Note title: the label, then the book's title, so author searches find it:
+  `Bressoud (1989): Factorization and Primality Testing`. A byline under the
+  H1 names every author, the publisher and the year.
+- Logic: `util/books.lua` (bib parsing, label, title, byline; no picker or zk
+  dependency) and the Book Notes fold in `plugins/zk.lua`.
+- `books.bib` fields read: `author`, `title`, `subtitle`, `year`, `volume`,
+  `edition`, `publisher`, `isbn`. BibTeX case-protection braces are removed;
+  a volume is appended to the title (`…, Vol. 2`); the subtitle is searched
+  and previewed but kept out of the note title.
+- Picker rows: `●` when the book already has a note, the label, the title,
+  then authors and publisher dimmed; the search also matches the stem and
+  publisher. The preview pane shows every bib field, the file found in the
+  library, the note status and the link that Enter inserts.
+- Label: one author `Bressoud (1989)`, two `Abadir and Magnus (2005)`, three
+  or more `Bittelli et al. (2022)`.
+- Works only in buffers inside the zk notebook; elsewhere, and when
+  `books.bib` is missing, it notifies and does nothing.
+- `:ZkBook { key = "<stem>" }` skips the picker (headless checks).
+- Backlinks moved from `<leader>kb` to `<leader>kB` (buffer-local, in
+  `ftplugin/markdown.lua`) to free the key.
+- Finding a book note later: every zk note picker (`<leader>kn`, `ks`, `kB`,
+  `kl`) matches the note's path as well as its title and shows the path
+  dimmed, so `bressoud 1989` finds the note titled "Factorization and
+  Primality Testing" (`transform` and `format` in `picker_options` in
+  `plugins/zk.lua`).
+- Following a note link (`<CR>` or `<leader>xo`, `util/links.lua`) opens the
+  file with `:edit`, so the cursor returns to where it was last left; LSP
+  go-to-definition always lands on line 1 and is now used only for links
+  that are not a local `.md` file or that carry a `#anchor`. A book note
+  with no remembered position opens on its last line, the `## summary`
+  heading.
+- New notes from `<leader>ki` open with the cursor on the last line; the
+  daily note stays at the top.
+- Template and notebook side: `config/zk/CLAUDE.md` § Book notes.
 
 ## Essays (`<leader>e`)
 
@@ -508,6 +553,7 @@ Every LHS that changed, was removed, or was renamed in the keymap audit:
 | `<leader>lg`   | `<leader>vg`   | Renamed | Lazygit → version control prefix     |
 | `<leader>pc`   | `<leader>fc`   | Renamed | Pick colorscheme → find prefix       |
 | `<leader>k/`   | `<leader>kg`   | Renamed | Kasten grep (no non-alpha depth-2)   |
+| `<leader>kb`   | `<leader>kB`   | Renamed | Kasten backlinks (kb is now book)    |
 | `<leader>,`    | `<leader>fb`   | Removed | Use `<leader>fb` (already existed)   |
 | `<leader>/`    | `<leader>sg`   | Removed | Use `<leader>sg` (already existed)   |
 | `<leader>:`    | `<leader>sc`   | Removed | Command history → search prefix      |
@@ -520,5 +566,6 @@ Every LHS that changed, was removed, or was renamed in the keymap audit:
 | N/A            | `<leader>bn`   | New     | Copy file name to clipboard          |
 | N/A            | `<leader>bs`   | New     | Copy file stem to clipboard          |
 | N/A            | `<leader>sc`   | New     | Search command history               |
+| N/A            | `<leader>kb`   | New     | Kasten book: pick, create, link      |
 | `<leader>sr`   | `<leader>sr`   | Changed | Added v-mode (visual selection)      |
 | `<leader>fa`   | `<leader>fa`   | Changed | Was active-file; now smart open      |

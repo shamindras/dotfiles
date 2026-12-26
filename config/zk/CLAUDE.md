@@ -1,21 +1,21 @@
 # zk Configuration
 
 - **Docs**: https://github.com/zk-org/zk
-- **Installed version**: zk 0.15.4 (verified 2026-05-29)
+- **Installed version**: zk 0.15.7 (verified 2026-12-26)
 
 ## File Structure
 
 | File          | Purpose                                                              |
 | ------------- | -------------------------------------------------------------------- |
 | `config.toml` | Notebook config (groups, aliases, LSP)                               |
-| `templates/`  | Note templates (daily.md, idea.md)                                   |
+| `templates/`  | Note templates (daily.md, idea.md, book.md)                          |
 | `notebook/`   | Canonical prettier + markdownlint configs for `$NOTES_DIR`   |
 
 ## Key Settings
 
 - **Notebook dir**: `$NOTES_DIR/zk` (`config.toml` `dir`; zk expands env vars there, and `ZK_NOTEBOOK_DIR` takes precedence). `NOTES_DIR` is `~/Dropbox/notes` at home, `~/notes` at work
-- **Filename**: `{{slug title}}-{{id}}` with 5-char alphanum IDs
-- **Groups**: journal (daily auto-numbered), ideas (with template)
+- **Filename**: `{{slug title}}-{{id}}` with 5-char alphanum IDs (journal: the date; books: the stem, no ID)
+- **Groups**: journal (daily auto-numbered), ideas (with template), books (one note per cited book)
 - **Aliases**: daily, edit (interactive), list, search
 - **Editor**: nvim, pager: less, fzf-preview: bat
 - **LSP**: wiki-title link hints, dead-link errors
@@ -24,11 +24,41 @@
 
 | Path                  | Synced? | Notes                                                              |
 | --------------------- | ------- | ------------------------------------------------------------------ |
-| `journal/`, `ideas/`  | Yes     | Markdown notes — canonical source of truth, cross-machine via Dropbox. |
+| `journal/`, `ideas/`, `books/` | Yes | Markdown notes — canonical source of truth, cross-machine via Dropbox. |
 | `.zk/`                | **No**  | `setup-zk` sets `com.apple.fileprovider.ignore#P=1` and `com.dropbox.ignored=1` (home only). Local-only, regenerable. |
 | `.zk/notebook.db`     | **No**  | SQLite index, rebuilt lazily by zk-nvim LSP from the markdown files.   |
 | `.zk/notebook.db-wal`, `.zk/notebook.db-shm` | **No** | Transient SQLite WAL sidecars (long-lived during nvim sessions).       |
 | `.zk/templates/`      | **No**  | Cache rsync'd locally from `config/zk/templates/` by `sync_templates()` in `config/nvim/lua/shamindras/plugins/zk.lua`. |
+
+## Book notes (`books/`)
+
+One note per cited book, created on demand, never in bulk. The filename is the
+booklib stem, so the note, the `books.bib` key and the PDF share one string
+(`bressoud-1989-factorization-and-primality-testing`); search that stem in
+Raycast to open the PDF.
+
+- **Create and link**: `<leader>kb` in nvim, from a note inside the notebook.
+  A Snacks picker lists `$DROPBOX_BOOKS_DIR/books.bib` (read in place, never
+  copied); Enter creates the note when it is missing and inserts
+  `[Bressoud (1989)](../books/<stem>)` at the cursor without leaving the
+  current note. Follow the link with `<CR>`.
+- **Template** (`book.md`): frontmatter (`date`, `title`, `book_author`,
+  `year`, `citekey`, `tags: [book]`), an H1, a byline and `## summary`.
+  - `title` and the H1 lead with the author so the note is found by author:
+    `Bressoud (1989): Factorization and Primality Testing` (the link label,
+    then the bib title in smart title case).
+  - The byline names everyone: `_Marco Bittelli, Roberto Olmi and Rodolfo
+    Rosa. Springer, 2022._`; `book_author` holds the same people,
+    `; `-separated (not `author`, which would read as who wrote the note).
+  - zk is passed the stem as its title, and the human fields through `extra`
+    (`display_title` and `book_author` YAML-escaped; `heading` and `byline` raw).
+- **Template cache**: `<leader>kb` re-syncs `.zk/templates/` whenever the
+  cached `book.md` is missing or differs from `config/zk/templates/book.md`,
+  so a template edit takes effect on the next new book note.
+- **Directory**: `zk new` fails on a missing directory, so `setup-zk` and the
+  nvim command both create `books/`.
+- **Without the library** (work profile): `<leader>kb` reports that
+  `books.bib` was not found.
 
 ## Markdown formatting config (`$NOTES_DIR/`)
 

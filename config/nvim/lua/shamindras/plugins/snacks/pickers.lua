@@ -70,6 +70,23 @@ M.ivy_layout = {
   },
 }
 
+-- Ivy layout without the preview pane (colorscheme and book pickers)
+M.ivy_no_preview_layout = {
+  cycle = M.layout_config.cycle,
+  layout = {
+    box = 'vertical',
+    backdrop = false,
+    row = -1,
+    width = 0,
+    height = M.layout_config.height,
+    border = 'top',
+    title = ' {title} {live} {flags}',
+    title_pos = 'left',
+    { win = 'input', height = 1, border = 'bottom' },
+    { win = 'list', border = 'none' },
+  },
+}
+
 -- }}}
 
 -- {{{ Wrapper Functions
@@ -274,23 +291,6 @@ function M.colorscheme_picker()
     pcall(vim.cmd.colorscheme, scheme)
   end
 
-  -- Ivy layout without preview pane (live switching makes file preview unnecessary)
-  local ivy_no_preview = {
-    cycle = M.layout_config.cycle,
-    layout = {
-      box = 'vertical',
-      backdrop = false,
-      row = -1,
-      width = 0,
-      height = M.layout_config.height,
-      border = 'top',
-      title = ' {title} {live} {flags}',
-      title_pos = 'left',
-      { win = 'input', height = 1, border = 'bottom' },
-      { win = 'list', border = 'none' },
-    },
-  }
-
   Snacks.picker({
     title = 'Colorschemes',
     items = items,
@@ -303,7 +303,7 @@ function M.colorscheme_picker()
       return ret
     end,
     layout = 'ivy',
-    layouts = { ivy = ivy_no_preview },
+    layouts = { ivy = M.ivy_no_preview_layout }, -- live switching needs no file preview
     on_change = function(_picker, item)
       if item then
         vim.schedule(function()
