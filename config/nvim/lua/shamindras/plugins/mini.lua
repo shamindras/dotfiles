@@ -35,11 +35,16 @@ return {
         vim.notify('No URL under cursor', vim.log.levels.WARN)
         return
       end
+      -- A link to a local markdown file (a zk note, say) opens here, like
+      -- <CR>, not in the macOS default app.
+      if require('shamindras.util.links').open_markdown(url) then
+        return
+      end
       local _, err = vim.ui.open(url)
       if err then
         vim.notify(err, vim.log.levels.ERROR)
       end
-    end, { desc = 'e[x]ecute [o]pen URL' })
+    end, { desc = 'e[x]ecute [o]pen URL or note' })
 
     require('mini.surround').setup()
     require('mini.move').setup()

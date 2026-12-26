@@ -22,7 +22,11 @@ return {
 
       -- {{{ Link Operations -------------------------------------------------------------------
 
-      map('n', '<CR>', '<Cmd>lua vim.lsp.buf.definition()<CR>', opts('Follow link'))
+      -- Note links open with the cursor where it was last left; the LSP
+      -- handles everything else (it always lands on line 1 of a note).
+      map('n', '<CR>', function()
+        require('shamindras.util.links').follow()
+      end, opts('Follow link'))
       map({ 'n', 'v' }, 'gL', '<Plug>(markdown_add_link)', opts('Add link'))
 
       -- }}}

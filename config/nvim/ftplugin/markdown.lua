@@ -128,8 +128,8 @@ if require('zk.util').notebook_root(vim.fn.expand('%:p')) ~= nil then
 
   -- {{{ Current Buffer Operations
 
-  -- Show backlinks to current note
-  map('n', '<leader>kb', '<Cmd>ZkBacklinks<CR>', '[k]asten [b]acklinks')
+  -- Show backlinks to current note (capital B: <leader>kb is the book picker in zk.lua)
+  map('n', '<leader>kB', '<Cmd>ZkBacklinks<CR>', '[k]asten [B]acklinks')
 
   -- View outbound links from current note (low frequency - capital L)
   map('n', '<leader>kL', '<Cmd>ZkLinks<CR>', '[k]asten view [L]inks')
