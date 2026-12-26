@@ -8,7 +8,7 @@
 # home, ~/notes at work). Responsibilities:
 #   1. Find the notebook root. At home, if Dropbox has not delivered the notes
 #      folder yet, say so and exit 0 (`just dropbox_finish` re-runs this).
-#   2. Create journal/, ideas/ and .zk/templates/.
+#   2. Create journal/, ideas/, books/ and .zk/templates/.
 #   3. Only when the notebook is under Dropbox: keep .zk/ out of sync by
 #      setting BOTH ignore attributes and reading them back:
 #        com.apple.fileprovider.ignore#P = 1  (File Provider, ~/Library/CloudStorage)
@@ -40,7 +40,8 @@ if [[ $under_dropbox -eq 1 && ! -d "$NOTES_DIR" ]]; then
 fi
 
 # 2. Directory structure
-mkdir -p "$ZK_NOTEBOOK_DIR/journal" "$ZK_NOTEBOOK_DIR/ideas" "$ZK_NOTEBOOK_DIR/.zk/templates"
+mkdir -p "$ZK_NOTEBOOK_DIR/journal" "$ZK_NOTEBOOK_DIR/ideas" "$ZK_NOTEBOOK_DIR/books" \
+    "$ZK_NOTEBOOK_DIR/.zk/templates"
 
 # 3. Keep .zk/ out of Dropbox (before anything writes notebook.db).
 if [[ $under_dropbox -eq 1 ]]; then
