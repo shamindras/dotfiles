@@ -1,9 +1,11 @@
 """Naming-convention slug rules — single source of truth.
 
 Shared by config/bin/rename-ebooks (epub arrivals) and the booklib pipeline.
-Convention: <first-author-lastname>-<edition-year>-<main-title-max-6-words>
+Convention: <first-author-lastname>-<edition-year>[-volN]-<main-title-max-6-words>
 all lowercase, strictly [a-z0-9-]. Year is the edition in hand, never the
-original first-publication year.
+original first-publication year. A true volume/part marker sits after the
+year (vol1, vol2a) so multi-volume sets list in reading order; series
+numbers (GSM, Dolciani, NML, ...) never become volume markers.
 """
 
 import re
@@ -133,7 +135,9 @@ def extract_year(text):
 
 def volume_suffix(*texts):
     """'-volN' when any text names a volume/part — guards multi-volume sets
-    whose distinguishing number lives in the subtitle that title_slug drops."""
+    whose distinguishing number lives in the subtitle that title_slug drops.
+    make_stem places the marker after the year (author-year-volN-title) so a
+    set lists in reading order; series numbers must never reach this point."""
     for text in texts:
         m = _VOL_RE.search(text or "")
         if m:
@@ -145,8 +149,9 @@ def volume_suffix(*texts):
 
 
 def make_stem(author, year, title, vol=""):
-    """Assemble and validate a filename stem; None if any part is missing."""
+    """Assemble and validate a filename stem; None if any part is missing.
+    A volume marker goes between year and title: author-year-volN-title."""
     if not (author and year and title):
         return None
-    stem = f"{author}-{year}-{title}{vol}"
+    stem = f"{author}-{year}{vol}-{title}"
     return stem if re.fullmatch(r"[a-z0-9-]+", stem) else None
