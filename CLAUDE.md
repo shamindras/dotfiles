@@ -92,7 +92,7 @@ with `brew bundle`, then runs the units' setup steps in dependency order.
 - `docs/plan/` - Overhaul work graph (`graph.yaml`), control file (`program.md`), trial log (`trials.jsonl`)
 - `prek.toml` - Local git hooks (prek): format, lint and manifest checks on staged files at commit; `just test` before push (`docs/decisions/adr-24-*`)
 - `.github/workflows/ci.yml` - CI on every push: static checks + actionlint on Linux only (about 25 s)
-- `.github/workflows/bootstrap.yml` - Weekly (Sundays) and manual: a real bootstrap per profile on a clean macOS runner (`docs/decisions/adr-23-*`)
+- `.github/workflows/bootstrap.yml` - Manual only (`gh workflow run bootstrap.yml --ref <branch>`): a real bootstrap per profile on a clean macOS runner (`docs/decisions/adr-23-*`)
 - `submods/` - Git submodules (`core/` for dotbot, `plugins/` for runtime plugins)
 - `justfile` - Just command runner tasks
 
