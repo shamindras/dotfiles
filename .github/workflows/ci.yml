@@ -5,8 +5,8 @@
 # (docs/decisions/adr-24-local-hooks.md): they spent most pushes waiting for a
 # scarce macOS arm64 runner and caught nothing this job or a local run does
 # not. `just test` now runs on the Mac itself from the pre-push hook
-# (prek.toml). Layer 3, the real bootstrap, runs weekly in bootstrap.yml
-# (docs/decisions/adr-23-bootstrap-weekly.md).
+# (prek.toml). Layer 3, the real bootstrap, runs on demand in bootstrap.yml
+# (docs/decisions/adr-23-bootstrap-weekly-2.md).
 # Every PASS, FAIL, XFAIL, XPASS and SKIP line goes to the run summary.
 # Actions are pinned to commit SHAs (version in the trailing comment);
 # .github/dependabot.yml moves them. No checkout keeps its token.

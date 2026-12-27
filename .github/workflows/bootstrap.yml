@@ -1,22 +1,21 @@
-# Layer 3, weekly: a real ./bootstrap per profile on a clean macOS runner,
-# then a second links-only run (see docs/decisions/adr-23-bootstrap-weekly.md).
+# Layer 3, on demand: a real ./bootstrap per profile on a clean macOS runner,
+# then a second links-only run (see docs/decisions/adr-23-bootstrap-weekly-2.md).
 #
 # Moved out of ci.yml on 2026-12-17: the home bootstrap took about 31 minutes
 # (mostly MacTeX) and held up every push. ci.yml still runs layers 1 and 2 on
-# every push. Scheduled runs check out main, so they install what main's
-# generated/<profile>/Brewfile lists that week. Run it by hand on any branch
-# with `gh workflow run bootstrap.yml --ref <branch>` before merging a change
-# to the install path.
+# every push. A run installs what generated/<profile>/Brewfile lists at the
+# commit it checks out. Run it before merging a change to the install path and
+# before setting up a new Mac:
+#   gh workflow run bootstrap.yml --ref <branch>
 #
-# Sunday 03:43 UTC, a quiet hour for the scarce macOS arm64 runners. This is
-# the only workflow left that needs one.
+# No schedule since 2026-12-27: GitHub often has no macOS arm64 runner to give
+# it, so the weekly run was cancelled after 15 minutes and mailed a failure
+# about GitHub's capacity, not this repo.
 # Actions are pinned to commit SHAs (version in the trailing comment);
 # .github/dependabot.yml moves them. No checkout keeps its token.
 name: bootstrap
 
 on:
-  schedule:
-    - cron: "43 3 * * 0" # Sundays 03:43 UTC
   workflow_dispatch:
 
 permissions:
