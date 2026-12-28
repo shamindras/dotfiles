@@ -83,7 +83,9 @@ git:
   mainBranches: [main, master]
   autoFetch: true
   autoRefresh: true
-  branchLogCmd: "git log --graph --color=always --abbrev-commit --decorate --date=relative --pretty=medium {{branchName}} --"
+  branchLogs:
+    - customLogCommand: "git log --graph --color=always --abbrev-commit --decorate --date=relative --pretty=medium {{branchName}} --"
+    - {}
   overrideGpg: false # prevents lazygit from spawning a separate process when using GPG
   disableForcePushing: true
   parseEmoji: true
@@ -97,8 +99,9 @@ git:
     showGraph: "always"
     # displays the whole git graph by default in the commits panel (equivalent to passing the `--all` argument to `git log`)
     showWholeGraph: true
-  allBranchesLogCmds:
-    - git log --graph --all --color=always --abbrev-commit --decorate --date=relative  --pretty=medium
+  allBranchesLogs:
+    - customLogCommand: git log --graph --all --color=always --abbrev-commit --decorate --date=relative  --pretty=medium
+    - {}
 refresher:
   refreshInterval: 10 # file/submodule refresh interval in seconds
   fetchInterval: 60 # re-fetch interval in seconds
