@@ -26,8 +26,6 @@
         "bat-extras",
         "broot",
         "coreutils",
-        "direnv",
-        "duf",
         "dust",
         "eza",
         "fd",
@@ -998,6 +996,7 @@
     },
     "yazi": {
       "module": "core",
+      "note": "DjVu, video and HEIC/font previews also use djvulibre, ffmpeg and imagemagick; those come from the personal and docs modules, so a profile without them only loses those previews.",
       "brew": ["yazi"],
       "links": {
         "${XDG_CONFIG_HOME}/yazi": "config/yazi"
@@ -1009,7 +1008,7 @@
           "needs": ["ya"]
         }
       ],
-      "requires": ["djvulibre", "ffmpeg", "imagemagick", "ouch", "poppler", "sevenzip", "unar"]
+      "requires": ["ouch", "poppler", "sevenzip", "unar"]
     },
     "zen": {
       "module": "personal",
@@ -1095,26 +1094,25 @@
       "modules": ["core", "data-science", "desktop", "editor", "git", "lint", "notes", "terminal"],
       "units": {
         "books": "managed",
+        "broot": "off",
+        "btop": "off",
         "calendar": "managed",
         "cisco-secure-client": "external",
         "claude": "external",
-        "djvulibre": "managed",
+        "commitizen": "off",
         "duckdb": "off",
         "facetime": "managed",
-        "ffmpeg": "managed",
         "finder": "managed",
         "font-commit-mono-nerd-font": "managed",
         "font-sf-pro": "off",
         "gdal": "off",
         "gh-dash": "off",
         "google-chrome": "external",
-        "imagemagick": "managed",
         "keychain-access": "managed",
         "messages": "managed",
         "microsoft-teams": "external",
         "newsboat": "off",
         "outlook": "external",
-        "pandoc": "managed",
         "photo-booth": "managed",
         "poppler": "managed",
         "preview": "managed",
@@ -1129,6 +1127,7 @@
         "ssh": "off",
         "surfingkeys": "managed",
         "system-settings": "managed",
+        "television": "off",
         "textedit": "managed",
         "vscode": "off",
         "word": "external",

@@ -34,26 +34,19 @@
     "bin",
     "books",
     "bottom",
-    "broot",
-    "btop",
     "calendar",
     "cisco-secure-client",
     "claude",
-    "commitizen",
     "coreutils",
     "curl",
     "delta",
-    "direnv",
-    "djvulibre",
     "dotfiles",
-    "duf",
     "dust",
     "espanso",
     "eza",
     "facetime",
     "fastfetch",
     "fd",
-    "ffmpeg",
     "finder",
     "font-commit-mono-nerd-font",
     "font-symbols-only-nerd-font",
@@ -68,7 +61,6 @@
     "hammerspoon",
     "httpie",
     "hyperfine",
-    "imagemagick",
     "jq",
     "just",
     "keychain-access",
@@ -84,7 +76,6 @@
     "nvim",
     "ouch",
     "outlook",
-    "pandoc",
     "parallel",
     "photo-booth",
     "poppler",
@@ -107,7 +98,6 @@
     "surfingkeys",
     "system-settings",
     "tealdeer",
-    "television",
     "textedit",
     "unar",
     "uv",
@@ -141,21 +131,14 @@
     "bat": "bat",
     "bat-extras": "bat-extras",
     "bottom": "bottom",
-    "broot": "broot",
-    "btop": "btop",
-    "commitizen": "commitizen",
     "coreutils": "coreutils",
     "curl": "curl",
     "git-delta": "delta",
-    "direnv": "direnv",
-    "djvulibre": "djvulibre",
-    "duf": "duf",
     "dust": "dust",
     "espanso": "espanso",
     "eza": "eza",
     "fastfetch": "fastfetch",
     "fd": "fd",
-    "ffmpeg": "ffmpeg",
     "font-commit-mono-nerd-font": "font-commit-mono-nerd-font",
     "font-symbols-only-nerd-font": "font-symbols-only-nerd-font",
     "fzf": "fzf",
@@ -167,7 +150,6 @@
     "hammerspoon": "hammerspoon",
     "httpie": "httpie",
     "hyperfine": "hyperfine",
-    "imagemagick": "imagemagick",
     "jq": "jq",
     "just": "just",
     "lazygit": "lazygit",
@@ -177,7 +159,6 @@
     "tree-sitter-cli": "tree-sitter-cli",
     "neovim": "nvim",
     "ouch": "ouch",
-    "pandoc": "pandoc",
     "parallel": "parallel",
     "poppler": "poppler",
     "prek": "prek",
@@ -194,7 +175,6 @@
     "starship": "starship",
     "stylua": "stylua",
     "tealdeer": "tealdeer",
-    "television": "television",
     "unar": "unar",
     "uv": "uv",
     "wezterm": "wezterm",
@@ -255,16 +235,6 @@
       "module": "core",
       "reason": "module core is on"
     },
-    "broot": {
-      "state": "managed",
-      "module": "core",
-      "reason": "module core is on"
-    },
-    "btop": {
-      "state": "managed",
-      "module": "core",
-      "reason": "module core is on"
-    },
     "calendar": {
       "state": "managed",
       "module": "apps",
@@ -300,11 +270,6 @@
         "quit_workspace": "W"
       }
     },
-    "commitizen": {
-      "state": "managed",
-      "module": "git",
-      "reason": "module git is on"
-    },
     "coreutils": {
       "state": "managed",
       "module": "core",
@@ -320,22 +285,7 @@
       "module": "git",
       "reason": "module git is on"
     },
-    "direnv": {
-      "state": "managed",
-      "module": "core",
-      "reason": "module core is on"
-    },
-    "djvulibre": {
-      "state": "managed",
-      "module": "personal",
-      "reason": "set in profile work"
-    },
     "dotfiles": {
-      "state": "managed",
-      "module": "core",
-      "reason": "module core is on"
-    },
-    "duf": {
       "state": "managed",
       "module": "core",
       "reason": "module core is on"
@@ -379,11 +329,6 @@
       "state": "managed",
       "module": "core",
       "reason": "module core is on"
-    },
-    "ffmpeg": {
-      "state": "managed",
-      "module": "personal",
-      "reason": "set in profile work"
     },
     "finder": {
       "state": "managed",
@@ -494,11 +439,6 @@
       "module": "core",
       "reason": "module core is on"
     },
-    "imagemagick": {
-      "state": "managed",
-      "module": "docs",
-      "reason": "set in profile work"
-    },
     "jq": {
       "state": "managed",
       "module": "core",
@@ -583,11 +523,6 @@
         "bundle_id": "com.microsoft.Outlook",
         "workspace": "1"
       }
-    },
-    "pandoc": {
-      "state": "managed",
-      "module": "docs",
-      "reason": "set in profile work"
     },
     "parallel": {
       "state": "managed",
@@ -731,11 +666,6 @@
       }
     },
     "tealdeer": {
-      "state": "managed",
-      "module": "core",
-      "reason": "module core is on"
-    },
-    "television": {
       "state": "managed",
       "module": "core",
       "reason": "module core is on"

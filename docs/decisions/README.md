@@ -34,6 +34,7 @@ matter and links, and `scripts/test/check-invariants` runs each invariant's `ver
 | [adr-23-bootstrap-weekly-2](adr-23-bootstrap-weekly-2.md)                       | adr       | The real bootstrap runs on demand, not on a schedule           |
 | [adr-23-bootstrap-weekly](adr-23-bootstrap-weekly.md)                           | adr       | The real bootstrap runs weekly, not on every push (superseded) |
 | [adr-24-local-hooks](adr-24-local-hooks.md)                                     | adr       | Layers 1 and 2 run in local git hooks, not on macOS runners    |
+| [adr-25-work-bare-essentials](adr-25-work-bare-essentials.md)                   | adr       | The work Mac installs only what a config or a daily habit uses |
 | [inv-bootstrap-no-dropbox](inv-bootstrap-no-dropbox.md)                         | invariant | Bootstrap needs no Dropbox                                     |
 | [inv-bootstrap-no-ssh-key](inv-bootstrap-no-ssh-key.md)                         | invariant | Bootstrap needs no SSH key                                     |
 | [inv-generated-matches-manifest](inv-generated-matches-manifest.md)             | invariant | Generated files match the manifest                             |
