@@ -16,7 +16,8 @@ Installed version: wezterm 20240203-110809-5046fc22 (verified 2026-02-22)
 - `wezterm.lua` — Entry point. Chains module `.setup(config)` calls.
 - `utils/appearance.lua` — Fonts, themes, opacity, window decorations.
   Contains `active` registry table and `font_library`/`theme_library` lookups.
-- `utils/core.lua` — Shell, PATH (for direct command spawns).
+- `utils/core.lua` — Shell, PATH (for direct command spawns), and
+  `check_for_updates = false` (Homebrew upgrades WezTerm; no GitHub check).
 - `utils/keybindings.lua` — All key/mouse bindings. Uses `tmux()` and
   `tmux_shift()` helpers to translate CMD shortcuts into tmux prefix sequences.
 
