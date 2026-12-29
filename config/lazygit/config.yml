@@ -106,8 +106,8 @@ refresher:
   refreshInterval: 10 # file/submodule refresh interval in seconds
   fetchInterval: 60 # re-fetch interval in seconds
 update:
-  method: prompt # can be: prompt | background | never
-  days: 14 # how often an update is checked for
+  method: never # can be: prompt | background | never
+  days: 0 # 0 turns the update check off (Homebrew upgrades lazygit)
 confirmOnQuit: false
 # determines whether hitting 'esc' will quit the application when there is nothing to cancel/close
 quitOnTopLevelReturn: true
