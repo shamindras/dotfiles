@@ -214,6 +214,9 @@ re-investigation:
 | `HOMEBREW_UPGRADE_GREEDY` | `1`                      | `brew upgrade` includes auto-updating casks; pkg-cask drop-outs recovered by `brew bundle install` step in `config/bin/brew-update` |
 | `HOMEBREW_NO_ENV_HINTS`   | `1`                      | Suppress "Hide these hints" boilerplate     |
 
+The same file exports `DO_NOT_TRACK=1`, the shared opt-out that some command-line tools read as "send no usage
+data". The `top` alias opens btop where it is installed (home) and bottom otherwise (work installs only bottom).
+
 ## Cross-Tool Integration
 
 | Tool   | Integration                                        |

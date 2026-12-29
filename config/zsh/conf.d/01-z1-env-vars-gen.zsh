@@ -10,6 +10,11 @@ export PAGER=${PAGER:-less}
 # it BROWSER stays unset and tools open the macOS default browser.
 [[ -x /Applications/Firefox.app/Contents/MacOS/firefox ]] && export BROWSER=${BROWSER:-firefox}
 
+# Ask command-line tools that honour the convention to send no usage data
+# (https://consoledonottrack.com). Homebrew and gh are also switched off
+# directly, in their own settings.
+export DO_NOT_TRACK=1
+
 # Encodings, languges and misc settings
 export LANG=en_US.UTF-8
 export LC_ALL=en_US.UTF-8

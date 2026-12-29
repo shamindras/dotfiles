@@ -44,7 +44,12 @@ function z1_aliases {
   alias rq='R -q --no-save --no-restore-data'
   alias sra='sesh-reset --all' # recreate all sesh-managed tmux sessions
   alias bt='btm;clear;'
-  alias top='tmux-resize;btop;clear;'
+  # btop where it is installed (home), else bottom (work has only bottom).
+  if (( $+commands[btop] )); then
+    alias top='tmux-resize;btop;clear;'
+  else
+    alias top='tmux-resize;btm;clear;'
+  fi
   alias t='task' # taskwarrior
   alias ta='tmux attach' # reattach to live tmux server (see sesh CLAUDE.md workflow)
   alias tt='tmux-resize;taskwarrior-tui;clear'
