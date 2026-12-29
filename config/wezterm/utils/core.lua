@@ -27,6 +27,10 @@ function M.setup(config)
     },
   }
 
+  -- No update check: Homebrew upgrades WezTerm, so it never contacts GitHub
+  -- to look for a new release.
+  config.check_for_updates = false
+
   return config
 end
 
