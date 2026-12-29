@@ -9,17 +9,14 @@
 [flags]
 rate = 2000                      # 2s refresh (matches btop update_ms)
 temperature_type = "c"           # Celsius
-process_memory_as_value = true   # Absolute bytes (btop proc_mem_bytes)
-default_widget_type = "proc"     # Keyboard focus starts on processes
-battery = true                   # Show battery in header
-enable_cache_memory = true       # Show cache/buffer memory stats
 disable_gpu = true               # Not relevant on macOS without NVIDIA
-process_command = true           # Show full command path (like btop)
 
 # =============================================================================
-# [processes] — Column selection and order
+# [processes] — Process widget defaults, column selection and order
 # =============================================================================
 [processes]
+default_memory_value = true      # Absolute bytes (btop proc_mem_bytes)
+process_command = true           # Show full command path (like btop)
 columns = ["pid", "name", "user", "mem%", "cpu%", "read", "write", "state"]
 
 # =============================================================================
