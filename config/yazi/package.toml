@@ -1,6 +1,6 @@
 [[plugin.deps]]
 use = "Shallow-Seek/djvu-view"
-rev = "f218aa6"
+rev = "c423cb0"
 hash = "522db0412d7839c8c343f9c733713d24"
 
 [[plugin.deps]]
