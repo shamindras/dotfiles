@@ -89,8 +89,7 @@
         "font-monoid",
         "font-roboto-mono-nerd-font",
         "font-sauce-code-pro-nerd-font",
-        "font-udev-gothic-nf",
-        "font-victor-mono"
+        "font-udev-gothic-nf"
       ]
     },
     "git": {
@@ -138,7 +137,7 @@
     },
     "terminal": {
       "note": "Terminal apps and the fonts they are configured to use.",
-      "cask": ["font-jetbrains-mono-nerd-font", "font-sf-pro", "font-symbols-only-nerd-font"]
+      "cask": ["font-jetbrains-mono-nerd-font", "font-sf-pro", "font-symbols-only-nerd-font", "font-victor-mono"]
     }
   },
   "units": {
@@ -413,7 +412,7 @@
       "links": {
         "${XDG_CONFIG_HOME}/ghostty": "config/ghostty"
       },
-      "requires": ["font-commit-mono-nerd-font"],
+      "requires": ["font-victor-mono"],
       "app": {
         "path": "/Applications/Ghostty.app",
         "bundle_id": "com.mitchellh.ghostty",
@@ -965,6 +964,7 @@
       "links": {
         "${XDG_CONFIG_HOME}/wezterm": "config/wezterm"
       },
+      "requires": ["font-victor-mono"],
       "app": {
         "path": "/Applications/WezTerm.app",
         "bundle_id": "com.github.wez.wezterm",

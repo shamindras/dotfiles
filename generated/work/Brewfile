@@ -81,5 +81,6 @@ brew "zk"
 # module: terminal
 cask "font-jetbrains-mono-nerd-font"
 cask "font-symbols-only-nerd-font"
+cask "font-victor-mono"
 cask "ghostty"
 cask "wezterm"

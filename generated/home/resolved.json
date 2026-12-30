@@ -727,8 +727,8 @@
     },
     "font-victor-mono": {
       "state": "managed",
-      "module": "fonts-extra",
-      "reason": "module fonts-extra is on"
+      "module": "terminal",
+      "reason": "module terminal is on"
     },
     "fzf": {
       "state": "managed",
