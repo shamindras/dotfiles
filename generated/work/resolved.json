@@ -48,7 +48,16 @@
     "fastfetch",
     "fd",
     "finder",
+    "font-cascadia-code-nf",
     "font-commit-mono-nerd-font",
+    "font-hack-nerd-font",
+    "font-iosevka-nerd-font",
+    "font-lilex-nerd-font",
+    "font-maple-mono",
+    "font-monaspice-nerd-font",
+    "font-monoid",
+    "font-roboto-mono-nerd-font",
+    "font-sauce-code-pro-nerd-font",
     "font-symbols-only-nerd-font",
     "font-victor-mono",
     "fzf",
@@ -140,7 +149,16 @@
     "eza": "eza",
     "fastfetch": "fastfetch",
     "fd": "fd",
+    "font-cascadia-code-nf": "font-cascadia-code-nf",
     "font-commit-mono-nerd-font": "font-commit-mono-nerd-font",
+    "font-hack-nerd-font": "font-hack-nerd-font",
+    "font-iosevka-nerd-font": "font-iosevka-nerd-font",
+    "font-lilex-nerd-font": "font-lilex-nerd-font",
+    "font-maple-mono": "font-maple-mono",
+    "font-monaspice-nerd-font": "font-monaspice-nerd-font",
+    "font-monoid": "font-monoid",
+    "font-roboto-mono-nerd-font": "font-roboto-mono-nerd-font",
+    "font-sauce-code-pro-nerd-font": "font-sauce-code-pro-nerd-font",
     "font-symbols-only-nerd-font": "font-symbols-only-nerd-font",
     "font-victor-mono": "font-victor-mono",
     "fzf": "fzf",
@@ -348,7 +366,22 @@
         "open_command": "/usr/bin/osascript -e 'tell application \"Finder\"' -e 'reopen' -e 'activate' -e 'end tell'"
       }
     },
+    "font-cascadia-code-nf": {
+      "state": "managed",
+      "module": "fonts-extra",
+      "reason": "set in profile work"
+    },
     "font-commit-mono-nerd-font": {
+      "state": "managed",
+      "module": "fonts-extra",
+      "reason": "set in profile work"
+    },
+    "font-hack-nerd-font": {
+      "state": "managed",
+      "module": "fonts-extra",
+      "reason": "set in profile work"
+    },
+    "font-iosevka-nerd-font": {
       "state": "managed",
       "module": "fonts-extra",
       "reason": "set in profile work"
@@ -357,6 +390,36 @@
       "state": "managed",
       "module": "terminal",
       "reason": "module terminal is on"
+    },
+    "font-lilex-nerd-font": {
+      "state": "managed",
+      "module": "fonts-extra",
+      "reason": "set in profile work"
+    },
+    "font-maple-mono": {
+      "state": "managed",
+      "module": "fonts-extra",
+      "reason": "set in profile work"
+    },
+    "font-monaspice-nerd-font": {
+      "state": "managed",
+      "module": "fonts-extra",
+      "reason": "set in profile work"
+    },
+    "font-monoid": {
+      "state": "managed",
+      "module": "fonts-extra",
+      "reason": "set in profile work"
+    },
+    "font-roboto-mono-nerd-font": {
+      "state": "managed",
+      "module": "fonts-extra",
+      "reason": "set in profile work"
+    },
+    "font-sauce-code-pro-nerd-font": {
+      "state": "managed",
+      "module": "fonts-extra",
+      "reason": "set in profile work"
     },
     "font-symbols-only-nerd-font": {
       "state": "managed",
