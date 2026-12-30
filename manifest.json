@@ -89,8 +89,7 @@
         "font-monoid",
         "font-roboto-mono-nerd-font",
         "font-sauce-code-pro-nerd-font",
-        "font-udev-gothic-nf",
-        "font-victor-mono"
+        "font-udev-gothic-nf"
       ]
     },
     "git": {
@@ -138,7 +137,7 @@
     },
     "terminal": {
       "note": "Terminal apps and the fonts they are configured to use.",
-      "cask": ["font-jetbrains-mono-nerd-font", "font-sf-pro", "font-symbols-only-nerd-font"]
+      "cask": ["font-jetbrains-mono-nerd-font", "font-sf-pro", "font-symbols-only-nerd-font", "font-victor-mono"]
     }
   },
   "units": {
@@ -413,7 +412,7 @@
       "links": {
         "${XDG_CONFIG_HOME}/ghostty": "config/ghostty"
       },
-      "requires": ["font-commit-mono-nerd-font"],
+      "requires": ["font-victor-mono"],
       "app": {
         "path": "/Applications/Ghostty.app",
         "bundle_id": "com.mitchellh.ghostty",
@@ -882,7 +881,7 @@
       "create": ["${XDG_DATA_HOME}/tmux/plugins"],
       "setup": [
         {
-          "command": "[ -x \"${XDG_CONFIG_HOME}/tmux/plugins/tpm/bin/install_plugins\" ] && \"${XDG_CONFIG_HOME}/tmux/plugins/tpm/bin/install_plugins\" || true",
+          "command": "\"${XDG_CONFIG_HOME}/tmux/plugins/tpm/bin/install_plugins\"",
           "description": "install tmux plugins with TPM",
           "needs": ["tmux"]
         }
@@ -965,6 +964,7 @@
       "links": {
         "${XDG_CONFIG_HOME}/wezterm": "config/wezterm"
       },
+      "requires": ["font-victor-mono"],
       "app": {
         "path": "/Applications/WezTerm.app",
         "bundle_id": "com.github.wez.wezterm",
@@ -1103,7 +1103,16 @@
         "duckdb": "off",
         "facetime": "managed",
         "finder": "managed",
+        "font-cascadia-code-nf": "managed",
         "font-commit-mono-nerd-font": "managed",
+        "font-hack-nerd-font": "managed",
+        "font-iosevka-nerd-font": "managed",
+        "font-lilex-nerd-font": "managed",
+        "font-maple-mono": "managed",
+        "font-monaspice-nerd-font": "managed",
+        "font-monoid": "managed",
+        "font-roboto-mono-nerd-font": "managed",
+        "font-sauce-code-pro-nerd-font": "managed",
         "font-sf-pro": "off",
         "gdal": "off",
         "gh-dash": "off",

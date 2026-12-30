@@ -26,7 +26,13 @@ Installed version: wezterm 20240203-110809-5046fc22 (verified 2026-02-22)
   returns config. Main file chains them.
 - **Registry pattern** (appearance.lua): The `active` table is the single
   source of truth. Libraries below define options. To change theme/font,
-  edit ONLY the `active` table.
+  edit ONLY the `active` table. The active font's cask must be installed in
+  every profile: it sits in the `terminal` module of `manifest.json` and the
+  wezterm and ghostty units `require` it (today `font-victor-mono`), so a
+  font change also updates those and re-renders `generated/`. The other
+  library fonts install from `fonts-extra`; work turns each on by name
+  (Input stays home-only, `docs/decisions/adr-26-*`), so a new library font
+  also needs `just manifest_set work <cask> managed`.
 - **tmux passthrough**: `tmux(key, tmux_key)` sends `C-a` (tmux prefix)
   followed by `tmux_key` when `CMD+key` is pressed. `tmux_shift()` does
   the same for `CMD+SHIFT+key`. `tmux_ctrl()` does the same for

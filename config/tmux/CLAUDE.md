@@ -36,6 +36,11 @@ use `#{E:...}` lazy expansion so they resolve at render time.
 `TMUX_PLUGIN_MANAGER_PATH` is set in `config/zsh/conf.d/00-z1-env-vars-xdg.zsh`
 to `$XDG_DATA_HOME/tmux/plugins` — TPM installs all non-TPM plugins there.
 
+`./install` initialises the TPM submodule alongside dotbot, then the tmux
+unit's setup step runs TPM's `install_plugins`. That step has no guard: if
+TPM is missing it fails and shows in the install's failure list, rather than
+silently leaving catppuccin uninstalled.
+
 ### Plugin list
 
 | Plugin | Purpose |
@@ -169,8 +174,10 @@ behavior). Catppuccin v2.1.3 lacks `fill`, so the command prompt (e.g.
 rename-window) rendered garbled — status pills showing through, input
 overlapping the window tabs. `plugins.conf` re-sets `message-style` and
 `message-command-style` after `run tpm` with `fill=#192330` (the WezTerm
-nightfox background). Remove once catppuccin/tmux#600 ships a fix; update
-the fill hex if the WezTerm theme changes.
+nightfox background). The `fg` falls back to `#94e2d5` (mocha teal) when
+catppuccin's `@thm_teal` is unset, so a missing theme never gives tmux an
+invalid `fg=`. Remove once catppuccin/tmux#600 ships a fix; update the fill
+hex if the WezTerm theme changes.
 
 ### Window naming and persistence
 

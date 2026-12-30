@@ -60,7 +60,16 @@ brew "node"
 brew "tree-sitter-cli"
 
 # module: fonts-extra
+cask "font-cascadia-code-nf"
 cask "font-commit-mono-nerd-font"
+cask "font-hack-nerd-font"
+cask "font-iosevka-nerd-font"
+cask "font-lilex-nerd-font"
+cask "font-maple-mono"
+cask "font-monaspice-nerd-font"
+cask "font-monoid"
+cask "font-roboto-mono-nerd-font"
+cask "font-sauce-code-pro-nerd-font"
 
 # module: git
 brew "gh"
@@ -81,5 +90,6 @@ brew "zk"
 # module: terminal
 cask "font-jetbrains-mono-nerd-font"
 cask "font-symbols-only-nerd-font"
+cask "font-victor-mono"
 cask "ghostty"
 cask "wezterm"
