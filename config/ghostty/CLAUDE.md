@@ -37,6 +37,7 @@ Ghostty-only: `maximize = true`, `window-save-state = always`,
 ## Key Settings
 
 - **Title**: fixed "Ghostty" (security: disables arbitrary title sequences)
+- **Updates**: `auto-update = off` (Homebrew upgrades Ghostty; no update check)
 - **Shell integration**: `zsh` with `no-cursor,sudo,title` features
 - **Clipboard**: read and write allowed without prompting
 - **Option key**: `macos-option-as-alt = true`

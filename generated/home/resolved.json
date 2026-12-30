@@ -59,12 +59,10 @@
     "coreutils",
     "curl",
     "delta",
-    "direnv",
     "djview",
     "dotfiles",
     "dropbox",
     "duckdb",
-    "duf",
     "dust",
     "espanso",
     "eza",
@@ -250,11 +248,9 @@
     "coreutils": "coreutils",
     "curl": "curl",
     "git-delta": "delta",
-    "direnv": "direnv",
     "djview4": "djview",
     "dropbox": "dropbox",
     "duckdb": "duckdb",
-    "duf": "duf",
     "dust": "dust",
     "espanso": "espanso",
     "eza": "eza",
@@ -528,11 +524,6 @@
       "module": "git",
       "reason": "module git is on"
     },
-    "direnv": {
-      "state": "managed",
-      "module": "core",
-      "reason": "module core is on"
-    },
     "djview": {
       "state": "managed",
       "module": "personal",
@@ -567,11 +558,6 @@
       "state": "managed",
       "module": "data-science",
       "reason": "module data-science is on"
-    },
-    "duf": {
-      "state": "managed",
-      "module": "core",
-      "reason": "module core is on"
     },
     "dust": {
       "state": "managed",

@@ -8,6 +8,9 @@
 # https://github.com/ghostty-org/ghostty/security/advisories/GHSA-5hcq-3j4q-4v6p
 title = Ghostty
 
+# updates: Homebrew upgrades Ghostty, so it never checks for a new release
+auto-update = off
+
 # shell
 shell-integration = zsh
 shell-integration-features = "no-cursor,sudo,title"

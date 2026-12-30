@@ -2,13 +2,15 @@
   "baseline": "acec184",
   "note": "Home parity: generated/home must equal the install at the baseline commit (main before the overhaul, tagged pre-overhaul locally), apart from the agreed changes listed here. Each change names where it was agreed.",
   "packages_removed": {
-    "agreed": "Package review page, Home unticked (2026-11-10); formatter ownership, Mason owns nvim's tools (2026-11-11): jsonlint, shfmt, taplo, yamllint (no script or CI calls them); djview cask, disabled by Homebrew 2026-09-01 (app-only unit now); p7zip, replaced by sevenzip (official 7-Zip, gets security fixes sooner) after the Xero open source review (Shamindra, 2026-11-29); RStudio replaced by VS Code (Shamindra, 2026-12-17)",
+    "agreed": "Package review page, Home unticked (2026-11-10); formatter ownership, Mason owns nvim's tools (2026-11-11): jsonlint, shfmt, taplo, yamllint (no script or CI calls them); djview cask, disabled by Homebrew 2026-09-01 (app-only unit now); p7zip, replaced by sevenzip (official 7-Zip, gets security fixes sooner) after the Xero open source review (Shamindra, 2026-11-29); RStudio replaced by VS Code (Shamindra, 2026-12-17); direnv (no shell hook, so it did nothing) and duf (nothing referenced it), dropped in the bare-essentials trim (Shamindra, 2026-12-29)",
     "names": [
       "aom",
       "apache-arrow",
       "ast-grep",
       "checkmake",
+      "direnv",
       "djview",
+      "duf",
       "freetds",
       "geos",
       "glib",

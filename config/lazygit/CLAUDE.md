@@ -29,10 +29,12 @@ custom commands for commitizen and branch pruning.
 - **Editor**: nvim with `+{{line}} -- {{filename}}` template
 - **Pager**: delta (`--dark --side-by-side --line-numbers`)
 - **Force push**: disabled (`disableForcePushing: true`)
+- **Updates**: `update.method: never` and `days: 0`, so lazygit never checks
+  for a new release (Homebrew upgrades it)
 - **Log order**: `topo-order` (topological)
 - **Custom commands**:
   - `W` — commit without hooks
-  - `C` — commitizen
+  - `C` — commitizen (home only; the work profile does not install it)
   - `z` — custom gum commit script
   - `G` — prune gone branches
 
