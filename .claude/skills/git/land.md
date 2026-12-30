@@ -12,9 +12,11 @@ and begin here directly.
    warn and ask whether to proceed or stop.
 2. **Base branch**: `--land-main` → `main`. `--land` → default `main`.
 3. **Fetch**: `git fetch origin <base>`.
-4. **Divergence**: `git rev-list --count HEAD..origin/<base>`. If base
-   has new commits, attempt `git rebase origin/<base>`. On conflict:
-   `git rebase --abort`, report files, **stop**.
+4. **Divergence**: `git rev-list --count HEAD..origin/<base>`. New commits
+   on base are fine: the merge commit in 10d joins the two histories. Do
+   **not** rebase the branch (a pushed branch would then need a force-push).
+   Check for conflicts with `git merge-tree --write-tree origin/<base> HEAD`;
+   if it exits non-zero, report the conflicting files and **stop**.
 5. **Up-to-date**: if `git diff origin/<base>...HEAD` is empty →
    "nothing to land", **stop**.
 
@@ -35,8 +37,10 @@ and begin here directly.
 
 ## 10d. Merge
 
-- `gh pr merge --rebase --delete-branch`.
-  - `--rebase` preserves split commits and linear history.
+- `gh pr merge --merge --delete-branch`.
+  - `--merge` lands the branch with a merge commit: split commits keep
+    their hashes and the merge commit records the PR number. Never use
+    `--rebase` or `--squash`, and never push to the base branch directly.
   - `--delete-branch` removes remote feature branch.
 - **Failure modes** (report and stop):
   - Required reviews → "PR requires review. Open at <URL>."
@@ -45,12 +49,16 @@ and begin here directly.
 
 ## 10e. Local cleanup
 
-`gh pr merge --rebase --delete-branch` (step 10d) already checks out the
-base branch, pulls, and deletes the local feature branch. Do **not** re-run
-those commands manually.
+`gh pr merge --merge --delete-branch` (step 10d) normally checks out the
+base branch, pulls, and deletes the local feature branch. Confirm it did
+rather than assuming:
 
-1. `git log --oneline -3` — confirm the landed commits.
-2. Print: `"Landed <branch> into <base>: <hash> <subject>"`.
+1. `git status -sb` — must show `<base>...origin/<base>` with nothing ahead
+   or behind. If the local pull failed (for example on a dirty tree), run
+   `git switch <base> && git pull --ff-only --autostash`, then
+   `git branch -d <branch>`.
+2. `git log --oneline -3` — confirm the merge commit is at the top.
+3. Print: `"Landed <branch> into <base>: <hash> <subject>"`.
 
 ## Step overrides
 
