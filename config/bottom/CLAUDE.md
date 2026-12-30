@@ -1,7 +1,7 @@
 # bottom Configuration
 
 - **Docs**: https://clementtsang.github.io/bottom/stable/
-- **Installed version**: bottom 0.12.3 (verified 2026-02-25)
+- **Installed version**: bottom 0.16.1 (verified 2026-12-30)
 
 ## Overview
 
@@ -20,7 +20,7 @@ this setup — btop mutates its config on UI interactions, bottom does not.
 | Section       | Purpose                                    |
 | ------------- | ------------------------------------------ |
 | `[flags]`     | Runtime defaults (refresh rate, temp, etc.) |
-| `[processes]` | Process widget column selection             |
+| `[processes]` | Process widget defaults and columns         |
 | `[styles.*]`  | Linkarzu color theme (inline, no ext files) |
 | `[[row]]`     | Layout: processes only (full screen)        |
 
@@ -53,6 +53,11 @@ No external theme files or import system.
 
 ## Development Notes
 
-- Validate config: `btm --config ~/.config/bottom/bottom.toml`
+- No check-only mode: `btm` prints deprecation warnings and TOML parse
+  errors on start-up, so run it once after a change or a brew upgrade.
+  Unknown keys under `[flags]` are ignored silently.
+- Deprecated `[flags]` options are listed in the default config bottom
+  writes with `btm -C <new-path>`; prefer the per-widget sections
+  (e.g. `[processes]`).
 - Config is NOT mutated by runtime UI interactions (safe for VCS)
 - No shell alias — invoke directly as `btm` or via `CMD+B` tmux popup
