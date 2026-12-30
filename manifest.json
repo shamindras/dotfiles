@@ -882,7 +882,7 @@
       "create": ["${XDG_DATA_HOME}/tmux/plugins"],
       "setup": [
         {
-          "command": "[ -x \"${XDG_CONFIG_HOME}/tmux/plugins/tpm/bin/install_plugins\" ] && \"${XDG_CONFIG_HOME}/tmux/plugins/tpm/bin/install_plugins\" || true",
+          "command": "\"${XDG_CONFIG_HOME}/tmux/plugins/tpm/bin/install_plugins\"",
           "description": "install tmux plugins with TPM",
           "needs": ["tmux"]
         }

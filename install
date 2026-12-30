@@ -100,7 +100,9 @@ SKIP_PACKAGES=" ${DOTFILES_SKIP_PACKAGES:-} "
 # ── 1. dotbot (submodule over HTTPS) ──────────────────────────────────────────
 DOTBOT="submods/core/dotbot/bin/dotbot"
 # --recursive: dotbot vendors PyYAML as its own submodule (lib/pyyaml).
-git submodule update --init --recursive submods/core/dotbot
+# TPM too: the tmux unit links it into ~/.config/tmux/plugins/tpm, and without
+# it no tmux plugin (catppuccin) installs on a fresh clone.
+git submodule update --init --recursive submods/core/dotbot submods/plugins/tpm
 dotbot() { "$DOTBOT" -d "$BASEDIR" -c "$GEN/dotbot.json" "$@"; }
 
 if [[ "$MODE" == dry ]]; then
