@@ -75,6 +75,9 @@ case "$APP_NAME" in
   DjView)       PGREP_FLAG="-x"; PGREP_PATTERN="djview";           SETTLE_DELAY=1.5 ;;
   JDownloader2) PGREP_FLAG="-f"; PGREP_PATTERN="JDownloader2.app"; SETTLE_DELAY=1.5 ;;
   NordVPN)      SETTLE_DELAY=0.3 ;;
+  # The bundle executable is wezterm-gui, so `pgrep -xi WezTerm` never
+  # matches and the script took the "not running" early exit.
+  WezTerm)      PGREP_FLAG="-x"; PGREP_PATTERN="wezterm-gui" ;;
 esac
 
 # --- Helpers -----------------------------------------------------------------

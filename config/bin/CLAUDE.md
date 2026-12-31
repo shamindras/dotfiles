@@ -50,6 +50,13 @@ the plain quit event, so it now uses the default workspace-first flow).
 If the app isn't running, workspace-first mode switches workspace and
 exits immediately (idempotent, no notification).
 
+**Process detection**: "running" is `pgrep -xi <app-name>` by default, so
+an app whose executable is not named after the app needs an override in the
+`case "$APP_NAME"` block (DjView → `djview`, JDownloader2 → `-f
+JDownloader2.app`, WezTerm → `wezterm-gui`, Claude → the anchored bundle
+path). Without one the script sees "not running", switches workspace and
+never sends the quit.
+
 **Several instances** (Claude Desktop opened again with `open -n`): the
 quit Apple Event is addressed by app name and ends exactly one process, so
 `_quit_all` sends one per round, waits for the matching-process count to
