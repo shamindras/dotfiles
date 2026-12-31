@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+
+# setup-vlc — make VLC use macOS native fullscreen
+#
+# Idempotent. Safe to re-run from ./install / ./bootstrap.
+#
+# VLC's own (default) fullscreen is a borderless window that AeroSpace does
+# not manage: on a workspace switch AeroSpace hides the "Fullscreen
+# Controls" panel but leaves the video window covering the screen, so VLC
+# sits on top of whichever workspace you move to. In native fullscreen the
+# video gets its own macOS Space, which AeroSpace knows how to leave.
+#
+# VLC ignores XDG on macOS and regenerates its whole settings file, so the
+# file is not linked from the repo; this sets the one key in place:
+#   macosx-nativefullscreenmode=1   (Settings → Interface → "Use the native
+#                                    fullscreen mode")
+#
+# Skips, with a reason and exit 0, when:
+#   - VLC has never run (no settings file yet): a later ./install sets it;
+#   - VLC is running: it rewrites the file from memory when it saves, so an
+#     edit underneath it can be lost. Quit VLC and re-run.
+
+set -Eeuo pipefail
+
+KEY="macosx-nativefullscreenmode"
+VLCRC="${VLCRC:-$HOME/Library/Preferences/org.videolan.vlc/vlcrc}"
+
+if [[ ! -f "$VLCRC" ]]; then
+    echo "VLC has no settings file yet ($VLCRC): open VLC once, quit it, then re-run ./install."
+    exit 0
+fi
+
+if grep -q "^${KEY}=1\$" "$VLCRC"; then
+    echo "✓ VLC native fullscreen already on"
+    exit 0
+fi
+
+if ! grep -q "^#\{0,1\}${KEY}=" "$VLCRC"; then
+    echo "✗ $KEY not found in $VLCRC (VLC may have renamed it); set \"Use the native fullscreen mode\" in VLC's Interface settings by hand" >&2
+    exit 0
+fi
+
+if [[ -z "${VLC_SKIP_RUNNING_CHECK:-}" ]] && pgrep -x VLC >/dev/null 2>&1; then
+    echo "VLC is running: quit it and re-run ./install to turn on native fullscreen."
+    exit 0
+fi
+
+tmp="$(mktemp "${VLCRC}.XXXXXX")"
+trap 'rm -f "$tmp"' EXIT
+sed "s/^#\{0,1\}${KEY}=.*\$/${KEY}=1/" "$VLCRC" >"$tmp"
+cat "$tmp" >"$VLCRC"
+
+if grep -q "^${KEY}=1\$" "$VLCRC"; then
+    echo "✓ VLC native fullscreen turned on"
+else
+    echo "✗ could not set $KEY in $VLCRC" >&2
+    exit 1
+fi

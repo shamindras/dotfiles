@@ -63,7 +63,10 @@ layout with Alt-based keybindings and maps 40+ apps to named workspaces.
   deep links under `RCmd → c`; a second instance from `RCmd → c → o` lands
   on `C` too, `Alt-h/l` cycle the accordion, `RCmd → c → q` quits one);
   Calendar moved to workspace 8 to free `C`
-- **vlc**: assigned to workspace V
+- **vlc**: assigned to workspace V. Needs VLC's native fullscreen
+  (`scripts/setup/setup-vlc` sets it): VLC's default fullscreen is a
+  borderless window AeroSpace does not manage, so it stays on top of
+  whichever workspace you switch to
 - **textedit**: assigned to workspace Q
 - **opensuperwhisper**: assigned to workspace U
 - **quicktime**: assigned to workspace 9 (iPad mirror window for Zoom

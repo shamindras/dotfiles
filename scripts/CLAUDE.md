@@ -38,6 +38,7 @@ scripts/
 │   ├── setup-macos
 │   ├── setup-upgrade-rust-cargo
 │   ├── setup-upgrade-ttyper
+│   ├── setup-vlc
 │   └── setup-zk
 └── test/                      # test harness (just test, test_static, test_sandbox; CI)
     ├── lib.sh
@@ -85,6 +86,7 @@ the subdir already provides that context.
 | `setup-hammerspoon`          | Configure Hammerspoon MJConfigFile + hidutil Caps→F18 LaunchAgent |
 | `setup-upgrade-ttyper`       | `cargo install --locked ttyper` (the only cargo tool); skips when cargo is missing |
 | `setup-github-auth`          | Run by hand, never by install. One SSH key per Mac (`~/.ssh/id_ed25519_github`), registered for authentication and signing via `gh`; allowed signers; work email to `~/.config/dotfiles/gitconfig.local`. State table in the header; prints the command and exits 0 when gh is not logged in |
+| `setup-vlc`                  | Set `macosx-nativefullscreenmode=1` in VLC's own `vlcrc` (home only: VLC's default fullscreen window is not managed by AeroSpace and covers every workspace); skips when VLC is running or has never run |
 | `setup-zk`                   | zk setup at `$ZK_NOTEBOOK_DIR`: notebook dirs; when under Dropbox, both ignore xattrs on `.zk/` (File Provider + legacy) read back; templates; corrupt-`notebook.db` recovery. Exits 0 with a message when the notes have not synced yet |
 | `post-install-hints`         | Print manual post-install steps; suppressed by `DOTFILES_NO_HINTS=1` |
 

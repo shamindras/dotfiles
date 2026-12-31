@@ -912,6 +912,12 @@
     "vlc": {
       "module": "personal",
       "cask": ["vlc"],
+      "setup": [
+        {
+          "command": "./scripts/setup/setup-vlc",
+          "description": "turn on VLC's native fullscreen (AeroSpace cannot hide its own)"
+        }
+      ],
       "app": {
         "path": "/Applications/VLC.app",
         "bundle_id": "org.videolan.vlc",
