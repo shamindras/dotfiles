@@ -767,9 +767,9 @@
         "icon": "\udb80\udea0",
         "process": "Ghostty",
         "workspace": "T",
-        "quit_workspace": "W",
-        "quit_check": "wezterm-gui",
-        "quit_fallback": "B"
+        "quit_workspace": "B",
+        "quit_check": "@occupied",
+        "quit_fallback": "W"
       }
     },
     "git": {
@@ -1434,9 +1434,9 @@
         "icon": "\udb80\udd8d",
         "process": "WezTerm",
         "workspace": "W",
-        "quit_workspace": "T",
-        "quit_check": "ghostty",
-        "quit_fallback": "B"
+        "quit_workspace": "B",
+        "quit_check": "@occupied",
+        "quit_fallback": "T"
       }
     },
     "wget": {

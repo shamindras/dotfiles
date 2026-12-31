@@ -74,6 +74,14 @@
       "${XDG_CONFIG_HOME}/sesh"
     ]
   },
+  "quit_changed": {
+    "agreed": "Terminals and QuickTime quit to workspace B (the browsers: Firefox, Chrome, Zen) when it has a window: WezTerm else Ghostty (T), Ghostty and QuickTime else WezTerm (W). Before: WezTerm to Ghostty first, Ghostty to WezTerm first, QuickTime always W (Shamindra, 2026-12-31)",
+    "commands": {
+      "9": "quit-app QuickTime Player B --check-occupied --fallback W",
+      "t": "quit-app Ghostty B --check-occupied --fallback W",
+      "w": "quit-app WezTerm B --check-occupied --fallback T"
+    }
+  },
   "links_added": {
     "agreed": "Plan v2, 'The resolver and propagation': programs read one fixed path linked to this profile's generated files (module D, 2026-11-11); module J: per-profile sesh.toml with file-level sesh links; module G: profile git identity at ~/.config/dotfiles/gitconfig; httpie config.json turns its update check off (Shamindra, 2026-11-29)",
     "dests": [

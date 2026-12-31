@@ -256,7 +256,8 @@
           "pattern": "^[A-Z0-9]$"
         },
         "quit_check": {
-          "type": "string"
+          "type": "string",
+          "description": "Process name: land on quit_workspace only while it is running, else on quit_fallback. `@occupied` means instead: while quit_workspace has any window on it."
         },
         "quit_fallback": {
           "type": "string",

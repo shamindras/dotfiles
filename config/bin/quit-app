@@ -10,6 +10,7 @@
 #   quit-app <app-name> <workspace>
 #   quit-app --activate-quit <app-name> <workspace>
 #   quit-app <app-name> <workspace> --check <process> --fallback <workspace>
+#   quit-app <app-name> <workspace> --check-occupied --fallback <workspace>
 
 set -euo pipefail
 
@@ -32,6 +33,7 @@ ACTIVATE_QUIT=false
 APP_NAME=""
 WORKSPACE=""
 CHECK_PROCESS=""
+CHECK_OCCUPIED=false
 FALLBACK_WS=""
 SAVE_CHECK_WS=""
 
@@ -39,6 +41,7 @@ while [[ $# -gt 0 ]]; do
   case "$1" in
     --activate-quit) ACTIVATE_QUIT=true; shift ;;
     --check)         CHECK_PROCESS="$2"; shift 2 ;;
+    --check-occupied) CHECK_OCCUPIED=true; shift ;;
     --fallback)      FALLBACK_WS="$2"; shift 2 ;;
     --save-check)    SAVE_CHECK_WS="$2"; shift 2 ;;
     *)
@@ -53,7 +56,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ -z "$APP_NAME" || -z "$WORKSPACE" ]]; then
-  echo "Usage: quit-app [--activate-quit] <app-name> <workspace> [--check <process> --fallback <workspace>] [--save-check <home-workspace>]" >&2
+  echo "Usage: quit-app [--activate-quit] <app-name> <workspace> [--check <process> | --check-occupied] [--fallback <workspace>] [--save-check <home-workspace>]" >&2
   exit 1
 fi
 
@@ -75,6 +78,9 @@ case "$APP_NAME" in
   DjView)       PGREP_FLAG="-x"; PGREP_PATTERN="djview";           SETTLE_DELAY=1.5 ;;
   JDownloader2) PGREP_FLAG="-f"; PGREP_PATTERN="JDownloader2.app"; SETTLE_DELAY=1.5 ;;
   NordVPN)      SETTLE_DELAY=0.3 ;;
+  # The bundle executable is wezterm-gui, so `pgrep -xi WezTerm` never
+  # matches and the script took the "not running" early exit.
+  WezTerm)      PGREP_FLAG="-x"; PGREP_PATTERN="wezterm-gui" ;;
 esac
 
 # --- Helpers -----------------------------------------------------------------
@@ -173,8 +179,16 @@ _notify() {
 }
 
 # --- Resolve target workspace ------------------------------------------------
-if [[ -n "$CHECK_PROCESS" && -n "$FALLBACK_WS" ]]; then
-  if pgrep -x "$CHECK_PROCESS" >/dev/null 2>&1; then
+if [[ "$CHECK_OCCUPIED" == true && -n "$FALLBACK_WS" ]]; then
+  # Land on the workspace only if a window lives there (any app: on B that
+  # is Firefox, Chrome or Zen), else on the fallback. Only an exact "0" is
+  # empty; an error (AeroSpace unreachable) keeps the primary workspace.
+  occupied=$("$RUN" /opt/homebrew/bin/aerospace list-windows --workspace "$WORKSPACE" --count 2>/dev/null || true)
+  if [[ "$occupied" == "0" ]]; then
+    WORKSPACE="$FALLBACK_WS"
+  fi
+elif [[ -n "$CHECK_PROCESS" && -n "$FALLBACK_WS" ]]; then
+  if pgrep -xi "$CHECK_PROCESS" >/dev/null 2>&1; then
     WORKSPACE="$WORKSPACE"
   else
     WORKSPACE="$FALLBACK_WS"

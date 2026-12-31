@@ -72,7 +72,17 @@ local open_bindings, quit_bindings, open_hud, quit_hud, registry = require('apps
   extras = {
     open = { { key = '9', label = 'ipad-mirror', cmd = bin('ipad-mirror'), icon = '󰍹' } },
     quit = {
-      { key = '9', label = 'QuickTime Player', cmd = bin('quit-app "QuickTime Player" W'), icon = '󰍹' },
+      {
+        key = '9',
+        label = 'QuickTime Player',
+        app = {
+          process = 'QuickTime Player',
+          quit_workspace = 'B',
+          quit_check = '@occupied',
+          quit_fallback = 'W',
+        },
+        icon = '󰍹',
+      },
     },
   },
 })

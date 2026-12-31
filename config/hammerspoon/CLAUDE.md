@@ -97,6 +97,14 @@ next to this config. To add or change an app, edit its unit's `app` block in
 `manifest.json` (path, bundle_id, leader, label, icon, process, quit_*),
 run `just manifest_render`, then reload Hammerspoon.
 
+`quit_check` names a process: the quit lands on `quit_workspace` only while
+that process is running, else on `quit_fallback`. The value `@occupied`
+tests the workspace instead: land on `quit_workspace` while it has any
+window, else on `quit_fallback`. WezTerm, Ghostty and the QuickTime extra
+use it to quit to workspace B (Firefox, Chrome, Zen) first on both
+profiles (fallbacks T, W and W). A quit extra can pass `app = { process,
+quit_* }` instead of `cmd` to get the same handling.
+
 ## Leader system (leader.lua + actions.lua)
 
 `hs.hotkey.modal` scaffold with one modal for the leader layer and

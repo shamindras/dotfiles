@@ -6,7 +6,8 @@ For each profile, feeds generated/<profile>/resolved.json to M.build and checks:
   - an off unit (in the other profile only) yields no binding and no HUD icon;
   - open commands carry the app path, quit commands the process name;
   - home matches the hand-written open/quit tables at the baseline commit
-    (same keys, labels and quit arguments);
+    (same keys, labels and quit arguments, apart from the agreed changes in
+    docs/plan/home-parity.json `quit_changed`);
   - a missing registry (nil) still binds the extras and nothing else;
   - actions.lua (with hs.* stubbed): the search and run groups use Raycast
     only where raycast is managed, Spotlight otherwise, and their HUD lists
@@ -22,7 +23,10 @@ import subprocess
 import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-BASELINE = json.load(open(os.path.join(REPO, "docs", "plan", "home-parity.json")))["baseline"]
+PARITY = json.load(open(os.path.join(REPO, "docs", "plan", "home-parity.json")))
+BASELINE = PARITY["baseline"]
+# Agreed changes to quit commands since the baseline: leader key -> new command.
+QUIT_CHANGED = PARITY.get("quit_changed", {}).get("commands", {})
 results = {"pass": 0, "fail": 0}
 
 
@@ -52,7 +56,8 @@ local function bin(c) return '$HOME/.config/bin/' .. c end
 local function as_user(c) return bin('run-as-user ') .. c end
 local open, quit, ohud, qhud = apps.build(%(resolved)s, { bin = bin, as_user = as_user, extras = {
   open = { { key = '9', label = 'ipad-mirror', cmd = bin('ipad-mirror'), icon = 'I' } },
-  quit = { { key = '9', label = 'QuickTime Player', cmd = bin('quit-app "QuickTime Player" W'), icon = 'I' } } } })
+  quit = { { key = '9', label = 'QuickTime Player', icon = 'I',
+    app = { process = 'QuickTime Player', quit_workspace = 'B', quit_check = '@occupied', quit_fallback = 'W' } } } } })
 local function dump(list)
   for _, b in ipairs(list) do io.write(b.key, '\t', b.label, '\t', b.cmd, '\n') end
 end
@@ -175,6 +180,15 @@ def main():
             leaked = [b for b in open_ + quit_ if any(resolved[other]["units"][u]["app"]["path"] in b[2] for u in gone)]
             report(not leaked, "%s: units off here (%s) get no binding" % (p, ", ".join(sorted(gone)) or "none"), str(leaked[:3]))
 
+    for p in profiles:
+        # '@occupied' quit checks: land on B while it has a window, on any profile.
+        cmds = {b[0]: norm(b[2]) for b in run_build(resolved[p])[1]}
+        want = {"w": "quit-app WezTerm B --check-occupied --fallback T",
+                "t": "quit-app Ghostty B --check-occupied --fallback W",
+                "9": "quit-app QuickTime Player B --check-occupied --fallback W"}
+        got = {k: cmds.get(k) for k in want}
+        report(got == want, "%s: terminals and QuickTime quit to workspace B first" % p, str(got))
+
     if "home" in resolved:
         open_, quit_, _ = run_build(resolved["home"])
         old_open, old_quit = baseline_tables()
@@ -183,7 +197,7 @@ def main():
                "diff: %s" % ({k: (new_open.get(k), old_open.get(k, ('-',))[0]) for k in set(new_open) | set(old_open)
                               if new_open.get(k) != old_open.get(k, (None,))[0]}))
         new_quit = {b[0]: (b[1], norm(b[2])) for b in quit_}
-        want_quit = {k: (v[0], norm(v[1])) for k, v in old_quit.items()}
+        want_quit = {k: (v[0], norm(QUIT_CHANGED.get(k, v[1]))) for k, v in old_quit.items()}
         report(new_quit == want_quit, "home quit labels and arguments match %s" % BASELINE,
                str({k: (new_quit.get(k), want_quit.get(k)) for k in set(new_quit) | set(want_quit) if new_quit.get(k) != want_quit.get(k)}))
 
