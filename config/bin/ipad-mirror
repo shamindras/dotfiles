@@ -9,7 +9,7 @@
 # rule in aerospace.toml) and this script follows it there. Never press
 # record — the window is a live view only.
 #
-# Leader: RCmd → o → 9 opens; RCmd → q → 9 quits back to workspace W.
+# Leader: RCmd → o → 9 opens; RCmd → q → 9 quits to B if it has a window, else WezTerm (W).
 
 set -eu
 

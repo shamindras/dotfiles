@@ -56,9 +56,16 @@ If changing the workspace letter, update these locations to stay in sync:
 - `config/aerospace/aerospace.toml`: `move-node-to-workspace W` rule for
   `com.github.wez.wezterm`
 - `manifest.json` app blocks (via `config/hammerspoon/apps.lua`): quit
-  targets with `quit_workspace` W, and the Ghostty quit conditional
-  (`quit_check` wezterm-gui, `quit_fallback` B) that navigates to
-  WezTerm's workspace when WezTerm is running
+  targets with `quit_workspace` W, and the Ghostty quit fallback
+  (`quit_check` @occupied, `quit_fallback` W) that lands on WezTerm's
+  workspace when workspace B is empty
+- `config/hammerspoon/actions.lua`: the QuickTime quit extra
+  (`--fallback W`) and `claude.lua` (last instance returns to W)
+
+Quitting WezTerm (leader `RCmd → q → w`) lands on workspace B (the
+browsers: Firefox, Chrome, Zen) when B has a window, else on Ghostty's
+workspace T (`quit_workspace` B, `quit_check` @occupied, `quit_fallback` T
+in the wezterm app block).
 
 ## Theme Management
 

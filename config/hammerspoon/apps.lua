@@ -29,11 +29,34 @@ local function key_order(a, b)
   return a < b
 end
 
+-- quit_check '@occupied' means "quit_workspace has a window on it" (any
+-- app: workspace B holds Firefox, Chrome and Zen), so one manifest entry
+-- works on every profile. Any other value is a process name.
+local OCCUPIED_CHECK = '@occupied'
+
+---The quit-app arguments for one app block (or a quit extra's block).
+---@param app table { process, quit_workspace?, quit_check?, quit_fallback?, quit_save_check? }
+---@param name string|nil used when the block has no process
+---@return string
+local function quit_command(app, name)
+  local cmd = 'quit-app ' .. sh_quote(app.process or name) .. ' ' .. (app.quit_workspace or 'B')
+  if app.quit_check == OCCUPIED_CHECK then
+    cmd = cmd .. ' --check-occupied --fallback ' .. (app.quit_fallback or 'B')
+  elseif app.quit_check then
+    cmd = cmd .. ' --check ' .. sh_quote(app.quit_check) .. ' --fallback ' .. (app.quit_fallback or 'B')
+  end
+  if app.quit_save_check then
+    cmd = cmd .. ' --save-check ' .. app.quit_save_check
+  end
+  return cmd
+end
+
 ---Build the open and quit groups for a resolved profile.
 ---@param resolved table|nil decoded resolved.json (nil = no registry)
 ---@param opts table { bin = fn(cmd) -> string, as_user = fn(cmd) -> string,
 ---  extras = { open = {binding...}, quit = {binding...} } } where an extra
----  binding is { key, label, cmd, icon?, idle? }
+---  binding is { key, label, cmd, icon?, idle? }; a quit extra may give
+---  app = { process, quit_* } (the manifest's app fields) instead of cmd
 ---@return table open_bindings, table quit_bindings, string open_hud, string quit_hud
 function M.build(resolved, opts)
   local open, quit = {}, {}
@@ -59,17 +82,10 @@ function M.build(resolved, opts)
       end
       table.insert(open, { key = key, label = app.label or name, cmd = open_cmd })
 
-      local quit_cmd = 'quit-app ' .. sh_quote(app.process or name) .. ' ' .. (app.quit_workspace or 'B')
-      if app.quit_check then
-        quit_cmd = quit_cmd .. ' --check ' .. app.quit_check .. ' --fallback ' .. (app.quit_fallback or 'B')
-      end
-      if app.quit_save_check then
-        quit_cmd = quit_cmd .. ' --save-check ' .. app.quit_save_check
-      end
       table.insert(quit, {
         key = key,
         label = app.quit_label or app.process or name,
-        cmd = opts.bin(quit_cmd),
+        cmd = opts.bin(quit_command(app, name)),
         idle = QUIT_IDLE,
       })
       open_icons[key] = app.icon or '?'
@@ -83,7 +99,8 @@ function M.build(resolved, opts)
     open_icons[b.key] = b.icon or '?'
   end
   for _, b in ipairs(extras.quit or {}) do
-    table.insert(quit, { key = b.key, label = b.label, cmd = b.cmd, idle = b.idle or QUIT_IDLE })
+    local cmd = b.app and opts.bin(quit_command(b.app)) or b.cmd
+    table.insert(quit, { key = b.key, label = b.label, cmd = cmd, idle = b.idle or QUIT_IDLE })
     quit_icons[b.key] = b.icon or '?'
   end
 

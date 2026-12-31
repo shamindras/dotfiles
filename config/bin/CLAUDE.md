@@ -14,7 +14,7 @@
 | `empty-trash`         | Empty Finder trash and switch to aerospace workspace B                 |
 | `fastopen`            | Launch a macOS app by path (`fastopen <app-path> [--fullscreen W --return W]`, POSIX sh). `--return` opens in the background (`open -g`), so the app never flashes up before the switch (NordVPN, OpenSuperWhisper). Paths come from the app registry (`manifest.json` app blocks) via Hammerspoon's `apps.lua`; Finder's AppleScript `reopen` is its unit's `open_command` |
 | `gc`                  | Git-related utility script                                             |
-| `ipad-mirror`         | Open QuickTime straight into a movie-recording window (bypasses the launch file picker, where Cancel quits the app); live view of a USB-connected iPad for Zoom screen sharing, routed to aerospace workspace 9 with focus following; leader `RCmd → o → 9` opens, `RCmd → q → 9` quits back to workspace W; `ipad-mirror` zsh alias |
+| `ipad-mirror`         | Open QuickTime straight into a movie-recording window (bypasses the launch file picker, where Cancel quits the app); live view of a USB-connected iPad for Zoom screen sharing, routed to aerospace workspace 9 with focus following; leader `RCmd → o → 9` opens, `RCmd → q → 9` quits to workspace B (W when B has no window); `ipad-mirror` zsh alias |
 | `leader-hud`          | Update sketchybar leader key HUD (show/hide with group labels)         |
 | `move-books`          | Wipe `.DS_Store` FIRST (`wipe-ds-store`, same sweep as leader `RCmd → r → w`), rename epubs in Downloads (`rename-ebooks`, rename precedes move by user preference), then sweep Downloads → books library (pdf/djvu → reference_books, epub → ebooks, misfiled ref epubs → ebooks), then detach a silent `book-librarian sweep --async --apply` (converts/renames new arrivals, updates manifest + books.bib; no notification — check `book-librarian status`); leader `RCmd → r → m` + `mvb` alias; dirs env-overridable (`MOVE_BOOKS_{DOWNLOADS,REF,EBOOKS}`) for testing |
 | `rename-ebooks`       | Normalize epub filenames to `author-year-title.epub` (`[a-z0-9-]`, edition year, ≤6 title words) from embedded OPF metadata; python3 stdlib only, slug rules + OPF parsing imported from `config/booklib/` (single source of truth); skips + reports files with unusable metadata or collisions; appends undo pairs to `$XDG_STATE_HOME/rename-ebooks/rename-log.tsv`; `--dry-run` + optional dir arg; pdfs ignored by design |
@@ -87,8 +87,9 @@ workspace-first quit.
 | `--pkill-f <pattern>`      | Kill via `pkill -f` for pattern-based matching        |
 | `--activate-quit`          | Activate app then send Cmd+Q (quit-first, no bg)      |
 | `--delay <seconds>`        | Override POST_EXIT_DELAY (default 0.3, use 0 to skip) |
-| `--check <process>`        | If process is running, use primary workspace          |
-| `--fallback <workspace>`   | Otherwise switch to this workspace (requires --check) |
+| `--check <process>`        | If process is running (`pgrep -xi`), use primary ws   |
+| `--check-occupied`         | If primary workspace has a window, use it             |
+| `--fallback <workspace>`   | Otherwise switch here (needs one of the two checks)   |
 | `--save-check <workspace>` | Unsaved docs: quit on its workspace (save dialog)     |
 
 ## Development Notes
