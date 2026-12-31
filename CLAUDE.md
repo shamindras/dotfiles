@@ -109,6 +109,7 @@ Organized by runtime role:
   - `setup-upgrade-rust-cargo` - Rust toolchain management
   - `setup-hammerspoon` - Configure Hammerspoon MJConfigFile + hidutil LaunchAgent
   - `setup-upgrade-ttyper` - Install/upgrade ttyper
+  - `setup-vlc` - Turn on VLC's native fullscreen (home only)
   - `setup-zk` - Zettelkasten (zk) setup
   - `post-install-hints` - Print manual post-install steps
 - `scripts/ops/` — ongoing-use scripts invoked by justfile (also some by `./install`):
